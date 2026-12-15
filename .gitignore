@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Entorno
+.env
+.env.*
+!.env.example
+venv/
+# Node
+node_modules/
+
+# Vite build
+frontend/dist/
+
+# Docker
+.dockerignore
+*.mp3
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+dist/
+node_modules/
+
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite
+*.sqlite3
+
+.venv/
+env/
+*.log
+logs/
+coverage/
