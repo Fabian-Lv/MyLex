@@ -1,0 +1,113 @@
+{
+  "en": [
+    {
+      "id": "aa_match_1",
+      "topic": "adjectives_adverbs",
+      "dynamic": "matching",
+      "instruction": "Match each adjective/adverb pair with its correct meaning:",
+      "pairs": [
+        {
+          "left": "hard vs. hardly",
+          "right": "With effort vs. Almost not at all"
+        },
+        {
+          "left": "late vs. lately",
+          "right": "Not on time vs. Recently"
+        },
+        {
+          "left": "interested vs. interesting",
+          "right": "Feeling curiosity vs. Causing curiosity"
+        },
+        {
+          "left": "so + adj vs. such + noun",
+          "right": "So fast vs. Such a fast car"
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "Some -ly adverbs ('hardly', 'lately') have completely different meanings from the base adjective/adverb ('hard', 'late')."
+    },
+    {
+      "id": "aa_order_1",
+      "topic": "adjectives_adverbs",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words to form a double comparative ('the more... the more...'):",
+      "words": [
+        "The",
+        "harder",
+        "you",
+        "practice,",
+        "the",
+        "more",
+        "fluent",
+        "you",
+        "become"
+      ],
+      "expected_answer": "The harder you practice, the more fluent you become",
+      "validation_type": "exact_match",
+      "explanation": "Proportional comparisons use 'The + comparative..., the + comparative...'."
+    },
+    {
+      "id": "aa_mc_1",
+      "topic": "adjectives_adverbs",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the correct option:",
+      "sentence_parts": [
+        "This task is ",
+        " more difficult than I expected."
+      ],
+      "options": [
+        "very",
+        "far",
+        "too",
+        "so"
+      ],
+      "expected_answer": "far",
+      "validation_type": "exact_match",
+      "explanation": "We use 'far', 'much', or 'a lot' (never 'very') to intensify comparative adjectives."
+    },
+    {
+      "id": "aa_fill_1",
+      "topic": "adjectives_adverbs",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete with 'so' or 'such':",
+      "sentence_parts": [
+        "It was ",
+        " a gripping film that nobody left early."
+      ],
+      "expected_answer": "such",
+      "validation_type": "exact_match",
+      "explanation": "Use 'such (a/an) + adjective + noun', and 'so + adjective/adverb' alone."
+    },
+    {
+      "id": "aa_trans_1",
+      "topic": "adjectives_adverbs",
+      "dynamic": "transformation",
+      "instruction": "Rewrite using 'enough' instead of 'too':",
+      "word_name": "enough",
+      "context_sentence": "The suitcase is too heavy for me to lift.",
+      "expected_answer": "not light enough",
+      "validation_type": "keyword_inclusion",
+      "explanation": "'Enough' goes AFTER adjectives/adverbs ('light enough'), whereas 'too' goes BEFORE ('too heavy')."
+    },
+    {
+      "id": "aa_mc_2",
+      "topic": "adjectives_adverbs",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct option:",
+      "sentence_parts": [
+        "I could ",
+        " hear him over the noise of the crowd."
+      ],
+      "options": [
+        "hard",
+        "hardly",
+        "harder",
+        "hardest"
+      ],
+      "expected_answer": "hardly",
+      "validation_type": "exact_match",
+      "explanation": "'Hardly' means 'almost not' or 'barely'."
+    }
+  ]
+}

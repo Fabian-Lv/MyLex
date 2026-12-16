@@ -1,0 +1,11 @@
+[
+  {
+    "category": "uncountable_nouns",
+    "level": "A2",
+    "language": "en",
+    "trap_prompt": "plural of 'information'",
+    "correct_answer": "information (uncountable) / pieces of information",
+    "common_mistakes": ["informations", "an information"],
+    "explanation": "'Information' is uncountable. 'Informations' does not exist. To refer to a single item, say 'a piece of information'."
+  }
+]

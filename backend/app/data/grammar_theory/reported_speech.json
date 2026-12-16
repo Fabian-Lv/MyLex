@@ -1,0 +1,246 @@
+{
+  "topic_slug": "reported_speech",
+  "title": "Reported Speech and Reporting Verbs",
+  "order_index": 6,
+  "level_range": "B1-C1",
+  "summary": "Master backshifting rules, modal changes, time/place shifts, and advanced reporting verb patterns.",
+  "concepts": [
+    {
+      "concept": "Core Backshifting Rules and Pronoun Shifts",
+      "content": "Systematic transformation of direct speech statements into indirect speech when the reporting verb is in the past.",
+      "rules": [
+        {
+          "word": "Tense Backshifting",
+          "rule": "Present Simple -> Past Simple; Present Continuous -> Past Continuous; Past Simple / Present Perfect -> Past Perfect.",
+          "examples": [
+            {
+              "sentence": "Direct: 'We are testing the turbine.' -> Reported: 'They noted that they were testing the turbine.'",
+              "explanation": "Present Continuous shifts one step back into Past Continuous."
+            },
+            {
+              "sentence": "Direct: 'We signed the merger agreement.' -> Reported: 'They explained that they had signed the merger agreement.'",
+              "explanation": "Past Simple shifts to Past Perfect under a past reporting verb."
+            }
+          ]
+        },
+        {
+          "word": "No Backshift Exception",
+          "rule": "When the reported fact remains universally true or the statement is still valid at the moment of reporting, tense backshifting is optional or omitted.",
+          "examples": [
+            {
+              "sentence": "The astrophysicist stated that light travels at 300,000 kilometres per second in a vacuum.",
+              "explanation": "No backshift required because the statement represents an immutable scientific truth."
+            },
+            {
+              "sentence": "She just told me that the clinic stays open until eight every evening.",
+              "explanation": "Ongoing current timetable remains in Present Simple."
+            }
+          ]
+        },
+        {
+          "word": "Pronouns & Time/Place Deictics",
+          "rule": "Shifts perspective markers: this -> that, here -> there, today -> that day, tomorrow -> the following day, yesterday -> the previous day.",
+          "examples": [
+            {
+              "sentence": "Direct: 'We signed the contract yesterday.' -> Reported: 'They stated that they had signed the contract the previous day.'",
+              "explanation": "'Yesterday' becomes 'the previous day' or 'the day before'."
+            },
+            {
+              "sentence": "Direct: 'I will meet you here tomorrow.' -> Reported: 'He promised he would meet us there the following day.'",
+              "explanation": "Shifts both spatial ('here' -> 'there') and temporal ('tomorrow' -> 'the following day') markers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Modal Transformation in Indirect Speech",
+      "content": "Rules governing how modal verbs adapt or remain unchanged during indirect speech conversion.",
+      "rules": [
+        {
+          "word": "Will / Can / May / Shall",
+          "rule": "Core modals backshift under past reporting verbs: Will -> Would; Can -> Could; May -> Might; Shall -> Should / Would.",
+          "examples": [
+            {
+              "sentence": "Direct: 'We can deliver the server racks on Monday.' -> Reported: 'They confirmed they could deliver the racks on Monday.'",
+              "explanation": "'Can' shifts back to 'could'."
+            },
+            {
+              "sentence": "Direct: 'Storms may delay the ferry.' -> Reported: 'The port captain warned that storms might delay the ferry.'",
+              "explanation": "'May' shifts back to 'might'."
+            }
+          ]
+        },
+        {
+          "word": "Could / Might / Should / Would",
+          "rule": "Unchanged Modals: Could, might, ought to, should, and would do not undergo any further backshifting.",
+          "examples": [
+            {
+              "sentence": "Direct: 'You should consult a physician.' -> Reported: 'She advised that he should consult a physician.'",
+              "explanation": "'Should' expressing advice remains unchanged in reported speech."
+            },
+            {
+              "sentence": "Direct: 'It might snow overnight.' -> Reported: 'The forecaster noted that it might snow overnight.'",
+              "explanation": "'Might' stays identical in indirect speech."
+            }
+          ]
+        },
+        {
+          "word": "Must -> Had to",
+          "rule": "Must shifts to 'had to' when expressing specific past obligation; Must remains 'must' for logical deductions or permanent prohibitions.",
+          "examples": [
+            {
+              "sentence": "Direct: 'You must submit the laboratory report by Friday.' -> Reported: 'The professor insisted that we had to submit the report by Friday.'",
+              "explanation": "'Must' indicating specific obligation transforms into 'had to'."
+            },
+            {
+              "sentence": "He remarked that the hikers must be exhausted after climbing twelve hours straight.",
+              "explanation": "'Must' expressing logical deduction remains unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Reported Questions and Indirect Orders",
+      "content": "Converting direct questions and imperative commands into affirmative word order clauses.",
+      "rules": [
+        {
+          "word": "Affirmative Word Order",
+          "rule": "Reported questions strictly use affirmative Subject + Verb order, never question inversion or auxiliary 'do/did'.",
+          "examples": [
+            {
+              "sentence": "Direct: 'Where did you find the archaeological manuscript?' -> Reported: 'The curator asked me where I had found the manuscript.'",
+              "explanation": "Inversion and auxiliary 'did' are dropped; standard affirmative word order is restored."
+            },
+            {
+              "sentence": "Direct: 'When does the symposium start?' -> Reported: 'She inquired when the symposium started.'",
+              "explanation": "Auxiliary 'does' disappears and the verb takes past tense in statement order."
+            }
+          ]
+        },
+        {
+          "word": "If / Whether (Yes/No Questions)",
+          "rule": "Yes/No questions are introduced by 'if' or 'whether' ('He asked whether the flight had departed').",
+          "examples": [
+            {
+              "sentence": "The customs officer asked whether we were carrying any undeclared electronics.",
+              "explanation": "Formal Yes/No reported question using 'whether'."
+            },
+            {
+              "sentence": "She asked if the research grant had been renewed for another fiscal year.",
+              "explanation": "Standard indirect Yes/No question introduced by 'if'."
+            }
+          ]
+        },
+        {
+          "word": "Orders & Requests (to-Infinitive)",
+          "rule": "Commands and requests convert to: Reporting verb + object + to-infinitive / not to-infinitive.",
+          "examples": [
+            {
+              "sentence": "The inspector instructed the security personnel not to tamper with the evidence.",
+              "explanation": "Negative imperative transformed to 'instruct + object + not to-infinitive'."
+            },
+            {
+              "sentence": "The flight attendant asked passengers to fasten their seatbelts prior to descent.",
+              "explanation": "Polite command reported with 'ask + object + to-infinitive'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Advanced Reporting Verb Structures",
+      "content": "Replacing basic 'say' and 'tell' with sophisticated Cambridge B2/C1 reporting verbs categorized by syntactic pattern.",
+      "rules": [
+        {
+          "word": "Verb + to-Infinitive",
+          "rule": "Verbs followed directly by to-infinitive: Agree, claim, demand, offer, promise, refuse, threaten.",
+          "examples": [
+            {
+              "sentence": "The whistleblower refused to disclose the identity of his confidential informant.",
+              "explanation": "Pattern: refuse + to-infinitive."
+            },
+            {
+              "sentence": "The logistics provider promised to reimburse all damaged shipments within ten business days.",
+              "explanation": "Pattern: promise + to-infinitive."
+            }
+          ]
+        },
+        {
+          "word": "Verb + Object + to-Infinitive",
+          "rule": "Verbs taking an object before the infinitive: Advise, encourage, forbid, invite, order, persuade, remind, warn.",
+          "examples": [
+            {
+              "sentence": "The chief medical officer warned residents not to drink untreated well water.",
+              "explanation": "Pattern: warn + object + not to-infinitive."
+            },
+            {
+              "sentence": "Her supervisor encouraged her to submit the article to a peer-reviewed journal.",
+              "explanation": "Pattern: encourage + object + to-infinitive."
+            }
+          ]
+        },
+        {
+          "word": "Verb + -ing",
+          "rule": "Verbs taking a gerund directly: Admit, deny, recommend, suggest ('She denied leaking the financial data').",
+          "examples": [
+            {
+              "sentence": "The executive denied having seen the leaked internal audit prior to the board meeting.",
+              "explanation": "Pattern: deny + perfect gerund."
+            },
+            {
+              "sentence": "The structural engineer recommended reinforcing the concrete pilings before winter.",
+              "explanation": "Pattern: recommend + gerund."
+            }
+          ]
+        },
+        {
+          "word": "Verb + Preposition + -ing",
+          "rule": "Verbs taking a dependent preposition and gerund: Apologize for, insist on, object to, confess to.",
+          "examples": [
+            {
+              "sentence": "The airline apologized for delaying the connecting flight by four hours.",
+              "explanation": "Pattern: apologize + for + -ing."
+            },
+            {
+              "sentence": "The defense attorney insisted on reviewing every timestamped photograph.",
+              "explanation": "Pattern: insist + on + -ing."
+            }
+          ]
+        },
+        {
+          "word": "Verb + Object + Preposition + -ing",
+          "rule": "Verbs taking an object, preposition, and gerund: Accuse of, blame for, congratulate on, criticize for.",
+          "examples": [
+            {
+              "sentence": "The prosecutor accused the corporation of dumping toxic waste into the municipal river.",
+              "explanation": "Pattern: accuse + object + of + -ing."
+            },
+            {
+              "sentence": "The dean congratulated the graduating cohort on achieving record honors.",
+              "explanation": "Pattern: congratulate + object + on + -ing."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "The immigration officer asked me where was I staying in London.",
+      "correction": "The immigration officer asked me where I was staying in London.",
+      "why": "Reported questions take affirmative statement word order (Subject + Verb), not inverted question order."
+    },
+    {
+      "mistake": "She suggested me to consult an intellectual property lawyer.",
+      "correction": "She suggested that I consult an intellectual property lawyer / She suggested consulting a lawyer.",
+      "why": "'Suggest' cannot be constructed with 'object + to-infinitive'; it demands a gerund or a 'that'-clause."
+    },
+    {
+      "mistake": "The suspect denied to have seen the surveillance footage.",
+      "correction": "The suspect denied having seen the surveillance footage.",
+      "why": "'Deny' requires a gerund ('having seen') or a that-clause, never a to-infinitive."
+    }
+  ]
+}

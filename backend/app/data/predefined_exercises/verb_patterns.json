@@ -1,0 +1,112 @@
+{
+  "en": [
+    {
+      "id": "vp_match_1",
+      "topic": "verb_patterns",
+      "dynamic": "matching",
+      "instruction": "Match each verb with the pattern it requires:",
+      "pairs": [
+        {
+          "left": "enjoy",
+          "right": "doing something (-ing)"
+        },
+        {
+          "left": "decide",
+          "right": "to do something (infinitive)"
+        },
+        {
+          "left": "make someone",
+          "right": "do something (bare infinitive)"
+        },
+        {
+          "left": "look forward to",
+          "right": "doing something (preposition + -ing)"
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "'Enjoy' takes a gerund; 'decide' takes a to-infinitive; 'make + object' takes a bare infinitive; 'look forward to' ends in the preposition 'to' and takes a gerund."
+    },
+    {
+      "id": "vp_order_1",
+      "topic": "verb_patterns",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words into a correct sentence:",
+      "words": [
+        "I",
+        "look",
+        "forward",
+        "to",
+        "hearing",
+        "from",
+        "you",
+        "soon"
+      ],
+      "expected_answer": "I look forward to hearing from you soon",
+      "validation_type": "exact_match",
+      "explanation": "In 'look forward to', 'to' is a preposition, so it must be followed by a noun or gerund (-ing)."
+    },
+    {
+      "id": "vp_mc_1",
+      "topic": "verb_patterns",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the form that matches the intended meaning:",
+      "sentence_parts": [
+        "I'll never forget ",
+        " the Northern Lights for the first time."
+      ],
+      "options": [
+        "to see",
+        "seeing",
+        "see",
+        "to seeing"
+      ],
+      "expected_answer": "seeing",
+      "validation_type": "exact_match",
+      "explanation": "'Forget + -ing' refers to a memory of a past experience, whereas 'forget + to-infinitive' means failing to remember to do a task."
+    },
+    {
+      "id": "vp_fill_1",
+      "topic": "verb_patterns",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete with the correct form of 'smoke':",
+      "sentence_parts": [
+        "He stopped ",
+        " five years ago for his health."
+      ],
+      "expected_answer": "smoking",
+      "validation_type": "exact_match",
+      "explanation": "'Stop + -ing' means to quit a habit, whereas 'stop + to-infinitive' means to pause in order to do something else."
+    },
+    {
+      "id": "vp_trans_1",
+      "topic": "verb_patterns",
+      "dynamic": "transformation",
+      "instruction": "Complete using the verb 'avoid' + the correct form of 'make':",
+      "word_name": "avoid",
+      "context_sentence": "Try not to make the same mistake again.",
+      "expected_answer": "avoid making",
+      "validation_type": "keyword_inclusion",
+      "explanation": "The verb 'avoid' is always followed by a gerund (-ing)."
+    },
+    {
+      "id": "vp_mc_2",
+      "topic": "verb_patterns",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct option:",
+      "sentence_parts": [
+        "My parents never let me ",
+        " out past midnight."
+      ],
+      "options": [
+        "to stay",
+        "staying",
+        "stay",
+        "stayed"
+      ],
+      "expected_answer": "stay",
+      "validation_type": "exact_match",
+      "explanation": "'Let + object' is followed by a bare infinitive (without 'to')."
+    }
+  ]
+}

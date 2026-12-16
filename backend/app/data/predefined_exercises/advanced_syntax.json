@@ -1,0 +1,115 @@
+{
+  "en": [
+    {
+      "id": "as_match_1",
+      "topic": "advanced_syntax",
+      "dynamic": "matching",
+      "instruction": "Match each advanced structure with its example:",
+      "pairs": [
+        {
+          "left": "Negative Inversion",
+          "right": "Never have I seen such a view."
+        },
+        {
+          "left": "It-Cleft Sentence",
+          "right": "It was Sarah who solved the mystery."
+        },
+        {
+          "left": "What-Cleft Sentence",
+          "right": "What we need is more time."
+        },
+        {
+          "left": "Inverted Third Conditional",
+          "right": "Had I known, I would have helped."
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "Negative inversion flips auxiliary and subject; cleft sentences add emphasis; inverted conditionals omit 'if'."
+    },
+    {
+      "id": "as_order_1",
+      "topic": "advanced_syntax",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words to form a negative inversion sentence:",
+      "words": [
+        "Not",
+        "only",
+        "did",
+        "he",
+        "lose",
+        "his",
+        "keys,",
+        "but",
+        "also",
+        "his",
+        "wallet"
+      ],
+      "expected_answer": "Not only did he lose his keys, but also his wallet",
+      "validation_type": "exact_match",
+      "explanation": "When 'Not only' starts a sentence, invert the auxiliary and subject: 'Not only did he lose...'."
+    },
+    {
+      "id": "as_mc_1",
+      "topic": "advanced_syntax",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the correct inverted form:",
+      "sentence_parts": [
+        "Seldom ",
+        " such an inspiring speech."
+      ],
+      "options": [
+        "I have heard",
+        "have I heard",
+        "heard I",
+        "did I heard"
+      ],
+      "expected_answer": "have I heard",
+      "validation_type": "exact_match",
+      "explanation": "After negative/restrictive adverbs like 'Seldom', invert the auxiliary ('have') and subject ('I')."
+    },
+    {
+      "id": "as_fill_1",
+      "topic": "advanced_syntax",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete the 'No sooner... than' inversion:",
+      "sentence_parts": [
+        "No sooner had I sat down ",
+        " the doorbell rang."
+      ],
+      "expected_answer": "than",
+      "validation_type": "exact_match",
+      "explanation": "'No sooner' pairs with 'than', whereas 'Hardly' and 'Scarcely' pair with 'when'."
+    },
+    {
+      "id": "as_trans_1",
+      "topic": "advanced_syntax",
+      "dynamic": "transformation",
+      "instruction": "Rewrite using an inverted conditional (omitting 'if'):",
+      "word_name": "Had",
+      "context_sentence": "If you had asked me, I would have lent you the book.",
+      "expected_answer": "Had you asked",
+      "validation_type": "keyword_inclusion",
+      "explanation": "In Third Conditionals, 'If you had...' can be inverted to 'Had you...' for formal emphasis."
+    },
+    {
+      "id": "as_mc_2",
+      "topic": "advanced_syntax",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct cleft sentence:",
+      "sentence_parts": [
+        "",
+        " really matters is that everyone is safe."
+      ],
+      "options": [
+        "That",
+        "Which",
+        "What",
+        "It"
+      ],
+      "expected_answer": "What",
+      "validation_type": "exact_match",
+      "explanation": "A What-cleft ('What really matters is...') emphasizes the subject or object of an action."
+    }
+  ]
+}

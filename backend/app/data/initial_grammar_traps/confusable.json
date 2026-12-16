@@ -1,0 +1,20 @@
+[
+  {
+    "category": "confusable",
+    "level": "B1",
+    "language": "en",
+    "trap_prompt": "borrow vs lend",
+    "correct_answer": "borrow = take temporarily / lend = give temporarily",
+    "common_mistakes": ["can you borrow me your pen?"],
+    "explanation": "'Borrow' means to take something from someone ('Can I borrow your pen?'), whereas 'lend' means to give something to someone ('Can you lend me your pen?')."
+  },
+  {
+    "category": "confusable",
+    "level": "B2",
+    "language": "en",
+    "trap_prompt": "hard (adj/adv) vs hardly (adv)",
+    "correct_answer": "hard = with effort or solid / hardly = almost not / barely",
+    "common_mistakes": ["he works hardly", "I study hardly"],
+    "explanation": "'Hard' is both an adjective and an adverb ('he works hard' = with effort). 'Hardly' means 'barely' or 'almost not' ('he hardly works' = almost never works)."
+  }
+]

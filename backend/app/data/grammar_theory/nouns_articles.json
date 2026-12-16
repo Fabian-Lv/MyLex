@@ -1,0 +1,212 @@
+{
+  "topic_slug": "nouns_articles",
+  "title": "Nouns, Quantifiers, and Articles",
+  "order_index": 8,
+  "level_range": "A2-C1",
+  "summary": "Master countable vs. uncountable nouns, tricky collective nouns, quantifier subtleties, and definite/indefinite/zero article rules.",
+  "concepts": [
+    {
+      "concept": "Countable vs. Uncountable Nouns and Dual-Category Nouns",
+      "content": "Navigates uncountable nouns that learners frequently treat as countable, and nouns whose meaning shifts by category.",
+      "rules": [
+        {
+          "word": "Core Uncountables",
+          "rule": "Advice, baggage, furniture, information, luggage, news, progress, research, traffic, travel, weather, and work never take plural -s or 'a/an'.",
+          "examples": [
+            {
+              "sentence": "The scientific panel gathered valuable research on deep-sea geothermal vents.",
+              "explanation": "'Research' is strictly uncountable in English; never 'researches'."
+            },
+            {
+              "sentence": "All incoming luggage must pass through the automated scanner before boarding.",
+              "explanation": "'Luggage' is singular uncountable even when referring to multiple suitcases."
+            }
+          ]
+        },
+        {
+          "word": "Partitive Expressions",
+          "rule": "To count uncountables, use partitives such as 'a piece of advice', 'an item of luggage', or 'a stroke of luck'.",
+          "examples": [
+            {
+              "sentence": "The senior mentor offered me a priceless piece of advice before my oral defence.",
+              "explanation": "Uses 'a piece of' to quantify an uncountable noun."
+            },
+            {
+              "sentence": "Only two items of furniture survived the warehouse fire intact.",
+              "explanation": "Uses 'items of' to count pieces of uncountable 'furniture'."
+            }
+          ]
+        },
+        {
+          "word": "Dual-Meaning Nouns",
+          "rule": "Nouns shift meaning between uncountable substance and countable item: coffee / a coffee, paper / a paper, experience / an experience.",
+          "examples": [
+            {
+              "sentence": "She has published two peer-reviewed papers on economic inequality.",
+              "explanation": "'Paper' used as a countable noun meaning academic publications."
+            },
+            {
+              "sentence": "Crossing the Sahara solo was an unforgettable experience for the explorer.",
+              "explanation": "'An experience' refers to a specific incident rather than general professional knowledge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "The Definite Article (The) vs. Zero Article",
+      "content": "Rules determining when 'the' must be used and when no article is required.",
+      "rules": [
+        {
+          "word": "Zero Article",
+          "rule": "Used for general statements with plural countable nouns or uncountable nouns.",
+          "examples": [
+            {
+              "sentence": "Society must invest heavily in sustainable energy infrastructure.",
+              "explanation": "Zero article with 'society' and 'sustainable energy' when making general statements."
+            },
+            {
+              "sentence": "Elephants display remarkable emotional intelligence within their family groups.",
+              "explanation": "Plural generalization without 'the'."
+            }
+          ]
+        },
+        {
+          "word": "Definite Article (The)",
+          "rule": "Used for specific references, unique entities (the sun, the equator), superlative adjectives, and musical instruments.",
+          "examples": [
+            {
+              "sentence": "The surgeon rushed into the operating theatre to perform the emergency procedure.",
+              "explanation": "Definite article specifying a known, precise location in context."
+            },
+            {
+              "sentence": "She has played the cello in the national symphony orchestra for twelve years.",
+              "explanation": "'The' precedes musical instruments in general ability statements."
+            }
+          ]
+        },
+        {
+          "word": "Institutional Locations",
+          "rule": "Zero article when attending an institution for its primary purpose (go to school / prison / hospital); 'the' when visiting as a guest or referencing the building.",
+          "examples": [
+            {
+              "sentence": "Following the ski accident, he was taken directly to hospital for surgery.",
+              "explanation": "Zero article because he went as a patient (primary purpose)."
+            },
+            {
+              "sentence": "The architectural inspector visited the hospital to review fire exits.",
+              "explanation": "'The' is used because the inspector is not a patient."
+            }
+          ]
+        },
+        {
+          "word": "Geographical Names",
+          "rule": "Use 'the' with mountain ranges (the Alps), island groups (the Bahamas), rivers, oceans, and plural country names (the Netherlands, the United States).",
+          "examples": [
+            {
+              "sentence": "The expedition crossed the Andes before descending toward the Pacific Ocean.",
+              "explanation": "Mountain ranges and oceans always require 'the'."
+            },
+            {
+              "sentence": "Headquarters for the European court are located in the Netherlands.",
+              "explanation": "Plural country names take 'the'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Quantifiers: Few/Little vs. A Few/A Little and Nuanced Quantifiers",
+      "content": "Mastering the subtle psychological distinction between positive and negative quantifiers.",
+      "rules": [
+        {
+          "word": "A few / A little",
+          "rule": "Positive orientation denoting 'some' or 'a sufficient small quantity'.",
+          "examples": [
+            {
+              "sentence": "Although the expedition was grueling, we made a little progress each afternoon.",
+              "explanation": "Positive orientation: some progress was successfully achieved."
+            },
+            {
+              "sentence": "A few dedicated volunteers stayed behind to catalog the historical manuscripts.",
+              "explanation": "Positive orientation: a small number of volunteers did help."
+            }
+          ]
+        },
+        {
+          "word": "Few / Little",
+          "rule": "Negative orientation denoting 'scarcely any', 'insufficient', or 'rarely enough'.",
+          "examples": [
+            {
+              "sentence": "Unfortunately, few candidates demonstrated adequate familiarity with international maritime law.",
+              "explanation": "Negative orientation: hardly any candidates possessed the requisite knowledge."
+            },
+            {
+              "sentence": "There is little hope of recovering the submerged cargo before winter arrives.",
+              "explanation": "Negative orientation: almost no hope remains."
+            }
+          ]
+        },
+        {
+          "word": "Countable vs. Uncountable Quantifiers",
+          "rule": "(A) few pairs strictly with plural countable nouns; (A) little pairs strictly with uncountable nouns.",
+          "examples": [
+            {
+              "sentence": "We only have a few minutes left before the boarding gate closes.",
+              "explanation": "'Minutes' is plural countable, pairing with 'a few'."
+            },
+            {
+              "sentence": "Add just a little olive oil to the pan before searing the vegetables.",
+              "explanation": "'Oil' is uncountable, pairing with 'a little'."
+            }
+          ]
+        },
+        {
+          "word": "Much / Many vs. A lot of",
+          "rule": "'Much' and 'many' are preferred in negative sentences, questions, and formal academic register; 'a lot of' fits affirmative spoken style.",
+          "examples": [
+            {
+              "sentence": "Did the archaeological survey uncover many intact ceramic vessels?",
+              "explanation": "'Many' is standard in interrogative sentences with countables."
+            },
+            {
+              "sentence": "There isn't much empirical evidence supporting that particular hypothesis.",
+              "explanation": "'Much' in negative statements with uncountable nouns."
+            }
+          ]
+        },
+        {
+          "word": "Each vs. Every",
+          "rule": "'Each' highlights individual members of a group separately (can be used for 2+); 'every' views a group of 3+ collectively.",
+          "examples": [
+            {
+              "sentence": "The judge carefully examined each piece of forensic evidence in turn.",
+              "explanation": "Focuses on individual items one by one."
+            },
+            {
+              "sentence": "Every passenger aboard the vessel must wear a life vest during the drill.",
+              "explanation": "Refers collectively to the entire group."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "The professor gave me very useful advices for my dissertation.",
+      "correction": "The professor gave me very useful advice for my dissertation.",
+      "why": "'Advice' is strictly uncountable in English and can never take a plural -s or the indefinite article 'an'."
+    },
+    {
+      "mistake": "The life is difficult for endangered species in the wild.",
+      "correction": "Life is difficult for endangered species in the wild.",
+      "why": "When speaking of life or concepts in general, the zero article must be used."
+    },
+    {
+      "mistake": "There are much people waiting outside the auditorium.",
+      "correction": "There are many people waiting outside the auditorium.",
+      "why": "'People' is a plural countable noun and requires 'many' or 'a lot of', never 'much'."
+    }
+  ]
+}

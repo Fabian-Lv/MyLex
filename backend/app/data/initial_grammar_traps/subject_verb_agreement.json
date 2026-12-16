@@ -1,0 +1,11 @@
+[
+  {
+    "category": "subject_verb_agreement",
+    "level": "A1",
+    "language": "en",
+    "trap_prompt": "people + verb (be)",
+    "correct_answer": "people are",
+    "common_mistakes": ["people is"],
+    "explanation": "'People' is a plural noun in English (the plural of 'person'). Therefore, it always takes 'are' or plural verbs ('people are', 'people have')."
+  }
+]

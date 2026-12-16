@@ -1,0 +1,114 @@
+{
+  "en": [
+    {
+      "id": "rel_match_1",
+      "topic": "relative_clauses",
+      "dynamic": "matching",
+      "instruction": "Match each relative pronoun/adverb with what it refers to:",
+      "pairs": [
+        {
+          "left": "who / that",
+          "right": "People (subject or object)"
+        },
+        {
+          "left": "whose",
+          "right": "Possession"
+        },
+        {
+          "left": "where",
+          "right": "Places (in/at which)"
+        },
+        {
+          "left": "which (after comma)",
+          "right": "Whole previous clause"
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "'Whose' shows possession; 'where' refers to a place; ', which' can comment on an entire previous clause."
+    },
+    {
+      "id": "rel_order_1",
+      "topic": "relative_clauses",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words to form a non-defining relative clause:",
+      "words": [
+        "Madrid,",
+        "which",
+        "is",
+        "the",
+        "capital",
+        "of",
+        "Spain,",
+        "is",
+        "very",
+        "sunny"
+      ],
+      "expected_answer": "Madrid, which is the capital of Spain, is very sunny",
+      "validation_type": "exact_match",
+      "explanation": "Non-defining relative clauses give extra information between commas and cannot use 'that'."
+    },
+    {
+      "id": "rel_mc_1",
+      "topic": "relative_clauses",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the correct relative pronoun:",
+      "sentence_parts": [
+        "That's the author ",
+        " novel won the Booker Prize."
+      ],
+      "options": [
+        "who",
+        "whose",
+        "which",
+        "whom"
+      ],
+      "expected_answer": "whose",
+      "validation_type": "exact_match",
+      "explanation": "'Whose' indicates possession ('the author's novel')."
+    },
+    {
+      "id": "rel_fill_1",
+      "topic": "relative_clauses",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete the reduced participle clause with the correct form of 'build':",
+      "sentence_parts": [
+        "The bridge ",
+        " in 1890 is still in use today."
+      ],
+      "expected_answer": "built",
+      "validation_type": "exact_match",
+      "explanation": "A passive relative clause ('which was built') can be reduced to a past participle ('built')."
+    },
+    {
+      "id": "rel_trans_1",
+      "topic": "relative_clauses",
+      "dynamic": "transformation",
+      "instruction": "Rewrite commenting on the whole situation using ', which':",
+      "word_name": "which",
+      "context_sentence": "She passed all her exams. That surprised everyone.",
+      "expected_answer": "which surprised everyone",
+      "validation_type": "keyword_inclusion",
+      "explanation": "A sentential relative clause uses ', which' to refer to the entire preceding clause."
+    },
+    {
+      "id": "rel_mc_2",
+      "topic": "relative_clauses",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct option:",
+      "sentence_parts": [
+        "He failed to reply, ",
+        " made me quite worried."
+      ],
+      "options": [
+        "that",
+        "what",
+        "which",
+        "who"
+      ],
+      "expected_answer": "which",
+      "validation_type": "exact_match",
+      "explanation": "Only 'which' (never 'that' or 'what') can follow a comma to refer to the whole previous clause."
+    }
+  ]
+}

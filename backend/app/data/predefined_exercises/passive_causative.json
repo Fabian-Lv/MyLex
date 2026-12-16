@@ -1,0 +1,112 @@
+{
+  "en": [
+    {
+      "id": "pass_match_1",
+      "topic": "passive_causative",
+      "dynamic": "matching",
+      "instruction": "Match each active sentence with its passive or causative equivalent:",
+      "pairs": [
+        {
+          "left": "They built the bridge in 1990.",
+          "right": "The bridge was built in 1990."
+        },
+        {
+          "left": "Someone is repairing my car.",
+          "right": "My car is being repaired."
+        },
+        {
+          "left": "A mechanic fixed my car.",
+          "right": "I had my car fixed."
+        },
+        {
+          "left": "People say he is a genius.",
+          "right": "He is said to be a genius."
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "Passive uses be + past participle; Causative uses have/get + object + past participle; Impersonal reporting uses 'is said to + infinitive'."
+    },
+    {
+      "id": "pass_order_1",
+      "topic": "passive_causative",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words to form a Causative sentence:",
+      "words": [
+        "We",
+        "are",
+        "having",
+        "our",
+        "house",
+        "painted",
+        "next",
+        "week"
+      ],
+      "expected_answer": "We are having our house painted next week",
+      "validation_type": "exact_match",
+      "explanation": "Causative 'have' in Present Continuous: are having + object ('our house') + past participle ('painted')."
+    },
+    {
+      "id": "pass_mc_1",
+      "topic": "passive_causative",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the correct passive form:",
+      "sentence_parts": [
+        "A new hospital ",
+        " in the city center right now."
+      ],
+      "options": [
+        "is building",
+        "is being built",
+        "was built",
+        "has built"
+      ],
+      "expected_answer": "is being built",
+      "validation_type": "exact_match",
+      "explanation": "Present Continuous Passive uses 'is/are + being + past participle'."
+    },
+    {
+      "id": "pass_fill_1",
+      "topic": "passive_causative",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete the impersonal passive sentence:",
+      "sentence_parts": [
+        "The suspect is believed ",
+        " fled the country."
+      ],
+      "expected_answer": "to have",
+      "validation_type": "exact_match",
+      "explanation": "When reporting a past action with an impersonal passive, use 'to have + past participle'."
+    },
+    {
+      "id": "pass_trans_1",
+      "topic": "passive_causative",
+      "dynamic": "transformation",
+      "instruction": "Rewrite in the passive voice starting with 'The report':",
+      "word_name": "submitted",
+      "context_sentence": "The manager must submit the report by Friday.",
+      "expected_answer": "must be submitted",
+      "validation_type": "keyword_inclusion",
+      "explanation": "Modal passive structure: modal + be + past participle ('must be submitted')."
+    },
+    {
+      "id": "pass_mc_2",
+      "topic": "passive_causative",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct option:",
+      "sentence_parts": [
+        "I need to ",
+        " at the optician's tomorrow."
+      ],
+      "options": [
+        "test my eyes",
+        "have my eyes tested",
+        "have tested my eyes",
+        "be tested my eyes"
+      ],
+      "expected_answer": "have my eyes tested",
+      "validation_type": "exact_match",
+      "explanation": "In the causative structure, the object comes between 'have' and the past participle: 'have + object + past participle'."
+    }
+  ]
+}

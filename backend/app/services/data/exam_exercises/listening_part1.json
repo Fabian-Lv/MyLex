@@ -1,0 +1,112 @@
+[
+  {
+    "title": "Short Independent Extracts",
+    "instructions": "Listen",
+    "extracts": [
+      {
+        "number": 1,
+        "voice_gender": "female",
+        "audio_text": "First extract audio text.",
+        "question": "Q1?",
+        "options": [
+          "A: 1",
+          "B: 2",
+          "C: 3"
+        ],
+        "answer": "A",
+        "explanation": "Exp 1"
+      },
+      {
+        "number": 2,
+        "voice_gender": "male",
+        "audio_text": "Extract 2 audio text.",
+        "question": "Q2?",
+        "options": [
+          "A: 1",
+          "B: 2",
+          "C: 3"
+        ],
+        "answer": "B",
+        "explanation": "Exp 2"
+      },
+      {
+        "number": 3,
+        "voice_gender": "female",
+        "audio_text": "Extract 3 audio text.",
+        "question": "Q3?",
+        "options": [
+          "A: 1",
+          "B: 2",
+          "C: 3"
+        ],
+        "answer": "B",
+        "explanation": "Exp 3"
+      },
+      {
+        "number": 4,
+        "voice_gender": "male",
+        "audio_text": "Extract 4 audio text.",
+        "question": "Q4?",
+        "options": [
+          "A: 1",
+          "B: 2",
+          "C: 3"
+        ],
+        "answer": "B",
+        "explanation": "Exp 4"
+      },
+      {
+        "number": 5,
+        "voice_gender": "female",
+        "audio_text": "Extract 5 audio text.",
+        "question": "Q5?",
+        "options": [
+          "A: 1",
+          "B: 2",
+          "C: 3"
+        ],
+        "answer": "B",
+        "explanation": "Exp 5"
+      },
+      {
+        "number": 6,
+        "voice_gender": "male",
+        "audio_text": "Extract 6 audio text.",
+        "question": "Q6?",
+        "options": [
+          "A: 1",
+          "B: 2",
+          "C: 3"
+        ],
+        "answer": "B",
+        "explanation": "Exp 6"
+      },
+      {
+        "number": 7,
+        "voice_gender": "female",
+        "audio_text": "Extract 7 audio text.",
+        "question": "Q7?",
+        "options": [
+          "A: 1",
+          "B: 2",
+          "C: 3"
+        ],
+        "answer": "B",
+        "explanation": "Exp 7"
+      },
+      {
+        "number": 8,
+        "voice_gender": "male",
+        "audio_text": "Extract 8 audio text.",
+        "question": "Q8?",
+        "options": [
+          "A: 1",
+          "B: 2",
+          "C: 3"
+        ],
+        "answer": "B",
+        "explanation": "Exp 8"
+      }
+    ]
+  }
+]

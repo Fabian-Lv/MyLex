@@ -1,0 +1,115 @@
+{
+  "en": [
+    {
+      "id": "cond_match_1",
+      "topic": "conditionals",
+      "dynamic": "matching",
+      "instruction": "Match each conditional type with its example:",
+      "pairs": [
+        {
+          "left": "Zero Conditional",
+          "right": "If you heat ice, it melts."
+        },
+        {
+          "left": "First Conditional",
+          "right": "If it rains, we will stay indoors."
+        },
+        {
+          "left": "Second Conditional",
+          "right": "If I won the lottery, I would travel."
+        },
+        {
+          "left": "Third Conditional",
+          "right": "If she had studied, she would have passed."
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "Zero = facts; First = real future; Second = unreal present/future; Third = unreal past."
+    },
+    {
+      "id": "cond_order_1",
+      "topic": "conditionals",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words to form a Third Conditional sentence:",
+      "words": [
+        "If",
+        "we",
+        "had",
+        "left",
+        "earlier",
+        "we",
+        "would",
+        "have",
+        "caught",
+        "the",
+        "train"
+      ],
+      "expected_answer": "If we had left earlier we would have caught the train",
+      "validation_type": "exact_match",
+      "explanation": "Third Conditional structure: If + Past Perfect, ... would have + past participle."
+    },
+    {
+      "id": "cond_mc_1",
+      "topic": "conditionals",
+      "dynamic": "multiple_choice",
+      "instruction": "Complete the Mixed Conditional sentence:",
+      "sentence_parts": [
+        "If he had taken the job, he ",
+        " rich now."
+      ],
+      "options": [
+        "would be",
+        "would have been",
+        "will be",
+        "is"
+      ],
+      "expected_answer": "would be",
+      "validation_type": "exact_match",
+      "explanation": "This mixed conditional links an unreal past condition ('had taken') to an unreal present result ('would be ... now')."
+    },
+    {
+      "id": "cond_fill_1",
+      "topic": "conditionals",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete with one word meaning 'if not':",
+      "sentence_parts": [
+        "",
+        " you hurry, we will miss the flight."
+      ],
+      "expected_answer": "Unless",
+      "validation_type": "exact_match",
+      "explanation": "'Unless' means 'if ... not' and is followed by an affirmative verb."
+    },
+    {
+      "id": "cond_trans_1",
+      "topic": "conditionals",
+      "dynamic": "transformation",
+      "instruction": "Rewrite expressing a wish about a past regret using 'I wish':",
+      "word_name": "wish",
+      "context_sentence": "I regret not bringing my umbrella.",
+      "expected_answer": "had brought",
+      "validation_type": "keyword_inclusion",
+      "explanation": "To express regret about the past, use 'I wish + Past Perfect' ('I wish I had brought...')."
+    },
+    {
+      "id": "cond_mc_2",
+      "topic": "conditionals",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct option:",
+      "sentence_parts": [
+        "If I ",
+        " you, I would accept the offer immediately."
+      ],
+      "options": [
+        "was",
+        "were",
+        "am",
+        "had been"
+      ],
+      "expected_answer": "were",
+      "validation_type": "exact_match",
+      "explanation": "In formal Second Conditionals, 'were' is preferred for all subjects ('If I were you...')."
+    }
+  ]
+}
