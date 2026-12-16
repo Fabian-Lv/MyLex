@@ -1,0 +1,170 @@
+{
+  "topic_slug": "relative_clauses",
+  "title": "Relative Clauses and Participle Clauses",
+  "order_index": 7,
+  "level_range": "B1-C1",
+  "summary": "Master defining and non-defining relative clauses, relative pronouns, formal preposition placement, and participle clause reductions.",
+  "concepts": [
+    {
+      "concept": "Defining vs. Non-Defining Relative Clauses",
+      "content": "Distinguishes essential identifying information from supplementary, non-essential parenthetical detail.",
+      "rules": [
+        {
+          "word": "Defining Relative Clauses",
+          "rule": "Provide vital information to identify the noun. No commas are used, and 'that' can replace 'who' or 'which'.",
+          "examples": [
+            {
+              "sentence": "The engineers who developed the supersonic engine won the prestigious aeronautics medal.",
+              "explanation": "Defining clause specifying which engineers won; no commas."
+            },
+            {
+              "sentence": "The microscope that arrived from Berlin has double the optical resolution.",
+              "explanation": "'That' identifies the exact microscope under discussion."
+            }
+          ]
+        },
+        {
+          "word": "Non-Defining Relative Clauses",
+          "rule": "Provide extra, non-essential background information enclosed between commas. 'That' can NEVER be used.",
+          "examples": [
+            {
+              "sentence": "Professor Higgins, whose revolutionary theory transformed quantum physics, will deliver the keynote address.",
+              "explanation": "Non-defining clause between commas; 'whose' expresses possession."
+            },
+            {
+              "sentence": "The observatory in Chile, which sits above the clouds, captures sharp infrared images.",
+              "explanation": "Extra information separated by commas; 'which' cannot become 'that'."
+            }
+          ]
+        },
+        {
+          "word": "Relative Pronoun Omission",
+          "rule": "In defining clauses, the relative pronoun can be omitted ONLY when it functions as the object of the relative clause.",
+          "examples": [
+            {
+              "sentence": "The software patch (that) we deployed yesterday eliminated the memory leak.",
+              "explanation": "'That' is the object of 'deployed', so it may be omitted."
+            },
+            {
+              "sentence": "The scientist who led the expedition won an international fellowship.",
+              "explanation": "'Who' is the subject of 'led', so it cannot be omitted."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Relative Pronouns and Prepositional Positioning",
+      "content": "Rules governing who, whom, which, whose, where, when, and formal preposition placement.",
+      "rules": [
+        {
+          "word": "Preposition + Whom / Which (Formal)",
+          "rule": "In formal register, the preposition precedes the relative pronoun ('the committee to which I submitted the appeal'). 'Whom' must be used for persons.",
+          "examples": [
+            {
+              "sentence": "The clinical trial in which the new compound was tested yielded remarkable efficacy.",
+              "explanation": "Formal syntax: preposition 'in' placed directly before 'which'."
+            },
+            {
+              "sentence": "The mentor with whom I collaborated published six monographs on paleobotany.",
+              "explanation": "Formal 'with whom' referring to a person."
+            }
+          ]
+        },
+        {
+          "word": "End-Placed Prepositions (Informal)",
+          "rule": "In everyday or informal register, the preposition sits at the end of the relative clause ('the committee which I submitted the appeal to').",
+          "examples": [
+            {
+              "sentence": "The colleagues I worked with on the audit were remarkably thorough.",
+              "explanation": "Pronoun omitted and preposition placed at the end of the defining clause."
+            },
+            {
+              "sentence": "This is the laboratory that the rare isotope was transported to.",
+              "explanation": "Natural spoken order with preposition at the clause end."
+            }
+          ]
+        },
+        {
+          "word": "Sentential 'Which'",
+          "rule": "A non-defining ', which' clause can refer back to an entire preceding clause or idea, not merely a single noun.",
+          "examples": [
+            {
+              "sentence": "The government refused to raise public salaries, which sparked nationwide strikes across the country.",
+              "explanation": "'Which' refers back to the entire preceding proposition (the refusal to raise salaries)."
+            },
+            {
+              "sentence": "She passed the bar examination on her first attempt, which delighted her entire family.",
+              "explanation": "', which' evaluates the preceding event as a whole."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Reduced Relative Clauses and Participle Clauses",
+      "content": "Condenses lengthy relative clauses into concise present (-ing) and past (-ed) participle phrases for elegant academic prose.",
+      "rules": [
+        {
+          "word": "Present Participle (-ing)",
+          "rule": "Replaces active relative clauses ('The students who study linguistics' -> 'The students studying linguistics').",
+          "examples": [
+            {
+              "sentence": "Passengers carrying lithium-ion batteries must declare them at the security terminal.",
+              "explanation": "Reduced active relative clause replacing 'Passengers who are carrying'."
+            },
+            {
+              "sentence": "Researchers investigating Arctic permafrost reported accelerated methane release.",
+              "explanation": "Concise active participle reduction replacing 'who are investigating'."
+            }
+          ]
+        },
+        {
+          "word": "Past Participle (-ed)",
+          "rule": "Replaces passive relative clauses ('The documents which were leaked to the press' -> 'The documents leaked to the press').",
+          "examples": [
+            {
+              "sentence": "The encrypted cables leaked to investigative journalists prompted an emergency inquiry.",
+              "explanation": "Passive reduction replacing 'which were leaked'."
+            },
+            {
+              "sentence": "Constructed in 1894, the steel viaduct still carries heavy freight trains daily.",
+              "explanation": "Fronted past participle clause conveying passive meaning."
+            }
+          ]
+        },
+        {
+          "word": "Having + Past Participle",
+          "rule": "Perfect participle clause indicating that one event concluded prior to the action in the main clause.",
+          "examples": [
+            {
+              "sentence": "Having concluded the emergency conference, the delegates issued a joint communique.",
+              "explanation": "Perfect participle clause showing clear chronological priority before the main verb."
+            },
+            {
+              "sentence": "Having analyzed the telemetry data, the flight engineers approved orbital ignition.",
+              "explanation": "Demonstrates completion of analysis before the subsequent action."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "My brother, that lives in Vancouver, is a software architect.",
+      "correction": "My brother, who lives in Vancouver, is a software architect.",
+      "why": "The relative pronoun 'that' can never be used in a non-defining relative clause enclosed by commas."
+    },
+    {
+      "mistake": "The diplomat whom I spoke to him yesterday was very cooperative.",
+      "correction": "The diplomat whom I spoke to yesterday was very cooperative.",
+      "why": "Do not duplicate the pronoun object ('him') when the relative pronoun 'whom' already fulfills that role."
+    },
+    {
+      "mistake": "Walking through the laboratory, the vial fell onto the tile floor.",
+      "correction": "While the researcher was walking through the laboratory, the vial fell onto the tile floor.",
+      "why": "Dangling participle: the subject of the participle clause must match the subject of the main clause."
+    }
+  ]
+}

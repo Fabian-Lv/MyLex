@@ -1,0 +1,280 @@
+{
+  "topic_slug": "conditionals",
+  "title": "Conditionals and Hypothetical Meaning",
+  "order_index": 4,
+  "level_range": "B1-C1",
+  "summary": "Master standard conditionals (0-3), mixed conditionals, inverted formal conditionals, and alternatives to 'if'.",
+  "concepts": [
+    {
+      "concept": "Zero and First Conditionals",
+      "content": "Expresses universal scientific truths, automated consequences, and realistic future possibilities.",
+      "rules": [
+        {
+          "word": "Zero Conditional",
+          "rule": "If + Present Simple, Present Simple. Used for invariable scientific facts and automated rules.",
+          "examples": [
+            {
+              "sentence": "If the core temperature exceeds 800 degrees, the automatic cooling system activates.",
+              "explanation": "Zero conditional expressing automated scientific cause and effect."
+            },
+            {
+              "sentence": "If you heat pure ice above zero degrees Celsius, it melts into liquid water.",
+              "explanation": "Universal physical truth."
+            }
+          ]
+        },
+        {
+          "word": "First Conditional",
+          "rule": "If + Present Simple, will + bare infinitive (or imperative). Expresses real and plausible future situations.",
+          "examples": [
+            {
+              "sentence": "If the government passes the fiscal reform, domestic investments will rise sharply.",
+              "explanation": "First conditional expressing a realistic future outcome."
+            },
+            {
+              "sentence": "If the warning light flashes during takeoff, abort the launch immediately.",
+              "explanation": "First conditional using an imperative instruction in the main clause."
+            }
+          ]
+        },
+        {
+          "word": "Modal Nuances in First Conditional",
+          "rule": "Replace 'will' with 'may', 'might', or 'should' to express reduced probability or cautious advice.",
+          "examples": [
+            {
+              "sentence": "If market volatility persists, the central bank might postpone the interest rate cut.",
+              "explanation": "Uses 'might' instead of 'will' to show uncertain probability."
+            },
+            {
+              "sentence": "If you experience sudden dizziness, you should consult a medical specialist.",
+              "explanation": "Uses 'should' to offer practical recommendation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Second and Third Conditionals",
+      "content": "Constructs hypothetical situations in the present/future and counterfactual regrets in the past.",
+      "rules": [
+        {
+          "word": "Second Conditional",
+          "rule": "If + Past Simple, would + bare infinitive. Hypothetical, contrary to present fact, or highly improbable future scenario.",
+          "examples": [
+            {
+              "sentence": "If our corporation had greater financial liquidity, we would acquire the competitor immediately.",
+              "explanation": "Second conditional: contrary to present reality."
+            },
+            {
+              "sentence": "What would you change if you redesigned the national healthcare system?",
+              "explanation": "Hypothetical future scenario."
+            }
+          ]
+        },
+        {
+          "word": "Subjunctive 'Were'",
+          "rule": "In formal English, 'were' is standard for all persons in second conditional clauses ('If I were you', 'If she were available').",
+          "examples": [
+            {
+              "sentence": "If I were the chief executive, I would prioritize employee mental health.",
+              "explanation": "Formal subjunctive 'were' with first-person singular 'I'."
+            },
+            {
+              "sentence": "If the witness were willing to testify, the trial could conclude this week.",
+              "explanation": "Formal 'were' with singular third-person subject."
+            }
+          ]
+        },
+        {
+          "word": "Third Conditional",
+          "rule": "If + Past Perfect, would have + past participle. Counterfactual past hypothesis with an impossible past consequence.",
+          "examples": [
+            {
+              "sentence": "If the navigators had checked the weather radar, they would have avoided the cyclone.",
+              "explanation": "Third conditional: past counterfactual action and missed outcome."
+            },
+            {
+              "sentence": "If she hadn't spotted the accounting discrepancy, the company would have lost millions.",
+              "explanation": "Negative counterfactual past hypothesis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Mixed Conditionals",
+      "content": "Combines a past counterfactual condition with a present outcome, or a permanent present state with a past result.",
+      "rules": [
+        {
+          "word": "Type A (Past -> Present)",
+          "rule": "If + Past Perfect, would + bare infinitive. A past action or failure affects current reality.",
+          "examples": [
+            {
+              "sentence": "If he had accepted the diplomatic posting in Paris, he would be working as an ambassador today.",
+              "explanation": "Past decision (Type 3 if-clause) causing a present outcome (Type 2 main clause)."
+            },
+            {
+              "sentence": "If we had invested in solar batteries ten years ago, our factory would be energy independent now.",
+              "explanation": "Past choice directly shaping the present situation."
+            }
+          ]
+        },
+        {
+          "word": "Type B (Present -> Past)",
+          "rule": "If + Past Simple, would have + past participle. A permanent trait or present state influenced a past event.",
+          "examples": [
+            {
+              "sentence": "If she were not so terrified of public speaking, she would have accepted the keynote invitation.",
+              "explanation": "Permanent character trait (Type 2 if-clause) affecting a past decision (Type 3 main clause)."
+            },
+            {
+              "sentence": "If he spoke fluent Mandarin, they would have sent him to lead the Shanghai office.",
+              "explanation": "Ongoing present capability gap that prevented a past opportunity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Inverted Formal Conditionals",
+      "content": "Eliminates 'if' through auxiliary subject-verb inversion, creating sophisticated C1 academic register.",
+      "rules": [
+        {
+          "word": "Should + Subject",
+          "rule": "First Conditional Inversion: Should + subject + bare infinitive ('Should you require assistance, contact us').",
+          "examples": [
+            {
+              "sentence": "Should you require further clarification regarding the contractual terms, please notify our legal division.",
+              "explanation": "Formal inversion replacing 'If you should require'."
+            },
+            {
+              "sentence": "Should any technical anomalies arise during testing, pause the server immediately.",
+              "explanation": "Formal conditional instruction."
+            }
+          ]
+        },
+        {
+          "word": "Were + Subject + to-infinitive",
+          "rule": "Second Conditional Inversion: Were + subject + to-infinitive ('Were the board to approve the proposal, we would expand').",
+          "examples": [
+            {
+              "sentence": "Were the municipality to abolish subway fares, traffic congestion would drop noticeably.",
+              "explanation": "Formal hypothetical inversion replacing 'If the municipality abolished'."
+            },
+            {
+              "sentence": "Were I in your position, I would demand an independent financial audit.",
+              "explanation": "Second conditional inversion using 'were'."
+            }
+          ]
+        },
+        {
+          "word": "Had + Subject + Past Participle",
+          "rule": "Third Conditional Inversion: Had + subject + past participle ('Had we received the dispatch earlier, we would have responded').",
+          "examples": [
+            {
+              "sentence": "Had the aerospace company known about the metal fatigue, they would have grounded the fleet.",
+              "explanation": "Formal inversion replacing 'If the aerospace company had known'."
+            },
+            {
+              "sentence": "Had you alerted emergency services sooner, the warehouse could have been saved.",
+              "explanation": "Third conditional inversion for past regret."
+            }
+          ]
+        },
+        {
+          "word": "Negative Inversion",
+          "rule": "Never contract 'not' with the auxiliary in inverted conditionals ('Had we not intervened', NOT 'Hadn't we intervened').",
+          "examples": [
+            {
+              "sentence": "Had we not intervened in time, the merger would have collapsed completely.",
+              "explanation": "Separates 'Had' and 'not' across the subject ('Had we not...')."
+            },
+            {
+              "sentence": "Were the treaty not ratified by Friday, trade tariffs would resume automatically.",
+              "explanation": "Uncontracted 'not' following the subject in formal inversion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Alternatives to 'If' and Hypothetical Wishes",
+      "content": "Expands conditional flexibility using advanced connectors and expressions of hypothetical desire.",
+      "rules": [
+        {
+          "word": "Unless / Provided that / But for",
+          "rule": "Conditional connectors: Unless ('if not'), provided / providing that, as long as, on condition that, and 'but for (+ noun)'.",
+          "examples": [
+            {
+              "sentence": "The expedition will proceed as scheduled, provided that the weather conditions remain stable.",
+              "explanation": "Conditional connector specifying an essential requirement."
+            },
+            {
+              "sentence": "But for the lifeguard's rapid reaction, the swimmer would have drowned.",
+              "explanation": "'But for + noun phrase' means 'If it hadn't been for...'."
+            }
+          ]
+        },
+        {
+          "word": "Wish / If only + Past Simple",
+          "rule": "Expresses regret or dissatisfaction regarding a current ongoing state ('I wish I knew his name').",
+          "examples": [
+            {
+              "sentence": "I wish our laboratory had enough funding to hire two additional geneticists.",
+              "explanation": "Regret about a current financial limitation."
+            },
+            {
+              "sentence": "If only I lived closer to the coastal marine reserve.",
+              "explanation": "Strong present wish contrary to reality."
+            }
+          ]
+        },
+        {
+          "word": "Wish / If only + Past Perfect",
+          "rule": "Expresses deep regret regarding an irreversible past action ('If only we had consulted the blueprints').",
+          "examples": [
+            {
+              "sentence": "If only we had backed up the server before installing the corrupted update.",
+              "explanation": "Past regret about an action that cannot be undone."
+            },
+            {
+              "sentence": "The architect wished he had insisted on deeper structural foundations.",
+              "explanation": "Retrospective regret using Past Perfect."
+            }
+          ]
+        },
+        {
+          "word": "Wish / If only + Would",
+          "rule": "Expresses frustration with another person's irritating behavior or unwillingness to change.",
+          "examples": [
+            {
+              "sentence": "I wish the project manager would stop micromanaging every single deliverable.",
+              "explanation": "Expressing irritation and desire for someone else to change their behavior."
+            },
+            {
+              "sentence": "If only the rain would stop so we could resume the outdoor excavation.",
+              "explanation": "Expressing impatience with an external situation."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "If I would have known about the traffic jam, I would have taken the train.",
+      "correction": "If I had known about the traffic jam, I would have taken the train.",
+      "why": "Never place 'would' inside an 'if'-clause in standard conditional sentences; the if-clause takes Past Perfect ('had known')."
+    },
+    {
+      "mistake": "Hadn't he reacted so swiftly, the laboratory would have exploded.",
+      "correction": "Had he not reacted so swiftly, the laboratory would have exploded.",
+      "why": "In negative inverted conditionals, 'not' cannot be contracted onto the auxiliary before the subject."
+    },
+    {
+      "mistake": "I wish I would speak three languages fluently.",
+      "correction": "I wish I spoke three languages fluently.",
+      "why": "Do not use 'wish + would' with the same subject to express a static wish about your own abilities; use Past Simple ('spoke')."
+    }
+  ]
+}

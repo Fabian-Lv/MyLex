@@ -1,0 +1,288 @@
+{
+  "topic_slug": "modals",
+  "title": "Modal and Semi-Modal Verbs",
+  "order_index": 2,
+  "level_range": "A2-C1",
+  "summary": "Master core modals, semi-modals, past modal deductions, and nuances of obligation, prohibition, and necessity.",
+  "concepts": [
+    {
+      "concept": "Ability: General vs. Specific Achievement",
+      "content": "Distinguishes between general past potential and successful achievement on a single past occasion.",
+      "rules": [
+        {
+          "word": "Can / Could",
+          "rule": "Expresses general ability in the present and past ('I could run fast in my youth').",
+          "examples": [
+            {
+              "sentence": "She can speak four European languages fluently without any noticeable accent.",
+              "explanation": "General ability in the present expressed with 'can'."
+            },
+            {
+              "sentence": "Before his knee injury, Arthur could swim three kilometres every morning.",
+              "explanation": "General recurring ability in the past expressed with 'could'."
+            }
+          ]
+        },
+        {
+          "word": "Was / Were able to / Managed to",
+          "rule": "Mandatory when referring to a specific, successful outcome on a single occasion in the past.",
+          "examples": [
+            {
+              "sentence": "Despite the blizzard and icy roads, the rescue crew was able to reach the stranded hikers.",
+              "explanation": "Specific successful achievement on a single past occasion ('could reach' is ungrammatical here)."
+            },
+            {
+              "sentence": "After hours of negotiation, the diplomats managed to secure a ceasefire agreement.",
+              "explanation": "'Managed to' highlights overcoming difficulty on one specific past occasion."
+            }
+          ]
+        },
+        {
+          "word": "Could have done",
+          "rule": "Ability or opportunity existed in the past, but the subject failed or chose not to carry it out.",
+          "examples": [
+            {
+              "sentence": "You could have warned me about the executive audit before I submitted the report.",
+              "explanation": "Unrealized past opportunity or implied reprimand."
+            },
+            {
+              "sentence": "She could have accepted the scholarship in Oxford, yet she chose to stay near her family.",
+              "explanation": "Past potential that was intentionally not realized."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Obligation, Prohibition, and Absence of Necessity",
+      "content": "Differentiates internal personal conviction, external regulations, and total freedom from obligation.",
+      "rules": [
+        {
+          "word": "Must",
+          "rule": "Internal obligation imposed by the speaker's own conviction, or formal written regulations.",
+          "examples": [
+            {
+              "sentence": "I really must call my grandmother tonight; it has been far too long.",
+              "explanation": "Internal personal obligation felt by the speaker."
+            },
+            {
+              "sentence": "All laboratory visitors must sign the security register upon arrival.",
+              "explanation": "Formal written institutional regulation."
+            }
+          ]
+        },
+        {
+          "word": "Have to",
+          "rule": "External obligation compelled by laws, company policies, or external circumstances.",
+          "examples": [
+            {
+              "sentence": "Commercial pilots have to undergo comprehensive medical examinations twice a year.",
+              "explanation": "External aviation law requirement."
+            },
+            {
+              "sentence": "We had to reroute the cargo ship because of the severe tropical cyclone.",
+              "explanation": "Past external obligation (must has no past form; 'had to' is used)."
+            }
+          ]
+        },
+        {
+          "word": "Mustn't",
+          "rule": "Absolute prohibition ('it is strictly forbidden').",
+          "examples": [
+            {
+              "sentence": "Personnel mustn't enter the cleanroom without sterile protective apparel.",
+              "explanation": "Strict safety prohibition; unauthorized entry is forbidden."
+            },
+            {
+              "sentence": "You mustn't disclose confidential client data to external contractors.",
+              "explanation": "Absolute legal and professional prohibition."
+            }
+          ]
+        },
+        {
+          "word": "Don't have to / Needn't",
+          "rule": "Absence of obligation ('it is completely optional, though permissible').",
+          "examples": [
+            {
+              "sentence": "You don't have to attend the orientation session if you completed it online.",
+              "explanation": "Lack of necessity; attendance is optional."
+            },
+            {
+              "sentence": "You needn't bring printed copies of the slides; everyone has a tablet.",
+              "explanation": "'Needn't + bare infinitive' expressing absence of immediate obligation."
+            }
+          ]
+        },
+        {
+          "word": "Had better",
+          "rule": "Strong imperative advice carrying an explicit or implicit negative consequence if unheeded.",
+          "examples": [
+            {
+              "sentence": "You had better submit the revised proposal before noon, or the client will cancel the contract.",
+              "explanation": "Urgent advice warning of severe negative repercussions."
+            },
+            {
+              "sentence": "We had better leave immediately if we want to catch the last express train.",
+              "explanation": "Immediate necessity with an implied penalty if ignored."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Present and Future Modal Deduction",
+      "content": "Expresses varying degrees of certainty regarding current situations based on logical reasoning.",
+      "rules": [
+        {
+          "word": "Must be",
+          "rule": "High certainty (95%+) that a condition is true based on compelling evidence.",
+          "examples": [
+            {
+              "sentence": "The executive suite lights are switched off; the director must be in the boardroom.",
+              "explanation": "Logical deduction of high probability based on observable facts."
+            },
+            {
+              "sentence": "Having worked sixteen consecutive hours, the surgical team must be exhausted.",
+              "explanation": "Strong logical conclusion from known circumstances."
+            }
+          ]
+        },
+        {
+          "word": "Can't / Couldn't be",
+          "rule": "High certainty (95%+) that a condition is logically impossible.",
+          "examples": [
+            {
+              "sentence": "That cannot be Arthur's signature; he is currently attending a summit in Tokyo.",
+              "explanation": "High logical deduction of absolute impossibility."
+            },
+            {
+              "sentence": "The engine couldn't be overheating already; we just installed a brand-new radiator.",
+              "explanation": "Logical impossibility based on contradictory evidence."
+            }
+          ]
+        },
+        {
+          "word": "May / Might / Could",
+          "rule": "Moderate possibility (around 50%) that something is true.",
+          "examples": [
+            {
+              "sentence": "The shipment might arrive later this afternoon if customs clearance proceeds smoothly.",
+              "explanation": "Uncertain future possibility (around 50% likelihood)."
+            },
+            {
+              "sentence": "She may be waiting in the main lobby because her mobile phone battery died.",
+              "explanation": "Speculative explanation for a present situation."
+            }
+          ]
+        },
+        {
+          "word": "Speculative 'Can' Restriction",
+          "rule": "'Can' cannot express speculative probability in a specific situation (e.g., NOT 'It can rain tomorrow').",
+          "examples": [
+            {
+              "sentence": "It might rain tomorrow afternoon, so keep an umbrella in your briefcase.",
+              "explanation": "Specific future possibility requires 'may', 'might', or 'could' (never 'can')."
+            },
+            {
+              "sentence": "Winters in northern Scandinavia can be bitterly cold.",
+              "explanation": "'Can' is valid only for general truths or typical characteristics, not single predictions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Past Modal Speculation and Regret",
+      "content": "Constructs hypotheses, deductions, and retrospective evaluations about past events.",
+      "rules": [
+        {
+          "word": "Must have + past participle",
+          "rule": "High certainty that an action occurred in the past.",
+          "examples": [
+            {
+              "sentence": "The runway is covered in ice; the pilot must have anticipated severe turbulence.",
+              "explanation": "Deduction about a past action based on current evidence."
+            },
+            {
+              "sentence": "The vault door is unlocked; someone must have forgotten to engage the electronic seal.",
+              "explanation": "High-probability deduction regarding a past mistake."
+            }
+          ]
+        },
+        {
+          "word": "Can't / Couldn't have + past participle",
+          "rule": "High certainty that a past event was impossible.",
+          "examples": [
+            {
+              "sentence": "He can't have stolen the confidential files; he was on a transatlantic flight at that hour.",
+              "explanation": "Logical certainty that the past action did not occur."
+            },
+            {
+              "sentence": "They couldn't have built this stone aqueduct without advanced hydraulic engineering.",
+              "explanation": "Impossibility of a past event occurring under stated conditions."
+            }
+          ]
+        },
+        {
+          "word": "May / Might / Could have + past participle",
+          "rule": "Speculation about an uncertain past event.",
+          "examples": [
+            {
+              "sentence": "The witness might have misremembered the license plate number due to poor lighting.",
+              "explanation": "Plausible hypothesis about what happened in the past."
+            },
+            {
+              "sentence": "The messenger may have delivered the parcel to the reception desk downstairs.",
+              "explanation": "Tentative speculation about a past event."
+            }
+          ]
+        },
+        {
+          "word": "Needn't have + past participle",
+          "rule": "The subject performed the action, but it proved to be completely unnecessary in retrospect.",
+          "examples": [
+            {
+              "sentence": "We needn't have booked an executive transfer; the hotel provided a complimentary limousine.",
+              "explanation": "An action was carried out that in retrospect was redundant."
+            },
+            {
+              "sentence": "You needn't have translated the entire contract; the client reads English fluently.",
+              "explanation": "Wasted effort already performed before learning it was unnecessary."
+            }
+          ]
+        },
+        {
+          "word": "Didn't need to + infinitive",
+          "rule": "The action was not required, and typically was not performed.",
+          "examples": [
+            {
+              "sentence": "Because we held diplomatic passports, we didn't need to wait in the customs queue.",
+              "explanation": "Not required, so we did not do it."
+            },
+            {
+              "sentence": "The storm cleared before dawn, so the crew didn't need to delay the launch.",
+              "explanation": "Absence of necessity prevented unnecessary action."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "The fire spread through the gallery, but everyone could escape safely.",
+      "correction": "The fire spread through the gallery, but everyone managed to escape safely.",
+      "why": "'Could' denotes general ability only; single successful achievements in difficult circumstances require 'managed to' or 'was/were able to'."
+    },
+    {
+      "mistake": "You mustn't attend the meeting if your flight was delayed.",
+      "correction": "You don't have to attend the meeting if your flight was delayed.",
+      "why": "'Mustn't' implies a strict prohibition, whereas 'don't have to' signifies that attendance is not obligatory."
+    },
+    {
+      "mistake": "He didn't need to buy travel insurance, but he bought it anyway.",
+      "correction": "He needn't have bought travel insurance because his premium credit card already included it.",
+      "why": "When an action was executed unnecessarily, standard English requires 'needn't have + past participle'."
+    }
+  ]
+}

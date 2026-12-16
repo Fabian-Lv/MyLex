@@ -1,0 +1,198 @@
+{
+  "topic_slug": "linkers_prepositions",
+  "title": "Linking Words, Discourse Markers, and Prepositions",
+  "order_index": 10,
+  "level_range": "B1-C1",
+  "summary": "Master contrast, concession, purpose, cause, result linkers, and treacherous prepositional dependent structures.",
+  "concepts": [
+    {
+      "concept": "Concession and Contrast: Despite, In Spite Of, Although, and Whereas",
+      "content": "Contrasts opposing facts while maintaining precise grammatical governance over following noun phrases vs. clauses.",
+      "rules": [
+        {
+          "word": "Although / Even though / Though",
+          "rule": "Followed by a full grammatical clause with Subject + Verb ('Although it rained heavily, we hiked').",
+          "examples": [
+            {
+              "sentence": "Although the preliminary forecast predicted severe drought, heavy monsoon rains arrived on time.",
+              "explanation": "'Although' introduces a full clause containing subject + finite verb."
+            },
+            {
+              "sentence": "Even though she lacked formal training, her architectural designs won first prize.",
+              "explanation": "'Even though' adds strong emphasis to the concession clause."
+            }
+          ]
+        },
+        {
+          "word": "Despite / In spite of",
+          "rule": "Followed strictly by a noun phrase, pronoun, or gerund (-ing), never directly by 'of' after 'despite'.",
+          "examples": [
+            {
+              "sentence": "In spite of facing severe macroeconomic headwinds, the conglomerate expanded its market share.",
+              "explanation": "'In spite of' followed strictly by a gerund phrase ('facing...')."
+            },
+            {
+              "sentence": "Despite the freezing temperatures, the astronomers stayed on the ridge until dawn.",
+              "explanation": "'Despite' followed directly by a noun phrase without 'of'."
+            }
+          ]
+        },
+        {
+          "word": "Despite the fact that",
+          "rule": "Allows a full Subject + Verb clause to follow 'despite' or 'in spite of' ('Despite the fact that it rained heavily, we hiked').",
+          "examples": [
+            {
+              "sentence": "Despite the fact that the vessel sustained hull damage, it safely reached harbor.",
+              "explanation": "Uses 'the fact that' to bridge 'despite' to a complete finite clause."
+            },
+            {
+              "sentence": "In spite of the fact that funds were limited, the clinic remained open overnight.",
+              "explanation": "Full clause governed by 'in spite of the fact that'."
+            }
+          ]
+        },
+        {
+          "word": "However / Nevertheless / Nonetheless",
+          "rule": "Adverbial discourse markers starting a new sentence or preceded by a semicolon, followed by a comma.",
+          "examples": [
+            {
+              "sentence": "The experimental therapy demonstrated undeniable promise; nevertheless, extensive trials remain mandatory.",
+              "explanation": "Formal conjunctive adverb 'nevertheless' following a semicolon."
+            },
+            {
+              "sentence": "Solar energy production rose dramatically last year. However, grid storage remains a challenge.",
+              "explanation": "'However' starts a fresh sentence followed by a comma."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Purpose, Cause, and Result Linkers",
+      "content": "Expresses intentionality, underlying reasons, and resultant outcomes in formal written discourse.",
+      "rules": [
+        {
+          "word": "In order to / So as to",
+          "rule": "Purpose followed by a bare infinitive. Negatives place 'not' before 'to': 'in order not to', 'so as not to'.",
+          "examples": [
+            {
+              "sentence": "The aerospace engineers recalibrated the navigation gyroscopes so as not to deviate from trajectory.",
+              "explanation": "Negative purpose using 'so as not to + bare infinitive'."
+            },
+            {
+              "sentence": "The central bank raised interest rates in order to curb persistent inflation.",
+              "explanation": "Formal purpose construction with 'in order to'."
+            }
+          ]
+        },
+        {
+          "word": "So that / In order that",
+          "rule": "Purpose followed by a full clause: Subject + modal verb (can, could, may, might, will, would).",
+          "examples": [
+            {
+              "sentence": "They encrypted every database partition so that unauthorized hackers could not extract user records.",
+              "explanation": "'So that' followed by subject + past modal 'could not'."
+            },
+            {
+              "sentence": "Let us distribute the agenda early in order that every delegate may prepare remarks.",
+              "explanation": "Formal 'in order that + subject + may'."
+            }
+          ]
+        },
+        {
+          "word": "Due to / Owing to / Because of",
+          "rule": "Followed by a noun phrase or gerund, whereas 'Because / Since / As' introduce a full Subject + Verb clause.",
+          "examples": [
+            {
+              "sentence": "Owing to unprecedented supply chain disruptions, manufacturing deliveries were delayed by two weeks.",
+              "explanation": "'Owing to' governing a noun phrase to introduce an official cause."
+            },
+            {
+              "sentence": "The launch was postponed due to high-altitude wind shear.",
+              "explanation": "'Due to' followed by a noun phrase."
+            }
+          ]
+        },
+        {
+          "word": "Therefore / Consequently / Thus",
+          "rule": "Result discourse markers expressing logical consequence, set off by formal punctuation (period or semicolon + comma).",
+          "examples": [
+            {
+              "sentence": "The sample size was statistically insufficient; consequently, the journal rejected the manuscript.",
+              "explanation": "'Consequently' after a semicolon linking cause to formal outcome."
+            },
+            {
+              "sentence": "Costs tripled within six months; the project was therefore abandoned.",
+              "explanation": "'Therefore' linking economic cause and decision."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Dependent Prepositions and Fixed Collocations",
+      "content": "Specific prepositions bound to verbs, adjectives, and nouns that reject literal translations.",
+      "rules": [
+        {
+          "word": "Verb + Preposition",
+          "rule": "Fixed verbal prepositions: Depend on, approve of, concentrate on, insist on, consist of, succeed in, apologize for, prevent from.",
+          "examples": [
+            {
+              "sentence": "The economic success of the small island nation depends entirely on ecotourism.",
+              "explanation": "'Depend' collocates strictly with 'on', never with 'of'."
+            },
+            {
+              "sentence": "Strict safety interlocks prevent operators from opening the centrifuge mid-cycle.",
+              "explanation": "Pattern: 'prevent + object + from + -ing'."
+            }
+          ]
+        },
+        {
+          "word": "Adjective + Preposition",
+          "rule": "Fixed adjectival prepositions: Interested in, good/bad at, capable of, aware of, keen on, proud of, responsible for, accustomed to.",
+          "examples": [
+            {
+              "sentence": "The lead scientist is fully capable of synthesizing the complex protein compound.",
+              "explanation": "'Capable' collocates strictly with 'of + -ing'."
+            },
+            {
+              "sentence": "Auditors must remain aware of subtle conflicts of interest in corporate reporting.",
+              "explanation": "'Aware' pairs with 'of'."
+            }
+          ]
+        },
+        {
+          "word": "Noun + Preposition",
+          "rule": "Fixed nominal prepositions: Increase in, demand for, solution to, reason for, decrease in, threat to.",
+          "examples": [
+            {
+              "sentence": "Urban planners proposed an innovative solution to chronic traffic congestion.",
+              "explanation": "'Solution' collocates with 'to', not 'of'."
+            },
+            {
+              "sentence": "Global demand for rare-earth minerals has surged sharply over the past decade.",
+              "explanation": "'Demand' collocates with 'for'."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "Despite of the heavy snowfall, all diplomatic flights arrived on schedule.",
+      "correction": "Despite the heavy snowfall, all diplomatic flights arrived on schedule / In spite of the heavy snowfall...",
+      "why": "'Despite' is never followed by 'of'. Use either 'despite' alone or 'in spite of'."
+    },
+    {
+      "mistake": "She locked the vault in order to not let anyone steal the diamonds.",
+      "correction": "She locked the vault in order not to let anyone steal the diamonds.",
+      "why": "The negative marker 'not' must precede the infinitive: 'in order not to', never 'in order to not'."
+    },
+    {
+      "mistake": "The viability of the project depends of international funding.",
+      "correction": "The viability of the project depends on international funding.",
+      "why": "'Depend' always takes the preposition 'on' in English, never 'of'."
+    }
+  ]
+}
