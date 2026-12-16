@@ -1,0 +1,276 @@
+/* dictionary.css - Adapted for Web App */
+
+.dictionary-wrapper {
+    --mylex-bg-main: #071320;
+    --mylex-bg-panel: #0e0c1d;
+    --mylex-cyan: #00c3ff;
+    --mylex-cyan-dim: rgba(0, 195, 255, 0.2);
+    --mylex-text: #ffffff;
+    --mylex-text-muted: #a0a0a0;
+    --mylex-font: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--mylex-font);
+}
+
+.floating-fab-container {
+    z-index: 2147483647 !important;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    overflow: visible;
+}
+
+.fab-input,
+.fab-button,
+.fab-settings-btn,
+.fab-action-btn,
+.fab-lang-select {
+    font-family: inherit;
+}
+
+.fab-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00c3ff 0%, #0080ff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0px 10px 25px rgba(0, 195, 255, 0.4);
+    color: #fff;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer; /* Removed grab since we won't implement drag in web unless requested, keeping simple fixed pos */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.fab-button:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0px 15px 35px rgba(0, 195, 255, 0.6);
+}
+
+.fab-menu {
+    background: var(--mylex-bg-panel);
+    border-radius: 24px;
+    border: 1px solid var(--mylex-cyan-dim);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    width: 320px;
+    padding: 24px;
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: slideInUp 0.3s ease-out;
+    z-index: 1;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.fab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.fab-title {
+    font-weight: 900;
+    font-size: 17.6px;
+    color: var(--mylex-text);
+    text-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
+}
+
+.fab-title span {
+    color: var(--mylex-cyan);
+}
+
+.fab-settings-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--mylex-text-muted);
+    font-size: 17.6px;
+    cursor: pointer;
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.fab-settings-btn:hover {
+    background: var(--mylex-cyan-dim);
+    color: var(--mylex-cyan);
+    border-color: var(--mylex-cyan);
+    transform: rotate(90deg);
+}
+
+.fab-input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 50px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid var(--mylex-cyan-dim);
+    background: var(--mylex-bg-main);
+    color: var(--mylex-text);
+    font-size: 15.2px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.fab-input:focus {
+    border-color: var(--mylex-cyan);
+    box-shadow: inset 0 0 10px rgba(0, 195, 255, 0.2);
+}
+
+.fab-actions-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fab-action-btn {
+    cursor: pointer;
+    height: 45px;
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 19.2px;
+    color: var(--mylex-text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fab-action-btn:hover {
+    background: var(--mylex-cyan-dim);
+    color: var(--mylex-cyan);
+    border-color: var(--mylex-cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 195, 255, 0.2);
+}
+
+.fab-result {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 14px;
+    color: var(--mylex-text);
+    font-size: 15.2px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 4px solid var(--mylex-cyan);
+    max-height: 180px;
+    overflow-y: auto;
+    line-height: 1.5;
+    animation: fadeIn 0.3s ease;
+}
+
+.fab-result::-webkit-scrollbar {
+    width: 6px;
+}
+
+.fab-result::-webkit-scrollbar-thumb {
+    background: var(--mylex-cyan);
+    border-radius: 10px;
+}
+
+.fab-settings-panel {
+    background: var(--mylex-bg-main);
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid var(--mylex-cyan-dim);
+    margin-bottom: 8px;
+}
+
+.fab-language-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.fab-lang-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.fab-lang-label {
+    font-size: 12px;
+    color: var(--mylex-text-muted);
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.fab-lang-arrow {
+    color: var(--mylex-cyan);
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.fab-lang-select {
+    width: 100%;
+    height: 36px;
+    background: #0e0c1d;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0 8px;
+}
+
+.ec-context-scroll {
+    max-height: 50px;
+    overflow-y: auto;
+}
+.ec-context-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.ec-context-scroll::-webkit-scrollbar-thumb {
+    background: var(--mylex-cyan);
+    border-radius: 10px;
+}
+.ec-context-scroll::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.ElementCardOverlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.ElementCardContainer {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    height: 85%;
+    max-height: 800px;
+    background: var(--mylex-bg-main);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 195, 255, 0.25);
+    border: 1px solid var(--mylex-cyan-dim);
+    position: relative;
+}
