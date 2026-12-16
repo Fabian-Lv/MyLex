@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "ADLaM Display", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@layer base {
+  :root {
+    --background: #071320;
+    --foreground: #f8fafc;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'ADLaM Display', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  }
+
+
+  /* --- ESTILOS GLOBALES PARA BARRAS DE SCROLL --- */
+
+  /* Para navegadores basados en WebKit (Chrome, Edge, Safari, Opera) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: rgba(0, 0, 0, 0.2);
+    /* Equivalente a bg-black/20 */
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #00c3ffd2;
+    /* Equivalente a bg-blue-500/30 */
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #00c3ffd2;
+  }
+
+  /* Para Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #00c3ffd2 rgba(0, 0, 0, 0.2);
+  }
+
+  /* --- ESTILOS PARA MARKDOWN --- */
+  .markdown-body {
+    color: #e0e0e0;
+    line-height: 1.7;
+    font-size: 1rem;
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  }
+
+  .markdown-body h1,
+  .markdown-body h2,
+  .markdown-body h3,
+  .markdown-body h4 {
+    color: #00c3ff;
+    font-weight: 700;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    letter-spacing: 0.05em;
+  }
+
+  .markdown-body h3 {
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(0, 195, 255, 0.2);
+    padding-bottom: 0.3em;
+  }
+
+  .markdown-body h4 {
+    font-size: 1.2rem;
+    color: #a0a0a0;
+  }
+
+  .markdown-body p {
+    margin-bottom: 1em;
+  }
+
+  .markdown-body ul {
+    list-style-type: disc;
+    padding-left: 1.5em;
+    margin-bottom: 1em;
+  }
+
+  .markdown-body li {
+    margin-bottom: 0.5em;
+  }
+
+  .markdown-body strong {
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  .markdown-body em {
+    color: #a0a0a0;
+    font-style: italic;
+  }
+}
+
+mark {
+  background-color: rgba(253, 224, 71, 0.65);
+  /* yellow-300/65 */
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
