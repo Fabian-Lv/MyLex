@@ -1,0 +1,111 @@
+{
+  "en": [
+    {
+      "id": "na_match_1",
+      "topic": "nouns_articles",
+      "dynamic": "matching",
+      "instruction": "Match each quantifier with the type of noun it modifies:",
+      "pairs": [
+        {
+          "left": "many / a few",
+          "right": "Plural countable nouns"
+        },
+        {
+          "left": "much / a little",
+          "right": "Uncountable nouns"
+        },
+        {
+          "left": "each / every",
+          "right": "Singular countable nouns"
+        },
+        {
+          "left": "a great deal of",
+          "right": "Uncountable nouns (formal)"
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "Countable plural nouns take many/few; uncountable nouns take much/little/a great deal of; singular nouns take each/every."
+    },
+    {
+      "id": "na_order_1",
+      "topic": "nouns_articles",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words into a grammatically correct sentence:",
+      "words": [
+        "She",
+        "gave",
+        "me",
+        "some",
+        "very",
+        "useful",
+        "advice"
+      ],
+      "expected_answer": "She gave me some very useful advice",
+      "validation_type": "exact_match",
+      "explanation": "'Advice' is uncountable in English, so it cannot be pluralized ('advices') or used with 'a/an'."
+    },
+    {
+      "id": "na_mc_1",
+      "topic": "nouns_articles",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the correct option:",
+      "sentence_parts": [
+        "There is ",
+        " traffic on the motorway today, so we should arrive on time."
+      ],
+      "options": [
+        "few",
+        "a few",
+        "little",
+        "many"
+      ],
+      "expected_answer": "little",
+      "validation_type": "exact_match",
+      "explanation": "'Traffic' is uncountable; 'little' means 'not much' (a positive situation here)."
+    },
+    {
+      "id": "na_fill_1",
+      "topic": "nouns_articles",
+      "dynamic": "fill_in_blank",
+      "instruction": "Insert 'a', 'an', 'the', or '-' (zero article):",
+      "sentence_parts": [
+        "He is studying to become ",
+        " university professor."
+      ],
+      "expected_answer": "a",
+      "validation_type": "exact_match",
+      "explanation": "Although 'university' starts with the letter 'u', it begins with a /j/ consonant sound, so it takes 'a'."
+    },
+    {
+      "id": "na_trans_1",
+      "topic": "nouns_articles",
+      "dynamic": "transformation",
+      "instruction": "Correct the uncountable noun error using 'a piece of':",
+      "word_name": "luggage",
+      "context_sentence": "We only have one luggage for the trip.",
+      "expected_answer": "a piece of luggage",
+      "validation_type": "keyword_inclusion",
+      "explanation": "'Luggage' is uncountable; to count it, use 'a piece of luggage' or 'an item of luggage'."
+    },
+    {
+      "id": "na_mc_2",
+      "topic": "nouns_articles",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct article:",
+      "sentence_parts": [
+        "",
+        " honesty is the best policy."
+      ],
+      "options": [
+        "The",
+        "A",
+        "An",
+        "- (no article)"
+      ],
+      "expected_answer": "- (no article)",
+      "validation_type": "exact_match",
+      "explanation": "Abstract uncountable nouns used in a general sense take no article."
+    }
+  ]
+}

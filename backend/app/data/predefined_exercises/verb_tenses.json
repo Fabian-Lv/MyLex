@@ -1,0 +1,112 @@
+{
+  "en": [
+    {
+      "id": "vt_match_1",
+      "topic": "verb_tenses",
+      "dynamic": "matching",
+      "instruction": "Match each tense with its correct example sentence:",
+      "pairs": [
+        {
+          "left": "Present Simple",
+          "right": "Water boils at 100 degrees Celsius."
+        },
+        {
+          "left": "Present Continuous",
+          "right": "She is currently working on a new project."
+        },
+        {
+          "left": "Present Perfect",
+          "right": "I have lived in Madrid for five years."
+        },
+        {
+          "left": "Past Perfect",
+          "right": "By the time we arrived, the train had left."
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "Present Simple expresses general truths; Present Continuous describes actions in progress now; Present Perfect connects past actions to the present; Past Perfect describes an action completed before another past event."
+    },
+    {
+      "id": "vt_order_1",
+      "topic": "verb_tenses",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words to form a correct Present Perfect Continuous sentence:",
+      "words": [
+        "She",
+        "has",
+        "been",
+        "studying",
+        "English",
+        "for",
+        "three",
+        "hours"
+      ],
+      "expected_answer": "She has been studying English for three hours",
+      "validation_type": "exact_match",
+      "explanation": "Present Perfect Continuous uses has/have + been + verb-ing to emphasize the duration of an ongoing action."
+    },
+    {
+      "id": "vt_mc_1",
+      "topic": "verb_tenses",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct verb form to complete the sentence:",
+      "sentence_parts": [
+        "By next June, I ",
+        " my degree."
+      ],
+      "options": [
+        "will finish",
+        "will have finished",
+        "am finishing",
+        "have finished"
+      ],
+      "expected_answer": "will have finished",
+      "validation_type": "exact_match",
+      "explanation": "Use Future Perfect (will have + past participle) for an action that will be completed before a specific future time ('By next June')."
+    },
+    {
+      "id": "vt_fill_1",
+      "topic": "verb_tenses",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete the sentence with the Past Continuous form of 'watch':",
+      "sentence_parts": [
+        "While I ",
+        " TV, the phone rang."
+      ],
+      "expected_answer": "was watching",
+      "validation_type": "exact_match",
+      "explanation": "Past Continuous (was/were + -ing) describes a background action interrupted by a shorter Past Simple event."
+    },
+    {
+      "id": "vt_trans_1",
+      "topic": "verb_tenses",
+      "dynamic": "transformation",
+      "instruction": "Rewrite using the Past Simple of the verb:",
+      "word_name": "begin",
+      "context_sentence": "The concert begins at 8 PM every Friday.",
+      "expected_answer": "began",
+      "validation_type": "keyword_inclusion",
+      "explanation": "The irregular Past Simple form of 'begin' is 'began' (past participle: 'begun')."
+    },
+    {
+      "id": "vt_mc_2",
+      "topic": "verb_tenses",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the correct option:",
+      "sentence_parts": [
+        "This soup ",
+        " delicious! Did you make it yourself?"
+      ],
+      "options": [
+        "is tasting",
+        "tastes",
+        "has been tasting",
+        "tasted"
+      ],
+      "expected_answer": "tastes",
+      "validation_type": "exact_match",
+      "explanation": "Stative verbs of perception like 'taste' (meaning 'have a flavour') are not normally used in continuous tenses."
+    }
+  ]
+}
