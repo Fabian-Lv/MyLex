@@ -1,0 +1,181 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@keyframes kf_Ala_Secundaria_transform_0 {
+  0% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(276px) translateY(296px) translate(19px, 14px) rotate(0rad) translate(-19px, -14px);
+  }
+  50% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(276px) translateY(296px) translate(19px, 14px) rotate(0.031rad) translate(-19px, -14px);
+  }
+  100% {
+    transform: translateX(276px) translateY(296px) translate(19px, 14px) rotate(0rad) translate(-19px, -14px);
+  }
+}
+#Ala_Secundaria {
+  transform-origin: 0 0;
+  animation: kf_Ala_Secundaria_transform_0 4s linear infinite;
+}
+@keyframes kf_Pico_Inferior_transform_0 {
+  0% {
+    transform: translateY(64.068px) translate(14px, 12px) rotate(0rad) translate(-14px, -12px);
+  }
+  15% {
+    animation-timing-function: ease-in-out;
+    transform: translateY(64.068px) translate(14px, 12px) rotate(0rad) translate(-14px, -12px);
+  }
+  28% {
+    animation-timing-function: ease-in-out;
+    transform: translateY(64.068px) translate(14px, 12px) rotate(0.087rad) translate(-14px, -12px);
+  }
+  40% {
+    animation-timing-function: ease-in-out;
+    transform: translateY(64.068px) translate(14px, 12px) rotate(0.017rad) translate(-14px, -12px);
+  }
+  55% {
+    animation-timing-function: ease-in-out;
+    transform: translateY(64.068px) translate(14px, 12px) rotate(0.105rad) translate(-14px, -12px);
+  }
+  68% {
+    animation-timing-function: ease-in-out;
+    transform: translateY(64.068px) translate(14px, 12px) rotate(0.017rad) translate(-14px, -12px);
+  }
+  82% {
+    transform: translateY(64.068px) translate(14px, 12px) rotate(0rad) translate(-14px, -12px);
+  }
+  100% {
+    transform: translateY(64.068px) translate(14px, 12px) rotate(0rad) translate(-14px, -12px);
+  }
+}
+#Pico_Inferior {
+  transform-origin: 0 0;
+  animation: kf_Pico_Inferior_transform_0 4s linear infinite;
+}
+@keyframes kf_Pico_Superior_transform_0 {
+  0% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(2px) translate(5px, 41.068px) rotate(0rad) translate(-5px, -41.068px);
+  }
+  30% {
+    transform: translateX(2px) translate(5px, 41.068px) rotate(-0.021rad) translate(-5px, -41.068px);
+  }
+  60% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(2px) translate(5px, 41.068px) rotate(-0.021rad) translate(-5px, -41.068px);
+  }
+  100% {
+    transform: translateX(2px) translate(5px, 41.068px) rotate(0rad) translate(-5px, -41.068px);
+  }
+}
+#Pico_Superior {
+  transform-origin: 0 0;
+  animation: kf_Pico_Superior_transform_0 4s linear infinite;
+}
+@keyframes kf_Ojo_Pupila_transform_0 {
+  0% {
+    transform: translateX(37px) translateY(37px) translateX(0px) translateY(0px);
+  }
+  10% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(37px) translateY(37px) translateX(0px) translateY(0px);
+  }
+  25% {
+    transform: translateX(37px) translateY(37px) translateX(14px) translateY(-15px);
+  }
+  42% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(37px) translateY(37px) translateX(14px) translateY(-15px);
+  }
+  58% {
+    transform: translateX(37px) translateY(37px) translateX(-13px) translateY(-14px);
+  }
+  75% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(37px) translateY(37px) translateX(-13px) translateY(-14px);
+  }
+  88% {
+    transform: translateX(37px) translateY(37px) translateX(0px) translateY(0px);
+  }
+  100% {
+    transform: translateX(37px) translateY(37px) translateX(0px) translateY(0px);
+  }
+}
+#Ojo_Pupila {
+  transform-origin: 0 0;
+  animation: kf_Ojo_Pupila_transform_0 4s linear infinite;
+}
+@keyframes kf_Ala_Pensando_transform_0 {
+  0% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(72px) translateY(226.239px) translate(23px, 123.761px) rotate(0rad) translate(-23px, -123.761px);
+  }
+  22% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(72px) translateY(226.239px) translate(23px, 123.761px) rotate(-0.061rad) translate(-23px, -123.761px);
+  }
+  36% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(72px) translateY(226.239px) translate(23px, 123.761px) rotate(0.026rad) translate(-23px, -123.761px);
+  }
+  52% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(72px) translateY(226.239px) translate(23px, 123.761px) rotate(-0.052rad) translate(-23px, -123.761px);
+  }
+  68% {
+    animation-timing-function: ease-in-out;
+    transform: translateX(72px) translateY(226.239px) translate(23px, 123.761px) rotate(0.017rad) translate(-23px, -123.761px);
+  }
+  100% {
+    transform: translateX(72px) translateY(226.239px) translate(23px, 123.761px) rotate(0rad) translate(-23px, -123.761px);
+  }
+}
+#Ala_Pensando {
+  transform-origin: 0 0;
+  animation: kf_Ala_Pensando_transform_0 4s linear infinite;
+}
+</style>
+<g id="gemini-svg__1__4" clip-path="url(#clip0_131_22)">
+<path id="Fondo" d="M400 0H0V400H400V0Z" fill="#22B2DF"/>
+<g id="Cuerpo" transform="translate(62 160)">
+<path id="Vector" d="M0 250C20 190 12 125 14 75C16 35 28 15 43 0H228C228 50 210 85 216 125C223 170 263 208 293 250H0Z" fill="#22B2DF"/>
+<path id="Cuello_Izquierdo" transform="translate(0 18)" d="M0 232C20 172 12 107 14 57C16 27 23 10 33 0" stroke="#0A1D1F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Cuello_Derecho" transform="translate(214.747 65)" d="M78.2529 185C48.2529 143 8.25292 105 1.25292 60C-2.74708 33 3.25292 13 13.2529 0" stroke="#0A1D1F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Ala_Secundaria" transform="translate(276 296)">
+<path id="Ala_Der_Base" d="M8 0C44 12 78 48 98 114H44C26 80 6 44 0 10L8 0Z" fill="#1AA0CC" stroke="#0A1D1F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Ala_Der_Pluma_Linea" transform="translate(42 62)" d="M0 0C12 18 20 36 28 52" stroke="#0A1D1F" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="Cabeza" transform="translate(126 46.6802)">
+<g id="Vector_2">
+<path d="M0 51.3198C28 -12.6802 122 -20.6802 156 49.3198C166 69.3198 168 89.3198 166 105.32" id="Vector_2_bg_0" fill="#22B2DF">
+</path>
+<path d="M0 51.3198C28 -12.6802 122 -20.6802 156 49.3198C166 69.3198 168 89.3198 166 105.32" stroke="#0A1D1F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g id="Pico" transform="translate(178 113.932)">
+<path id="Pico_Inferior" transform="translate(0 64.0682)" d="M0 10C24 46 78 66 126 42L112 12L7 0L0 10Z" fill="#083337" stroke="#0A1D1F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Pico_Superior" transform="translate(2)" d="M0 0.0681818C78 -1.93182 146 40.0682 154 126.068C116 98.0682 62 82.0682 4 80.0682L0 0.0681818Z" fill="#0C454A" stroke="#0A1D1F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Ojo" transform="translate(74 94)">
+<path id="Ojo_Fondo" d="M60 120C93.1371 120 120 93.1371 120 60C120 26.8629 93.1371 0 60 0C26.8629 0 0 26.8629 0 60C0 93.1371 26.8629 120 60 120Z" fill="#8CEAF9" stroke="#0A1D1F" stroke-width="18"/>
+<g id="Ojo_Pupila" transform="translate(37 37)">
+<path id="Vector_3" d="M23 46C35.7025 46 46 35.7025 46 23C46 10.2975 35.7025 0 23 0C10.2975 0 0 10.2975 0 23C0 35.7025 10.2975 46 23 46Z" fill="#29B4E2"/>
+<path id="Vector_4" transform="translate(14.5 14.5)" d="M8.5 17C13.1944 17 17 13.1944 17 8.5C17 3.80558 13.1944 0 8.5 0C3.80558 0 0 3.80558 0 8.5C0 13.1944 3.80558 17 8.5 17Z" fill="#0A1D1F"/>
+</g>
+</g>
+<g id="Ala_Pensando" transform="translate(72 226.239)">
+<path id="Ala_Izq_Base" d="M10 91.761C50 81.761 90 55.761 126 15.761C136 1.76104 152 1.76104 154 13.761C162 -4.23896 178 -4.23896 178 11.761C188 -2.23896 204 5.76104 198 25.761C184 69.761 152 121.761 98 147.761C54 167.761 14 155.761 0 129.761L10 91.761Z" fill="#1AA0CC" stroke="#0A1D1F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Ala_Izq_Sombra_Primarias" transform="translate(44 25.761)" d="M0 112C46 106 98 70 138 0C126 44 96 90 52 114C30 124 12 122 0 112Z" fill="#117A9B"/>
+<g id="Ala_Izq_Lineas_Plumas" transform="translate(102 11.761)">
+<path id="Vector_5" transform="translate(24)" d="M52 0C40 26 22 50 0 70" stroke="#0A1D1F" stroke-width="10" stroke-linecap="round"/>
+<path id="Vector_6" transform="translate(0 2)" d="M52 0C38 22 20 42 0 58" stroke="#0A1D1F" stroke-width="10" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_131_22">
+<rect width="400" height="400" fill="white"/>
+</clipPath>
+</defs>
+</svg>
