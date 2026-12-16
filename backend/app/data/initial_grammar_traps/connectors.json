@@ -1,0 +1,11 @@
+[
+  {
+    "category": "connectors",
+    "level": "B2",
+    "language": "en",
+    "trap_prompt": "despite vs in spite of",
+    "correct_answer": "despite + noun/gerund (without 'of')",
+    "common_mistakes": ["despite of", "despite of the rain"],
+    "explanation": "'Despite' NEVER takes 'of' ('despite the rain'). The phrase that uses 'of' is 'in spite of' ('in spite of the rain')."
+  }
+]

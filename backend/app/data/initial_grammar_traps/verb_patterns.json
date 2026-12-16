@@ -1,0 +1,11 @@
+[
+  {
+    "category": "verb_patterns",
+    "level": "B2",
+    "language": "en",
+    "trap_prompt": "suggest + verb pattern",
+    "correct_answer": "suggest doing / suggest that he (should) do",
+    "common_mistakes": ["suggest him to go", "suggest me to buy"],
+    "explanation": "'Suggest' never takes the pattern 'suggest someone to do'. Say 'suggest going' or 'suggest that he go'."
+  }
+]
