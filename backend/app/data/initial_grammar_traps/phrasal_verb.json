@@ -1,0 +1,11 @@
+[
+  {
+    "category": "phrasal_verb",
+    "level": "B2",
+    "language": "en",
+    "trap_prompt": "look forward to + verb form",
+    "correct_answer": "look forward to + V-ing (gerund)",
+    "common_mistakes": ["look forward to see you", "look forward to hear from you"],
+    "explanation": "In 'look forward to', the word 'to' is a preposition, so the following verb must be in the gerund (-ing) form: 'looking forward to seeing you'."
+  }
+]

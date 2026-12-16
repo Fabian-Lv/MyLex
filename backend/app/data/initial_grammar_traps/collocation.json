@@ -1,0 +1,38 @@
+[
+  {
+    "category": "collocation",
+    "level": "A2",
+    "language": "en",
+    "trap_prompt": "expressing age with 'years'",
+    "correct_answer": "I am 20 years old / I am 20",
+    "common_mistakes": ["I have 20 years", "I have 20 years old"],
+    "explanation": "In English, age is expressed with the verb 'to be' ('I am 20 years old' or simply 'I am 20'), never with 'have'."
+  },
+  {
+    "category": "collocation",
+    "level": "A2",
+    "language": "en",
+    "trap_prompt": "make vs do with 'homework'",
+    "correct_answer": "do homework",
+    "common_mistakes": ["make homework"],
+    "explanation": "Academic tasks and chores collocate with 'do': 'do homework', 'do housework'."
+  },
+  {
+    "category": "collocation",
+    "level": "B1",
+    "language": "en",
+    "trap_prompt": "make vs do with 'mistake'",
+    "correct_answer": "make a mistake",
+    "common_mistakes": ["do a mistake"],
+    "explanation": "Errors and mistakes collocate with 'make': 'make a mistake', never 'do'."
+  },
+  {
+    "category": "collocation",
+    "level": "B2",
+    "language": "en",
+    "trap_prompt": "make vs do with 'research'",
+    "correct_answer": "do research / carry out research",
+    "common_mistakes": ["make a research", "make research"],
+    "explanation": "With 'research', use 'do' ('do research') or 'carry out research'. Note that 'research' is an uncountable noun."
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "en": [
+    {
+      "id": "mod_match_1",
+      "topic": "modals",
+      "dynamic": "matching",
+      "instruction": "Match each modal verb with its primary function:",
+      "pairs": [
+        {
+          "left": "must (deduction)",
+          "right": "She's yawning; she must be exhausted."
+        },
+        {
+          "left": "can't (impossibility)",
+          "right": "That can't be true; I saw him yesterday."
+        },
+        {
+          "left": "should (advice)",
+          "right": "You should get some rest before the exam."
+        },
+        {
+          "left": "needn't have",
+          "right": "You needn't have bought milk; we had plenty."
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "'Must' expresses strong certainty, 'can't' expresses logical impossibility, 'should' gives advice, and 'needn't have + pp' means an action was done unnecessarily."
+    },
+    {
+      "id": "mod_order_1",
+      "topic": "modals",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words to express past regret using a modal:",
+      "words": [
+        "You",
+        "should",
+        "have",
+        "told",
+        "me",
+        "the",
+        "truth",
+        "earlier"
+      ],
+      "expected_answer": "You should have told me the truth earlier",
+      "validation_type": "exact_match",
+      "explanation": "'Should have + past participle' is used to criticize or express regret about a past action that did not happen."
+    },
+    {
+      "id": "mod_mc_1",
+      "topic": "modals",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the correct modal of deduction:",
+      "sentence_parts": [
+        "The streets are wet. It ",
+        " during the night."
+      ],
+      "options": [
+        "must have rained",
+        "can't have rained",
+        "should rain",
+        "would have rained"
+      ],
+      "expected_answer": "must have rained",
+      "validation_type": "exact_match",
+      "explanation": "'Must have + past participle' expresses near-certainty about a past event based on present evidence."
+    },
+    {
+      "id": "mod_fill_1",
+      "topic": "modals",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete the sentence to express lack of obligation in the present (do not use contractions):",
+      "sentence_parts": [
+        "You ",
+        " wear a tie to this meeting; it's casual."
+      ],
+      "expected_answer": "do not have to",
+      "validation_type": "exact_match",
+      "explanation": "'Do not have to' means there is no obligation, whereas 'must not' means prohibition."
+    },
+    {
+      "id": "mod_trans_1",
+      "topic": "modals",
+      "dynamic": "transformation",
+      "instruction": "Rewrite using 'manage to' or 'be able to' for a single past achievement:",
+      "word_name": "escaped",
+      "context_sentence": "The climbers succeeded in reaching the summit despite the storm.",
+      "expected_answer": "were able to",
+      "validation_type": "keyword_inclusion",
+      "explanation": "For a specific past achievement, we use 'was/were able to' or 'managed to' instead of 'could'."
+    },
+    {
+      "id": "mod_mc_2",
+      "topic": "modals",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct option:",
+      "sentence_parts": [
+        "Visitors ",
+        " touch the paintings in the gallery."
+      ],
+      "options": [
+        "don't have to",
+        "mustn't",
+        "needn't",
+        "might not"
+      ],
+      "expected_answer": "mustn't",
+      "validation_type": "exact_match",
+      "explanation": "'Mustn't' expresses strict prohibition."
+    }
+  ]
+}

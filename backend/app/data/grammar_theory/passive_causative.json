@@ -1,0 +1,218 @@
+{
+  "topic_slug": "passive_causative",
+  "title": "Passive Voice and Causative Structures",
+  "order_index": 5,
+  "level_range": "B1-C1",
+  "summary": "Master standard passives across all tenses, impersonal reporting passives, and causative 'have/get something done'.",
+  "concepts": [
+    {
+      "concept": "The Standard Passive Across All Tenses",
+      "content": "Shifts focus from the agent performing the action to the patient receiving the action, emphasizing results and objectivity.",
+      "rules": [
+        {
+          "word": "Be + Past Participle",
+          "rule": "Standard formula: Subject + appropriate tense of 'be' + past participle (+ by agent).",
+          "examples": [
+            {
+              "sentence": "The ancient treaty was ratified by forty-two sovereign nations in Geneva.",
+              "explanation": "Past Simple passive shifting focus to the treaty."
+            },
+            {
+              "sentence": "Thousands of rare manuscripts have been digitized since the archive opened.",
+              "explanation": "Present Perfect passive emphasizing completed institutional progress."
+            }
+          ]
+        },
+        {
+          "word": "Continuous Passives (Being)",
+          "rule": "Continuous passive tenses insert 'being' before the past participle ('is being rebuilt', 'was being transcribed').",
+          "examples": [
+            {
+              "sentence": "A cutting-edge particle accelerator is currently being installed at the facility.",
+              "explanation": "Present Continuous passive highlighting ongoing installation."
+            },
+            {
+              "sentence": "When we entered the gallery, the damaged fresco was being restored by specialists.",
+              "explanation": "Past Continuous passive describing an action in progress."
+            }
+          ]
+        },
+        {
+          "word": "Modal Passives",
+          "rule": "Modal + be / have been + past participle ('The theorem must be proved', 'The error could have been avoided').",
+          "examples": [
+            {
+              "sentence": "All archaeological artifacts must be documented before excavation continues.",
+              "explanation": "Modal passive expressing institutional requirement."
+            },
+            {
+              "sentence": "The structural failure could have been prevented through routine ultrasonic testing.",
+              "explanation": "Past modal passive expressing missed prevention."
+            }
+          ]
+        },
+        {
+          "word": "Agent Omission",
+          "rule": "The 'by' phrase is omitted whenever the agent is unknown, obvious from context, or intentionally kept anonymous.",
+          "examples": [
+            {
+              "sentence": "Two priceless oil paintings were stolen from the municipal museum overnight.",
+              "explanation": "Agent omitted because the thieves are unknown."
+            },
+            {
+              "sentence": "New speed restrictions are strictly enforced along the coastal motorway.",
+              "explanation": "Agent omitted because it is obviously the police."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Impersonal Reporting Passives",
+      "content": "Academic structures used to report claims, beliefs, rumors, and estimates with objective journalistic neutrality.",
+      "rules": [
+        {
+          "word": "It + Passive Verb + That-Clause",
+          "rule": "Pattern 1 (Introductory It): It + passive reporting verb (is said / believed / thought / reported) + that-clause.",
+          "examples": [
+            {
+              "sentence": "It is widely believed that the ancient settlement was abandoned due to prolonged drought.",
+              "explanation": "Impersonal passive with introductory 'It' and a that-clause."
+            },
+            {
+              "sentence": "It has been reported that international trade volume rose by four percent this quarter.",
+              "explanation": "Present Perfect impersonal reporting structure."
+            }
+          ]
+        },
+        {
+          "word": "Subject + Passive Verb + Infinitive",
+          "rule": "Pattern 2 (Personal Subject): Subject + passive reporting verb + to-infinitive (present reference) OR + to have + past participle (past reference).",
+          "examples": [
+            {
+              "sentence": "The fugitive executive is claimed to have fled the country under an assumed identity.",
+              "explanation": "Personal passive with a perfect infinitive referencing an earlier past event."
+            },
+            {
+              "sentence": "The new battery alloy is thought to retain full capacity across five thousand charge cycles.",
+              "explanation": "Personal passive referring to a current property with simple to-infinitive."
+            }
+          ]
+        },
+        {
+          "word": "Common Reporting Verbs",
+          "rule": "Frequently used impersonal verbs: Allege, assume, believe, claim, consider, estimate, presume, report, say, understand.",
+          "examples": [
+            {
+              "sentence": "The sunken galleon is estimated to contain over four tons of silver bullion.",
+              "explanation": "Uses 'be estimated to' for objective academic projection."
+            },
+            {
+              "sentence": "The suspects are alleged to have breached the encrypted banking server.",
+              "explanation": "Journalistic neutrality using 'are alleged to have'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Causative Structures: Have and Get Something Done",
+      "content": "Expresses arranging for a professional or third party to perform a service, or experiencing an unfortunate accident.",
+      "rules": [
+        {
+          "word": "Have / Get + Object + Past Participle",
+          "rule": "Core causative formula used when arranging for someone else to perform a task or service on your behalf.",
+          "examples": [
+            {
+              "sentence": "The pharmaceutical firm had their clinical trials validated by an independent laboratory.",
+              "explanation": "Arranging for a professional third party to perform a complex technical service."
+            },
+            {
+              "sentence": "We are getting the historic courtyard repaved before the diplomatic reception.",
+              "explanation": "Continuous causative expressing an arranged renovation service."
+            }
+          ]
+        },
+        {
+          "word": "Adversity / Unfortunate Events",
+          "rule": "Have + object + past participle also expresses experiencing an unpleasant incident caused by someone else ('She had her passport stolen').",
+          "examples": [
+            {
+              "sentence": "The diplomat had his smartphone hacked while attending the international conference.",
+              "explanation": "Experiencing an unfortunate adverse incident."
+            },
+            {
+              "sentence": "Several commuters had their bicycles stolen outside the central station.",
+              "explanation": "Subject suffers an unwanted action without arranging it."
+            }
+          ]
+        },
+        {
+          "word": "Have vs. Get Nuance",
+          "rule": "'Get' is slightly more informal than 'have', or emphasizes effort, urgency, or overcoming difficulty to accomplish the result.",
+          "examples": [
+            {
+              "sentence": "We must get the server certificate renewed before midnight or our platform goes offline.",
+              "explanation": "Emphasizes urgency to complete the delegated task."
+            },
+            {
+              "sentence": "She finally got her manuscript published after three rounds of peer revisions.",
+              "explanation": "Highlights effort and persistence leading to the outcome."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Causative Person Patterns: Have Someone Do vs. Get Someone to Do",
+      "content": "Nuanced causative constructions where the person performing the task is explicitly named.",
+      "rules": [
+        {
+          "word": "Have + Person + Bare Infinitive",
+          "rule": "Used to give an instruction, delegate authority, or assign a task ('The director had his assistant draft the memo').",
+          "examples": [
+            {
+              "sentence": "The chief architect had the engineering team revise the structural blueprints overnight.",
+              "explanation": "Delegating an instruction via 'have + person + bare infinitive'."
+            },
+            {
+              "sentence": "I will have my paralegal send you the certified copies this afternoon.",
+              "explanation": "Assigning a routine professional task."
+            }
+          ]
+        },
+        {
+          "word": "Get + Person + to-Infinitive",
+          "rule": "Used to persuade, convince, or overcome resistance so someone performs a task ('She finally got the landlord to fix the roof').",
+          "examples": [
+            {
+              "sentence": "After protracted negotiations, the delegates got the minister to sign the bilateral accord.",
+              "explanation": "Persuasion via 'get + person + to-infinitive'."
+            },
+            {
+              "sentence": "How did you get the software team to finish the migration two days early?",
+              "explanation": "Asking how someone persuaded or motivated another party."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "The suspect is believed to steal millions of dollars last year.",
+      "correction": "The suspect is believed to have stolen millions of dollars last year.",
+      "why": "When the reported action occurred prior to the reporting verb, you must use a perfect infinitive ('to have stolen')."
+    },
+    {
+      "mistake": "I must repair my laptop tomorrow by a technician.",
+      "correction": "I must have my laptop repaired tomorrow by a technician.",
+      "why": "When paying a technician to perform a service, use the causative 'have + object + past participle'."
+    },
+    {
+      "mistake": "The professor got the student write the essay again.",
+      "correction": "The professor got the student to write the essay again.",
+      "why": "'Get' followed by a person requires a full to-infinitive ('to write'), unlike 'have' which takes a bare infinitive."
+    }
+  ]
+}

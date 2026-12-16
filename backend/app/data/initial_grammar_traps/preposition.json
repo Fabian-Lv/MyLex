@@ -1,0 +1,38 @@
+[
+  {
+    "category": "preposition",
+    "level": "A1",
+    "language": "en",
+    "trap_prompt": "explain + indirect object pronoun",
+    "correct_answer": "explain to me",
+    "common_mistakes": ["explain me"],
+    "explanation": "The verb 'explain' cannot take a direct indirect object pronoun in English: say 'explain to me' or 'explain it to me', never 'explain me'."
+  },
+  {
+    "category": "preposition",
+    "level": "B1",
+    "language": "en",
+    "trap_prompt": "depend + preposition",
+    "correct_answer": "depend on",
+    "common_mistakes": ["depend of", "depend from"],
+    "explanation": "In English, always say 'depend on' (or 'upon'), never 'depend of' or 'depend from'."
+  },
+  {
+    "category": "preposition",
+    "level": "B1",
+    "language": "en",
+    "trap_prompt": "listen + preposition (when followed by an object)",
+    "correct_answer": "listen to",
+    "common_mistakes": ["listen the music", "listen music"],
+    "explanation": "'Listen' requires the preposition 'to' when followed by a direct object: 'listen to music'."
+  },
+  {
+    "category": "preposition",
+    "level": "B2",
+    "language": "en",
+    "trap_prompt": "interested + preposition",
+    "correct_answer": "interested in",
+    "common_mistakes": ["interested on", "interested for", "interested at"],
+    "explanation": "The adjective 'interested' always collocates with the preposition 'in'."
+  }
+]

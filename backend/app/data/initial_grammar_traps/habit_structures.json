@@ -1,0 +1,11 @@
+[
+  {
+    "category": "habit_structures",
+    "level": "B2",
+    "language": "en",
+    "trap_prompt": "used to do vs be used to doing",
+    "correct_answer": "used to + infinitive (past habit) vs be used to + V-ing (accustomed to)",
+    "common_mistakes": ["I am used to wake up early", "I used to getting up early"],
+    "explanation": "'Used to + infinitive' expresses a past habit ('I used to live in London'). 'Be used to + gerund' means being accustomed to something ('I am used to waking up early')."
+  }
+]

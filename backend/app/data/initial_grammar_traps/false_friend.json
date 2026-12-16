@@ -1,0 +1,20 @@
+[
+  {
+    "category": "false_friend",
+    "level": "B1",
+    "language": "en",
+    "trap_prompt": "actually vs currently",
+    "correct_answer": "actually means 'in fact' / currently means 'at present'",
+    "common_mistakes": ["using actually to mean currently / at present"],
+    "explanation": "'Actually' does not mean 'at present'; it means 'in fact' or 'really'. To say 'at present', use 'currently' or 'nowadays'."
+  },
+  {
+    "category": "false_friend",
+    "level": "B1",
+    "language": "en",
+    "trap_prompt": "embarrassed vs pregnant",
+    "correct_answer": "embarrassed means 'ashamed' / pregnant means 'expecting a baby'",
+    "common_mistakes": ["saying embarrassed when meaning pregnant"],
+    "explanation": "'Embarrassed' means feeling ashamed or awkward. Expecting a baby is 'pregnant'."
+  }
+]

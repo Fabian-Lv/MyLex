@@ -1,0 +1,218 @@
+{
+  "topic_slug": "verb_patterns",
+  "title": "Verb Patterns: Gerunds vs. Infinitives",
+  "order_index": 3,
+  "level_range": "B1-C1",
+  "summary": "Master verbs followed by gerunds, full infinitives, bare infinitives, prepositions, and verbs that alter meaning with both.",
+  "concepts": [
+    {
+      "concept": "Verbs Followed Exclusively by Gerunds (-ing)",
+      "content": "Specific verbs and expressions that systematically take a gerund acting as the direct object.",
+      "rules": [
+        {
+          "word": "Gerund-Only Verbs",
+          "rule": "Core verbs followed strictly by -ing: Admit, avoid, consider, delay, deny, enjoy, escape, finish, imagine, involve, postpone, recommend, suggest.",
+          "examples": [
+            {
+              "sentence": "The board recommended postponing the initial public offering until market stability returns.",
+              "explanation": "'Recommend' and 'postpone' both require the gerund form."
+            },
+            {
+              "sentence": "The committee avoided making any hasty announcements before verifying the lab results.",
+              "explanation": "'Avoid' is always followed by a gerund."
+            }
+          ]
+        },
+        {
+          "word": "Prepositions + -ing",
+          "rule": "Every verb directly following a preposition or phrasal verb ending in a preposition must take the -ing form ('insist on doing', 'look forward to meeting').",
+          "examples": [
+            {
+              "sentence": "She has always looked forward to leading an international research expedition.",
+              "explanation": "'To' is a preposition here, requiring the gerund 'leading'."
+            },
+            {
+              "sentence": "Despite facing steep competition, he succeeded in launching the clean-tech startup.",
+              "explanation": "'In' is a preposition governing 'launching'."
+            }
+          ]
+        },
+        {
+          "word": "Idiomatic Gerund Expressions",
+          "rule": "Expressions followed by -ing: It is no use / good, there is no point in, be worth, can't help, can't stand.",
+          "examples": [
+            {
+              "sentence": "There is no point in appealing the verdict without fresh forensic evidence.",
+              "explanation": "'There is no point in' always takes a gerund."
+            },
+            {
+              "sentence": "The newly restored botanical conservatory is definitely worth visiting.",
+              "explanation": "'Be worth' takes an active -ing verb directly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Verbs Followed Exclusively by to-Infinitives",
+      "content": "Verbs that require a full infinitive with 'to' to denote intention, future action, or decision.",
+      "rules": [
+        {
+          "word": "Infinitive-Only Verbs",
+          "rule": "Core verbs taking to-infinitive: Afford, agree, appear, arrange, choose, decide, demand, fail, hesitate, hope, manage, offer, plan, promise, refuse, tend, threaten.",
+          "examples": [
+            {
+              "sentence": "The administration refused to negotiate with the striking union leaders.",
+              "explanation": "'Refuse' is followed by the to-infinitive."
+            },
+            {
+              "sentence": "Smaller municipal hospitals often struggle to afford cutting-edge diagnostic equipment.",
+              "explanation": "'Afford' takes a full to-infinitive."
+            }
+          ]
+        },
+        {
+          "word": "Verb + Object + to-Infinitive",
+          "rule": "Verbs requiring an object before the full infinitive: Advise, allow, convince, encourage, forbid, force, permit, persuade, remind, warn.",
+          "examples": [
+            {
+              "sentence": "The legal advisor convinced the executive to settle the dispute out of court.",
+              "explanation": "Pattern: convince + object + to-infinitive."
+            },
+            {
+              "sentence": "Safety regulations forbid unauthorized technicians to enter the high-voltage enclosure.",
+              "explanation": "Pattern: forbid + object + to-infinitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Dual-Pattern Verbs with Dramatic Meaning Change",
+      "content": "High-frequency Cambridge B2/C1 verbs where choosing a gerund versus an infinitive radically shifts meaning.",
+      "rules": [
+        {
+          "word": "Remember / Forget (+ to vs. -ing)",
+          "rule": "+ to-do = duty or task to execute in the future ('Remember to lock the vault'); + doing = recalling a past memory ('I remember locking the vault').",
+          "examples": [
+            {
+              "sentence": "Please remember to submit your travel receipts to accounting before Friday.",
+              "explanation": "Fulfilling an obligatory future duty (+ to-infinitive)."
+            },
+            {
+              "sentence": "I vividly remember walking across the Golden Gate Bridge in thick fog.",
+              "explanation": "Recalling a vivid past memory (+ -ing)."
+            }
+          ]
+        },
+        {
+          "word": "Stop (+ to vs. -ing)",
+          "rule": "+ to-do = pause one activity in order to do another ('He stopped to smoke'); + doing = quit or cease an ongoing activity ('He stopped smoking').",
+          "examples": [
+            {
+              "sentence": "During the mountain ascent, the hikers stopped to admire the glacial valley.",
+              "explanation": "Paused walking in order to admire the view (+ to-infinitive)."
+            },
+            {
+              "sentence": "The factory stopped emitting untreated steam after installing ceramic filters.",
+              "explanation": "Ceased the activity completely (+ -ing)."
+            }
+          ]
+        },
+        {
+          "word": "Try (+ to vs. -ing)",
+          "rule": "+ to-do = exert effort toward a difficult goal ('Try to open the jammed lock'); + doing = experiment with a method to test results ('Try lubricating the lock').",
+          "examples": [
+            {
+              "sentence": "We tried to lift the submerged bronze statue, but the cables snapped under its weight.",
+              "explanation": "Exerted effort toward a hard physical task (+ to-infinitive)."
+            },
+            {
+              "sentence": "If the login page freezes, try clearing your browser cache and refreshing.",
+              "explanation": "Suggests an experimental troubleshooting method (+ -ing)."
+            }
+          ]
+        },
+        {
+          "word": "Regret (+ to vs. -ing)",
+          "rule": "+ to-do = formally announce unpleasant news ('We regret to inform you...'); + doing = feel remorse for a past action ('She regretted resigning').",
+          "examples": [
+            {
+              "sentence": "We regret to inform passengers that Flight 402 has been cancelled due to fog.",
+              "explanation": "Formal delivery of bad news (+ to-infinitive)."
+            },
+            {
+              "sentence": "The investor deeply regretted selling his shares prior to the product launch.",
+              "explanation": "Remorse regarding a past choice (+ -ing)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Bare Infinitives and Causative Verbs",
+      "content": "Structures where the infinitive particle 'to' is omitted following causative or perception verbs.",
+      "rules": [
+        {
+          "word": "Make / Let (Active)",
+          "rule": "Subject + make / let + object + bare infinitive without 'to' ('They made him sign the confession').",
+          "examples": [
+            {
+              "sentence": "The strict regulations made all chemical laboratories update their safety protocols.",
+              "explanation": "Active causative 'make + object + bare infinitive'."
+            },
+            {
+              "sentence": "The museum curator let the visiting scholars examine the rare papyrus under UV light.",
+              "explanation": "Active 'let + object + bare infinitive'."
+            }
+          ]
+        },
+        {
+          "word": "Be made + to-Infinitive (Passive)",
+          "rule": "In the passive voice, 'make' requires a full to-infinitive ('He was made to sign'). 'Let' cannot be passive and becomes 'be allowed to'.",
+          "examples": [
+            {
+              "sentence": "The suspect was made to surrender his passport to the border authority.",
+              "explanation": "Passive construction demands 'be made + to-infinitive'."
+            },
+            {
+              "sentence": "Journalists were not allowed to film inside the classified testing hangar.",
+              "explanation": "'Let' transforms to 'be allowed to' in passive structures."
+            }
+          ]
+        },
+        {
+          "word": "Verbs of Perception",
+          "rule": "Hear, see, watch, notice + object + bare infinitive (witnessed entire completed action) vs. -ing (witnessed action in progress).",
+          "examples": [
+            {
+              "sentence": "I watched the master watchmaker assemble the entire tourbillon mechanism from start to finish.",
+              "explanation": "Bare infinitive 'assemble' implies witnessing the full completed process."
+            },
+            {
+              "sentence": "As we drove past the shipyard, we saw workers welding the steel hull.",
+              "explanation": "Gerund 'welding' captures an ongoing snapshot in progress."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "The lead researcher suggested to postpone the trial.",
+      "correction": "The lead researcher suggested postponing the trial / suggested that we postpone the trial.",
+      "why": "'Suggest' cannot be followed by an infinitive with 'to'; it requires a gerund or a 'that'-clause."
+    },
+    {
+      "mistake": "We look forward to hear from you soon.",
+      "correction": "We look forward to hearing from you soon.",
+      "why": "In 'look forward to', 'to' is a preposition, which requires a gerund instead of a base verb."
+    },
+    {
+      "mistake": "The security officer made him to open his briefcase.",
+      "correction": "The security officer made him open his briefcase.",
+      "why": "Active causative 'make' takes a bare infinitive without 'to'."
+    }
+  ]
+}

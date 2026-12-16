@@ -1,0 +1,112 @@
+{
+  "en": [
+    {
+      "id": "lp_match_1",
+      "topic": "linkers_prepositions",
+      "dynamic": "matching",
+      "instruction": "Match each linker with the grammatical structure that follows it:",
+      "pairs": [
+        {
+          "left": "Although / Even though",
+          "right": "Subject + Verb clause"
+        },
+        {
+          "left": "Despite / In spite of",
+          "right": "Noun, pronoun, or -ing"
+        },
+        {
+          "left": "Because of / Due to",
+          "right": "Noun phrase (reason)"
+        },
+        {
+          "left": "In order to / So as to",
+          "right": "Infinitive verb (purpose)"
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "'Although' introduces a full clause, while 'Despite' and 'Because of' are prepositions followed by nouns or -ing."
+    },
+    {
+      "id": "lp_order_1",
+      "topic": "linkers_prepositions",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words to form a concession sentence with 'Despite':",
+      "words": [
+        "Despite",
+        "the",
+        "heavy",
+        "rain,",
+        "we",
+        "enjoyed",
+        "the",
+        "concert"
+      ],
+      "expected_answer": "Despite the heavy rain, we enjoyed the concert",
+      "validation_type": "exact_match",
+      "explanation": "'Despite' is followed directly by a noun phrase without 'of'."
+    },
+    {
+      "id": "lp_mc_1",
+      "topic": "linkers_prepositions",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the correct preposition:",
+      "sentence_parts": [
+        "She is responsible ",
+        " managing the entire marketing team."
+      ],
+      "options": [
+        "of",
+        "to",
+        "for",
+        "with"
+      ],
+      "expected_answer": "for",
+      "validation_type": "exact_match",
+      "explanation": "The adjective 'responsible' always collocates with 'for' + noun/-ing."
+    },
+    {
+      "id": "lp_fill_1",
+      "topic": "linkers_prepositions",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete the sentence with the correct preposition:",
+      "sentence_parts": [
+        "We arrived ",
+        " Madrid late at night."
+      ],
+      "expected_answer": "in",
+      "validation_type": "exact_match",
+      "explanation": "Use 'arrive in' for cities and countries, and 'arrive at' for specific buildings or events."
+    },
+    {
+      "id": "lp_trans_1",
+      "topic": "linkers_prepositions",
+      "dynamic": "transformation",
+      "instruction": "Rewrite using 'in spite of' instead of 'although':",
+      "word_name": "in spite of",
+      "context_sentence": "Although he was exhausted, he finished the marathon.",
+      "expected_answer": "in spite of being",
+      "validation_type": "keyword_inclusion",
+      "explanation": "'In spite of' can be followed by a gerund ('being exhausted') or 'the fact that + clause'."
+    },
+    {
+      "id": "lp_mc_2",
+      "topic": "linkers_prepositions",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct option:",
+      "sentence_parts": [
+        "I'll take an umbrella ",
+        " it rains later."
+      ],
+      "options": [
+        "in case",
+        "unless",
+        "despite",
+        "so that"
+      ],
+      "expected_answer": "in case",
+      "validation_type": "exact_match",
+      "explanation": "'In case' expresses a precaution for a possible future event."
+    }
+  ]
+}

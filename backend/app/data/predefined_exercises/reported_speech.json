@@ -1,0 +1,113 @@
+{
+  "en": [
+    {
+      "id": "rep_match_1",
+      "topic": "reported_speech",
+      "dynamic": "matching",
+      "instruction": "Match each direct speech expression with its reported equivalent:",
+      "pairs": [
+        {
+          "left": "\"I am tired.\"",
+          "right": "He said he was tired."
+        },
+        {
+          "left": "\"I will call tomorrow.\"",
+          "right": "She said she would call the next day."
+        },
+        {
+          "left": "\"Where do you live?\"",
+          "right": "He asked me where I lived."
+        },
+        {
+          "left": "\"Don't touch that!\"",
+          "right": "She told me not to touch that."
+        }
+      ],
+      "expected_answer": "matched",
+      "validation_type": "exact_match",
+      "explanation": "Reported speech shifts tenses back one step, changes time expressions, uses statement word order in questions, and uses 'tell + object + (not) to + infinitive' for commands."
+    },
+    {
+      "id": "rep_order_1",
+      "topic": "reported_speech",
+      "dynamic": "sentence_ordering",
+      "instruction": "Arrange the words to form a correct reported question:",
+      "words": [
+        "She",
+        "asked",
+        "me",
+        "if",
+        "I",
+        "had",
+        "seen",
+        "her",
+        "keys"
+      ],
+      "expected_answer": "She asked me if I had seen her keys",
+      "validation_type": "exact_match",
+      "explanation": "Reported yes/no questions use 'if' or 'whether' followed by normal subject + verb word order (no 'did')."
+    },
+    {
+      "id": "rep_mc_1",
+      "topic": "reported_speech",
+      "dynamic": "multiple_choice",
+      "instruction": "Choose the correct reporting verb pattern:",
+      "sentence_parts": [
+        "He denied ",
+        " the confidential documents."
+      ],
+      "options": [
+        "to steal",
+        "stealing",
+        "that he steal",
+        "to have steal"
+      ],
+      "expected_answer": "stealing",
+      "validation_type": "exact_match",
+      "explanation": "'Deny' is followed by a gerund (-ing) or a 'that'-clause."
+    },
+    {
+      "id": "rep_fill_1",
+      "topic": "reported_speech",
+      "dynamic": "fill_in_blank",
+      "instruction": "Complete the reported sentence with the correct verb:",
+      "sentence_parts": [
+        "She ",
+        " me that the meeting had been cancelled."
+      ],
+      "expected_answer": "told",
+      "validation_type": "exact_match",
+      "explanation": "Use 'tell' when an indirect object ('me') follows immediately; use 'say' when there is no object or with 'to me'."
+    },
+    {
+      "id": "rep_trans_1",
+      "topic": "reported_speech",
+      "dynamic": "transformation",
+      "instruction": "Rewrite using the reporting verb 'apologized for':",
+      "word_name": "apologized",
+      "context_sentence": "\"I'm sorry I arrived late,\" Mark said.",
+      "expected_answer": "apologized for arriving",
+      "validation_type": "keyword_inclusion",
+      "explanation": "'Apologize for' is followed by a gerund (-ing): 'Mark apologized for arriving late'."
+    },
+    {
+      "id": "rep_mc_2",
+      "topic": "reported_speech",
+      "dynamic": "multiple_choice",
+      "instruction": "Select the correct option:",
+      "sentence_parts": [
+        "The doctor advised him ",
+        " more exercise."
+      ],
+      "options": [
+        "taking",
+        "to take",
+        "take",
+        "that he takes"
+      ],
+      "expected_answer": "to take",
+      "validation_type": "exact_match",
+      "explanation": "'Advise + object' takes a to-infinitive."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "category": "transformation",
+    "level": "B1",
+    "language": "en",
+    "trap_prompt": "success (noun) -> succeed (verb) -> successful (adj)",
+    "correct_answer": "succeed",
+    "common_mistakes": ["to success", "successed"],
+    "explanation": "'Success' is a noun. The derived verb is 'succeed' (regular past tense: 'succeeded').",
+    "base_form": "success",
+    "target_form": "succeed",
+    "transformation_type": "noun_to_verb"
+  },
+  {
+    "category": "transformation",
+    "level": "B1",
+    "language": "en",
+    "trap_prompt": "wide (adj) -> width (noun) -> widen (verb)",
+    "correct_answer": "widen",
+    "common_mistakes": ["width up", "make wide"],
+    "explanation": "The correct verb meaning 'to make wider' in Use of English is 'widen'.",
+    "base_form": "wide",
+    "target_form": "widen",
+    "transformation_type": "adj_to_verb"
+  },
+  {
+    "category": "transformation",
+    "level": "B2",
+    "language": "en",
+    "trap_prompt": "strong (adj) -> strength (noun) -> strengthen (verb)",
+    "correct_answer": "strengthen",
+    "common_mistakes": ["to strong", "strongen"],
+    "explanation": "The verb derived from 'strong' (adj) and 'strength' (noun) is 'strengthen' (to make stronger).",
+    "base_form": "strong",
+    "target_form": "strengthen",
+    "transformation_type": "adj_to_verb"
+  },
+  {
+    "category": "transformation",
+    "level": "C1",
+    "language": "en",
+    "trap_prompt": "deep (adj) -> depth (noun) -> deepen (verb)",
+    "correct_answer": "deepen",
+    "common_mistakes": ["deep up", "make deep"],
+    "explanation": "The verb derived from 'deep' (adj) and 'depth' (noun) is 'deepen' (to make deeper or intensify).",
+    "base_form": "deep",
+    "target_form": "deepen",
+    "transformation_type": "adj_to_verb"
+  }
+]

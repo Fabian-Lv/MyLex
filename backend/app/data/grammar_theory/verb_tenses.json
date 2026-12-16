@@ -1,0 +1,452 @@
+{
+  "topic_slug": "verb_tenses",
+  "title": "The English Tense & Aspect System",
+  "order_index": 1,
+  "level_range": "A1-C1",
+  "summary": "Master the interaction between time (present, past, future) and aspect (simple, continuous, perfect, perfect continuous).",
+  "concepts": [
+    {
+      "concept": "Present Simple",
+      "content": "Used for permanent truths, universal facts, habitual routines, and scheduled official timetables.",
+      "rules": [
+        {
+          "word": "Affirmative (+ -s / -es)",
+          "rule": "Subject + base verb (+ -s/-es for he/she/it). Expresses permanent states, routines, and scientific laws.",
+          "examples": [
+            {
+              "sentence": "Water boils at 100 degrees Celsius under standard atmospheric pressure.",
+              "explanation": "Scientific law and universal truth."
+            },
+            {
+              "sentence": "The international express train departs at 08:15 every morning.",
+              "explanation": "Fixed official timetable or calendar schedule."
+            }
+          ]
+        },
+        {
+          "word": "Do / Does (Negatives & Questions)",
+          "rule": "Negatives and questions are formed using auxiliary 'do / does' followed by the base verb ('Does he work here? He does not work here.').",
+          "examples": [
+            {
+              "sentence": "Does the municipal library open on public holidays?",
+              "explanation": "Interrogative formed with 'Does' + subject + bare verb."
+            },
+            {
+              "sentence": "This laboratory does not accept unscheduled walk-in samples.",
+              "explanation": "Negative statement using 'does not + base verb'."
+            }
+          ]
+        },
+        {
+          "word": "Stative Verbs",
+          "rule": "Verbs expressing perception, emotion, cognition, and possession (know, believe, understand, belong, taste) strictly reject continuous tenses.",
+          "examples": [
+            {
+              "sentence": "I believe that consistent daily practice leads to lasting fluency.",
+              "explanation": "'Believe' describes a mental state, so Present Simple is required."
+            },
+            {
+              "sentence": "That rare Stradivarius violin belongs to the national conservatory.",
+              "explanation": "'Belong' expresses possession and never takes '-ing'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Present Continuous",
+      "content": "Describes actions occurring right now, temporary situations, evolving trends, and irritating habits with 'always'.",
+      "rules": [
+        {
+          "word": "Am / Is / Are + Verb-ing",
+          "rule": "Core formation used for actions actively taking place at the exact moment of speaking.",
+          "examples": [
+            {
+              "sentence": "The lead economist is currently presenting quarterly inflation data to the board.",
+              "explanation": "Action happening right at this moment."
+            },
+            {
+              "sentence": "Look outside: snow is beginning to accumulate on the runway.",
+              "explanation": "Immediate observable action in progress."
+            }
+          ]
+        },
+        {
+          "word": "Temporary Actions & Trends",
+          "rule": "Describes temporary projects or evolving situations occurring around the present period.",
+          "examples": [
+            {
+              "sentence": "She is temporarily working from our Zurich branch while the London office is renovated.",
+              "explanation": "Temporary living/working situation rather than permanent."
+            },
+            {
+              "sentence": "Global solar manufacturing costs are steadily declining year after year.",
+              "explanation": "Developing long-term trend."
+            }
+          ]
+        },
+        {
+          "word": "Always / Constantly (Irritation)",
+          "rule": "Expresses speaker annoyance or criticism about a repeated irritating habit when combined with 'always' or 'constantly'.",
+          "examples": [
+            {
+              "sentence": "He is constantly leaving his confidential documents unattended on the desk.",
+              "explanation": "Expressing irritation and criticism with 'constantly'."
+            },
+            {
+              "sentence": "My colleague is always interrupting other speakers during client briefings.",
+              "explanation": "Complaining about a persistent annoying habit."
+            }
+          ]
+        },
+        {
+          "word": "Future Arrangements",
+          "rule": "Refers to confirmed personal or business arrangements already scheduled with other parties.",
+          "examples": [
+            {
+              "sentence": "We are meeting the external auditors at three o'clock tomorrow afternoon.",
+              "explanation": "Confirmed future appointment with third parties."
+            },
+            {
+              "sentence": "I am flying to Frankfurt on Tuesday morning to sign the supply contract.",
+              "explanation": "Booked travel arrangement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Present Perfect Simple",
+      "content": "Connects past actions directly with the present moment, focusing on completed experience, unfinished time frames, and present consequences.",
+      "rules": [
+        {
+          "word": "Have / Has + Past Participle",
+          "rule": "Core formation connecting completed past actions or life experiences to present relevance without a specific past date.",
+          "examples": [
+            {
+              "sentence": "The finance committee has just approved the proposed annual budget.",
+              "explanation": "Recent completed action with immediate relevance to current decisions."
+            },
+            {
+              "sentence": "Have you ever visited the CERN particle physics facility in Switzerland?",
+              "explanation": "Life experience up to the present moment."
+            }
+          ]
+        },
+        {
+          "word": "Unfinished Time Frames",
+          "rule": "Used with open time periods that have not yet ended, such as 'this week', 'today', 'so far', and 'in recent years'.",
+          "examples": [
+            {
+              "sentence": "Dr. Miller has published three groundbreaking papers on neural networks this year.",
+              "explanation": "Action completed within an unfinished time period ('this year')."
+            },
+            {
+              "sentence": "So far this month, our engineering division has resolved forty critical tickets.",
+              "explanation": "'So far' signals an open ongoing period."
+            }
+          ]
+        },
+        {
+          "word": "Just / Already / Yet / Since / For",
+          "rule": "Time adverbs pairing naturally with Present Perfect: 'since' + starting point vs. 'for' + duration; 'yet' in negatives/questions.",
+          "examples": [
+            {
+              "sentence": "She has directed the marine biology institute since 2018.",
+              "explanation": "'Since' marks the exact starting year."
+            },
+            {
+              "sentence": "The board has not released its final environmental impact report yet.",
+              "explanation": "'Yet' sits at the end of negative Present Perfect statements."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Present Perfect Continuous",
+      "content": "Focuses on the ongoing duration, physical process, or visible result of an activity that began in the past and continues to the present.",
+      "rules": [
+        {
+          "word": "Have / Has been + Verb-ing",
+          "rule": "Formation highlighting ongoing duration from a past starting point up to the present moment.",
+          "examples": [
+            {
+              "sentence": "How long have you been studying structural engineering?",
+              "explanation": "Inquiring about cumulative duration up to the present moment."
+            },
+            {
+              "sentence": "They have been negotiating the maritime trade pact since early January.",
+              "explanation": "Unfinished process continuing right up to now."
+            }
+          ]
+        },
+        {
+          "word": "Focus on Ongoing Process",
+          "rule": "Emphasizes the effort, continuity, and duration of the activity itself rather than whether it reached completion.",
+          "examples": [
+            {
+              "sentence": "The restoration artists have been cleaning the 15th-century mural for six months.",
+              "explanation": "Stresses the continuous effort rather than a completed count."
+            },
+            {
+              "sentence": "We have been testing different battery electrolytes all afternoon.",
+              "explanation": "Highlights continuous experimental work."
+            }
+          ]
+        },
+        {
+          "word": "Visible Present Evidence",
+          "rule": "Explains a current observable state or physical consequence caused by a recent ongoing activity (exhaustion, dirt, wet streets).",
+          "examples": [
+            {
+              "sentence": "I am exhausted because I have been reviewing audit reports for six straight hours.",
+              "explanation": "Visible physical effect resulting from an extended ongoing process."
+            },
+            {
+              "sentence": "Your boots are covered in mud — have you been hiking along the marsh trail?",
+              "explanation": "Observable physical evidence explaining a just-finished continuous action."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Past Simple & Past Continuous",
+      "content": "Contrasts definitive completed past actions with background narrative scenes and interrupted activities.",
+      "rules": [
+        {
+          "word": "Past Simple",
+          "rule": "Used for definitive, completed actions at a specific, stated, or clearly implied moment in the past.",
+          "examples": [
+            {
+              "sentence": "The corporation established its headquarters in Zurich in 1998.",
+              "explanation": "Single completed historical action at a fixed past date."
+            },
+            {
+              "sentence": "Did the expedition reach the polar research station before nightfall?",
+              "explanation": "Completed past event inquiry using 'Did + bare verb'."
+            }
+          ]
+        },
+        {
+          "word": "Past Continuous",
+          "rule": "Describes an action in progress at a specific past moment or sets an atmospheric narrative background scene.",
+          "examples": [
+            {
+              "sentence": "At midnight, heavy rain was drumming against the conservatory glass.",
+              "explanation": "Atmospheric scene in progress at a specific past time."
+            },
+            {
+              "sentence": "What were the night-shift engineers doing at 02:30 when the alarm rang?",
+              "explanation": "Inquiring about an ongoing action at an exact past timestamp."
+            }
+          ]
+        },
+        {
+          "word": "Interrupted Actions (When / While)",
+          "rule": "A longer background action in Past Continuous (introduced by 'while / as') interrupted by a shorter Past Simple event (introduced by 'when').",
+          "examples": [
+            {
+              "sentence": "While the lead technician was recalibrating the sensors, the power supply failed.",
+              "explanation": "Ongoing background process interrupted by an abrupt single event."
+            },
+            {
+              "sentence": "I was reviewing the final contract clause when the fire bell rang.",
+              "explanation": "Short action ('rang') interrupting an ongoing activity ('was reviewing')."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Past Perfect Simple & Continuous",
+      "content": "Establishes narrative chronological precedence, representing the past before another past reference point.",
+      "rules": [
+        {
+          "word": "Past Perfect Simple (Had + PP)",
+          "rule": "Subject + had + past participle. Guarantees that one completed event occurred prior to another past reference event.",
+          "examples": [
+            {
+              "sentence": "By the time the emergency team arrived, the security guards had already evacuated the building.",
+              "explanation": "Action completed before the second past action took place."
+            },
+            {
+              "sentence": "She realized she had left her encrypted security key on the train.",
+              "explanation": "Earlier past mistake recalled at a later past moment."
+            }
+          ]
+        },
+        {
+          "word": "Past Perfect Continuous (Had been + -ing)",
+          "rule": "Subject + had been + verb-ing. Emphasizes the duration of an ongoing action leading up to a subsequent past event.",
+          "examples": [
+            {
+              "sentence": "She had been researching the virus for a decade before discovering the active antibody.",
+              "explanation": "Duration of an ongoing past effort prior to a historical milestone."
+            },
+            {
+              "sentence": "The climbers were exhausted because they had been ascending in sub-zero wind for ten hours.",
+              "explanation": "Explains past exhaustion caused by prolonged prior effort."
+            }
+          ]
+        },
+        {
+          "word": "Time Linkers (By the time / No sooner)",
+          "rule": "Past Perfect frequently pairs with 'by the time', 'scarcely / hardly... when', and 'no sooner... than'.",
+          "examples": [
+            {
+              "sentence": "No sooner had the ferry left the pier than thick coastal fog rolled in.",
+              "explanation": "Correlative past precedence using 'No sooner had... than'."
+            },
+            {
+              "sentence": "By the time the press arrived, the spokesperson had already concluded the briefing.",
+              "explanation": "'By the time + Past Simple' paired with 'had + past participle'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Used To, Would, and Be/Get Used To",
+      "content": "Distinguishes between discontinued past habits or states and the psychological condition of being accustomed to a circumstance.",
+      "rules": [
+        {
+          "word": "Used to + Infinitive",
+          "rule": "Expresses past states and repeated past actions that no longer exist in the present.",
+          "examples": [
+            {
+              "sentence": "We used to own a townhouse in Edinburgh, but we sold it three years ago.",
+              "explanation": "Past state that is no longer true; 'would' is ungrammatical here."
+            },
+            {
+              "sentence": "I didn't use to drink black coffee when I lived in Madrid.",
+              "explanation": "Negative form drops the '-d': 'didn't use to'."
+            }
+          ]
+        },
+        {
+          "word": "Would + Infinitive (Past Habits)",
+          "rule": "Expresses repeated past dynamic actions ONLY. Never use 'would' to describe past states (e.g., NOT 'I would live in Spain').",
+          "examples": [
+            {
+              "sentence": "Every summer, my grandfather would take us sailing across the archipelago.",
+              "explanation": "Repeated dynamic action in the past (would + bare infinitive)."
+            },
+            {
+              "sentence": "After dinner, our team would gather around the fireplace to debate philosophy.",
+              "explanation": "Nostalgic recurring action in the past."
+            }
+          ]
+        },
+        {
+          "word": "Be used to + Noun / -ing",
+          "rule": "Describes the current state of being completely accustomed to a situation or routine.",
+          "examples": [
+            {
+              "sentence": "Emergency trauma nurses are used to working under intense time pressure.",
+              "explanation": "'Be used to' + gerund describes familiarity."
+            },
+            {
+              "sentence": "Having grown up in Helsinki, he is used to long winter nights.",
+              "explanation": "'Be used to' + noun phrase."
+            }
+          ]
+        },
+        {
+          "word": "Get used to + Noun / -ing",
+          "rule": "Describes the gradual process of adapting to an unfamiliar environment or routine.",
+          "examples": [
+            {
+              "sentence": "After working in London for six months, she got used to commuting on the underground.",
+              "explanation": "Process of adapting to an unfamiliar routine (get used to + -ing)."
+            },
+            {
+              "sentence": "It takes several weeks to get used to living at high altitude.",
+              "explanation": "Adaptation process over time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Future Aspects: Continuous, Perfect, and Projections",
+      "content": "Selects nuanced future constructions depending on spontaneity, premeditation, deadlines, or duration.",
+      "rules": [
+        {
+          "word": "Will",
+          "rule": "Used for instantaneous decisions made at the moment of speaking, promises, and predictions lacking physical proof.",
+          "examples": [
+            {
+              "sentence": "The courier just called; I will go downstairs to sign for the parcel.",
+              "explanation": "Spontaneous decision made at the moment of speaking."
+            },
+            {
+              "sentence": "I promise we will deliver the translated legal brief before noon.",
+              "explanation": "Explicit future promise."
+            }
+          ]
+        },
+        {
+          "word": "Be going to",
+          "rule": "Used for premeditated intentions and predictions grounded upon immediate observable physical evidence.",
+          "examples": [
+            {
+              "sentence": "Look at the dark clouds gathering over the bay; a storm is going to hit soon.",
+              "explanation": "Prediction grounded in immediate visible evidence."
+            },
+            {
+              "sentence": "Our architecture studio is going to open a sustainable design branch in Oslo.",
+              "explanation": "Premeditated future intention."
+            }
+          ]
+        },
+        {
+          "word": "Future Continuous (Will be + -ing)",
+          "rule": "Describes an action that will be actively in progress at a precise point or interval in the future.",
+          "examples": [
+            {
+              "sentence": "This time tomorrow, the astronauts will be conducting orbital docking maneuvers.",
+              "explanation": "Action actively in progress at a specific future moment."
+            },
+            {
+              "sentence": "Don't call between two and four; I will be chairing the quarterly budget review.",
+              "explanation": "Ongoing future activity spanning a time interval."
+            }
+          ]
+        },
+        {
+          "word": "Future Perfect (Will have + PP)",
+          "rule": "Describes an action completed prior to a designated future deadline ('by next Friday', 'by 2030').",
+          "examples": [
+            {
+              "sentence": "By this time next year, the engineers will have completed the transatlantic tunnel.",
+              "explanation": "Action completed before a defined future deadline (Future Perfect)."
+            },
+            {
+              "sentence": "By 2035, the region will have transitioned entirely to offshore wind power.",
+              "explanation": "'By + future year' requires 'will have + past participle'."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "I am knowing the project director since three years.",
+      "correction": "I have known the project director for three years.",
+      "why": "'Know' is a stative verb that rejects the continuous aspect, and ongoing duration up to now demands the Present Perfect Simple."
+    },
+    {
+      "mistake": "When I was at university, I would have a vintage motorcycle.",
+      "correction": "When I was at university, I used to have a vintage motorcycle.",
+      "why": "'Would' can only describe repeated dynamic actions in the past, never past states or possession."
+    },
+    {
+      "mistake": "By next Friday afternoon, our team will finish all software tests.",
+      "correction": "By next Friday afternoon, our team will have finished all software tests.",
+      "why": "A time marker beginning with 'by + future time' requires the Future Perfect Simple to signal prior completion."
+    }
+  ]
+}

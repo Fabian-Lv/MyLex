@@ -1,0 +1,184 @@
+{
+  "topic_slug": "advanced_syntax",
+  "title": "Inversion, Cleft Sentences, and Advanced Syntax",
+  "order_index": 11,
+  "level_range": "B2-C1",
+  "summary": "Master negative adverbial inversion, it-clefts, wh-clefts, fronting, and subjunctive moods to achieve Cambridge C1 writing sophistication.",
+  "concepts": [
+    {
+      "concept": "Negative and Restrictive Adverbial Inversion",
+      "content": "When a negative or restrictive adverb begins a sentence, the subject and auxiliary verb invert into question word order for rhetorical emphasis.",
+      "rules": [
+        {
+          "word": "Inversion Formula",
+          "rule": "Negative Adverb + Auxiliary Verb + Subject + Main Verb.",
+          "examples": [
+            {
+              "sentence": "Never have I encountered such meticulous dedication to empirical research.",
+              "explanation": "Auxiliary 'have' moves before subject 'I' after initial negative adverb 'Never'."
+            },
+            {
+              "sentence": "Seldom does a diplomatic summit achieve complete consensus in one afternoon.",
+              "explanation": "Inserts auxiliary 'does' before subject when no auxiliary exists in the affirmative."
+            }
+          ]
+        },
+        {
+          "word": "Seldom / Rarely / Under no circumstances",
+          "rule": "Initial negative or restrictive expressions triggering inversion include seldom, rarely, never, little, nowhere, on no account, and under no circumstances.",
+          "examples": [
+            {
+              "sentence": "Under no circumstances should confidential financial records be disclosed to third parties.",
+              "explanation": "Inversion following the restrictive phrase 'Under no circumstances'."
+            },
+            {
+              "sentence": "Little did the passengers realize that the aircraft had already changed course.",
+              "explanation": "'Little' meaning 'not at all' triggers inversion with 'did'."
+            }
+          ]
+        },
+        {
+          "word": "No sooner... than / Hardly... when",
+          "rule": "Two-clause time inversion: 'No sooner had [subject] done... THAN [subject] did...' and 'Hardly / Scarcely had [subject] done... WHEN [subject] did...'.",
+          "examples": [
+            {
+              "sentence": "No sooner had the ambassador concluded his address than the ceasefire accord was signed.",
+              "explanation": "'No sooner had + subject + past participle... than...' correlative structure."
+            },
+            {
+              "sentence": "Scarcely had the submarine submerged when sonar detected an unidentified signal.",
+              "explanation": "'Scarcely' pairs strictly with 'when'."
+            }
+          ]
+        },
+        {
+          "word": "Not only... but also",
+          "rule": "When 'Not only' starts a sentence, invert the first clause: 'Not only did they achieve X, but they also accomplished Y.'",
+          "examples": [
+            {
+              "sentence": "Not only did the expedition map the underwater trench, but it also discovered new thermal species.",
+              "explanation": "First clause inverts ('did the expedition map'); second clause keeps normal word order."
+            },
+            {
+              "sentence": "Not only is the polymer fully biodegradable, but it is also remarkably heat-resistant.",
+              "explanation": "Inversion with verb 'be' after 'Not only'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "It-Cleft and Wh-Cleft (Pseudo-Cleft) Sentences",
+      "content": "Divides a single thought into two clauses to focus attention emphatically on a specific element of information.",
+      "rules": [
+        {
+          "word": "It-Cleft Formula",
+          "rule": "It + is/was + emphasized element + that / who + rest of the sentence ('It was Arthur who solved the equation').",
+          "examples": [
+            {
+              "sentence": "It was the lack of structural maintenance that caused the suspension bridge collapse.",
+              "explanation": "It-cleft focusing squarely on the specific causal factor."
+            },
+            {
+              "sentence": "It is through continuous peer review that scientific methodology maintains integrity.",
+              "explanation": "It-cleft highlighting the prepositional means."
+            }
+          ]
+        },
+        {
+          "word": "Wh-Cleft Formula",
+          "rule": "What-clause + is/was + emphasized element ('What we desperately need is reliable funding').",
+          "examples": [
+            {
+              "sentence": "What astonished the peer reviewers was the extraordinary precision of the telemetry data.",
+              "explanation": "Wh-cleft focusing on the element that created surprise."
+            },
+            {
+              "sentence": "What the coastal region urgently requires is a modern desalination plant.",
+              "explanation": "Emphasizes the required solution at the end of the sentence."
+            }
+          ]
+        },
+        {
+          "word": "All-Cleft",
+          "rule": "All + subject + verb + is/was + noun phrase / infinitive ('All she wanted was a fair hearing').",
+          "examples": [
+            {
+              "sentence": "All the defense counsel requested was an impartial evaluation of the forensic timeline.",
+              "explanation": "Uses 'All' to emphasize that only one minimal thing was desired."
+            },
+            {
+              "sentence": "All you need to do is sign the authorization form before noon.",
+              "explanation": "All-cleft emphasizing the sole required action."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Fronting, Prepositional Inversion, and the Present Subjunctive",
+      "content": "Stylistic fronting of adjuncts and the mandative present subjunctive used in formal institutional and academic writing.",
+      "rules": [
+        {
+          "word": "Fronting of Prepositional Phrases",
+          "rule": "Prepositional phrase of place + main verb + subject ('Beyond the mountains lay an uncharted valley'). No auxiliary 'do' needed.",
+          "examples": [
+            {
+              "sentence": "Across the conference table sat the chief negotiators representing both sovereign nations.",
+              "explanation": "Locative fronting causing full subject-verb inversion."
+            },
+            {
+              "sentence": "Beneath the centuries-old cathedral lay an untouched Roman mosaic floor.",
+              "explanation": "Full verb 'lay' precedes the noun subject."
+            }
+          ]
+        },
+        {
+          "word": "Mandative Subjunctive",
+          "rule": "Demanded, recommended, insisted, suggested + that + subject + bare infinitive ('The board insisted that he resign immediately').",
+          "examples": [
+            {
+              "sentence": "The ethical review board insisted that the clinical trial be terminated immediately.",
+              "explanation": "Mandative subjunctive using bare infinitive 'be' with a singular third-person subject."
+            },
+            {
+              "sentence": "The treaty stipulates that every signatory nation reduce industrial emissions by half.",
+              "explanation": "Bare infinitive 'reduce' without third-person -s."
+            }
+          ]
+        },
+        {
+          "word": "Fixed Subjunctive Formulae",
+          "rule": "Formal idiomatic expressions preserving historical subjunctive verbs: Be that as it may, come what may, suffice it to say, so be it.",
+          "examples": [
+            {
+              "sentence": "Be that as it may, we still have an obligation to honor the original deadline.",
+              "explanation": "Concessive fixed subjunctive meaning 'Even though that may be true'."
+            },
+            {
+              "sentence": "Suffice it to say, the auditors uncovered widespread accounting irregularities.",
+              "explanation": "Formal rhetorical formula introducing a concise conclusion."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "Rarely I have witnessed such exceptional musical brilliance.",
+      "correction": "Rarely have I witnessed such exceptional musical brilliance.",
+      "why": "When a sentence commences with a negative or restrictive adverb like 'Rarely', the auxiliary must invert before the subject."
+    },
+    {
+      "mistake": "Hardly had the meeting started than the fire alarm sounded.",
+      "correction": "Hardly had the meeting started when the fire alarm sounded.",
+      "why": "'Hardly' and 'scarcely' pair with 'when'. 'Than' is reserved exclusively for 'No sooner'."
+    },
+    {
+      "mistake": "The ethics committee recommended that the doctor resigns his post.",
+      "correction": "The ethics committee recommended that the doctor resign his post.",
+      "why": "In formal mandative subjunctive clauses, the bare infinitive ('resign') must be used without third-person -s."
+    }
+  ]
+}

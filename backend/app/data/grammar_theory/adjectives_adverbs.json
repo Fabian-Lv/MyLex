@@ -1,0 +1,184 @@
+{
+  "topic_slug": "adjectives_adverbs",
+  "title": "Adjectives, Adverbs, and Comparison",
+  "order_index": 9,
+  "level_range": "B1-C1",
+  "summary": "Master Royal adjective order, gradable vs. non-gradable intensifiers, double comparatives, and adverbial nuances.",
+  "concepts": [
+    {
+      "concept": "The Royal Order of Cumulative Adjectives",
+      "content": "The strict cognitive sequence native English speakers enforce when multiple adjectives precede a noun.",
+      "rules": [
+        {
+          "word": "OSASCOMP Sequence",
+          "rule": "Opinion -> Size -> Physical Quality -> Age -> Shape -> Colour -> Origin -> Material -> Type / Purpose -> Noun.",
+          "examples": [
+            {
+              "sentence": "She purchased an exquisite, antique, oval, French, mahogany writing desk.",
+              "explanation": "Order: Opinion (exquisite) -> Age (antique) -> Shape (oval) -> Origin (French) -> Material (mahogany)."
+            },
+            {
+              "sentence": "The museum acquired three massive, prehistoric, volcanic basalt monoliths.",
+              "explanation": "Order: Size (massive) -> Age (prehistoric) -> Type (volcanic) -> Material (basalt)."
+            }
+          ]
+        },
+        {
+          "word": "Cumulative No-Comma Rule",
+          "rule": "Cumulative adjectives modifying different semantic categories generally do not require commas between them.",
+          "examples": [
+            {
+              "sentence": "He carried a heavy brown leather briefcase into the courthouse.",
+              "explanation": "Size/Weight (heavy) + Colour (brown) + Material (leather) flow cumulatively without commas."
+            },
+            {
+              "sentence": "They discovered an ancient cylindrical silver compass inside the shipwreck.",
+              "explanation": "Age + Shape + Material require no separating commas or 'and'."
+            }
+          ]
+        },
+        {
+          "word": "Coordinate Adjectives",
+          "rule": "Adjectives belonging to the same semantic category require commas and can be linked with 'and' or reordered freely.",
+          "examples": [
+            {
+              "sentence": "The researcher delivered a lucid, compelling, and persuasive presentation.",
+              "explanation": "All three are Opinion adjectives of equal rank, separated by commas."
+            },
+            {
+              "sentence": "The cold, damp, dreary morning discouraged outdoor fieldwork.",
+              "explanation": "Coordinate adjectives describing physical atmosphere."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Gradable vs. Extreme / Non-Gradable Adjectives and Collocations",
+      "content": "Pairing the correct intensifiers with adjectives that exist on a spectrum versus those that express absolute extremes.",
+      "rules": [
+        {
+          "word": "Gradable Adjectives",
+          "rule": "Can be measured in degrees (tired, cold, hot, angry). Intensified with: very, extremely, slightly, rather, fairly.",
+          "examples": [
+            {
+              "sentence": "The conference room felt slightly cold, so we adjusted the thermostat.",
+              "explanation": "'Cold' exists on a spectrum and pairs with 'slightly' or 'very'."
+            },
+            {
+              "sentence": "The defense attorney appeared extremely confident before cross-examination.",
+              "explanation": "'Confident' is gradable and collocates naturally with 'extremely'."
+            }
+          ]
+        },
+        {
+          "word": "Extreme / Non-Gradable Adjectives",
+          "rule": "Represent absolute endpoints (exhausted, freezing, boiling, furious, unique). Intensified with: absolutely, completely, totally, utterly.",
+          "examples": [
+            {
+              "sentence": "After working thirty consecutive hours in surgery, the resident was absolutely exhausted.",
+              "explanation": "'Exhausted' is an extreme adjective that must collocate with 'absolutely', not 'very'."
+            },
+            {
+              "sentence": "The architectural restoration of the cathedral is completely unique.",
+              "explanation": "'Unique' is an absolute non-gradable concept requiring 'completely'."
+            }
+          ]
+        },
+        {
+          "word": "Dual-Function 'Quite'",
+          "rule": "With gradable adjectives = 'fairly / moderately' ('quite cold'). With non-gradable adjectives = 'completely / entirely' ('quite magnificent').",
+          "examples": [
+            {
+              "sentence": "The financial report was quite detailed, though a few figures needed verification.",
+              "explanation": "With a gradable adjective, 'quite' means 'moderately'."
+            },
+            {
+              "sentence": "The acoustics inside the newly renovated opera house are quite extraordinary.",
+              "explanation": "With an extreme adjective ('extraordinary'), 'quite' means 'completely'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concept": "Advanced Comparative Structures and Double Comparatives",
+      "content": "Expresses proportionality, progression, and subtle gradations of difference.",
+      "rules": [
+        {
+          "word": "The... the... (Double Comparative)",
+          "rule": "The + comparative adjective/adverb, the + comparative adjective/adverb ('The higher we climbed, the thinner the air became').",
+          "examples": [
+            {
+              "sentence": "The more sophisticated the neural architecture becomes, the more efficiently it synthesizes speech.",
+              "explanation": "Proportional double comparative structure ('The more... the more...')."
+            },
+            {
+              "sentence": "The sooner we deploy the security patch, the safer our user data will be.",
+              "explanation": "Correlative proportionality connecting speed with safety."
+            }
+          ]
+        },
+        {
+          "word": "Modifiers of Comparison",
+          "rule": "Use substantially, significantly, far, considerably for large differences; use slightly, barely, marginally for small differences.",
+          "examples": [
+            {
+              "sentence": "The renewable energy prototype is considerably more efficient than previous commercial models.",
+              "explanation": "Using 'considerably' to intensify a large comparative disparity."
+            },
+            {
+              "sentence": "Third-quarter revenue was marginally higher than the conservative forecast.",
+              "explanation": "Using 'marginally' to express a very small difference."
+            }
+          ]
+        },
+        {
+          "word": "As... as Equatives",
+          "rule": "As + adjective/adverb + as. In negative statements, 'not as... as' or 'not so... as' may be used.",
+          "examples": [
+            {
+              "sentence": "The synthetic diamond proved just as durable under pressure as natural stone.",
+              "explanation": "Equality comparison using 'as + adjective + as'."
+            },
+            {
+              "sentence": "The sequel was not nearly as gripping as the original thriller.",
+              "explanation": "Negative equative modified by 'not nearly'."
+            }
+          ]
+        },
+        {
+          "word": "Multiple Comparisons",
+          "rule": "Expresses numeric ratios using 'twice / three times / half + as + adjective + as'.",
+          "examples": [
+            {
+              "sentence": "This high-speed rail line is three times as fast as the regional highway route.",
+              "explanation": "Numeric multiplier preceding 'as + adjective + as'."
+            },
+            {
+              "sentence": "The new microchip consumes half as much electricity as its predecessor.",
+              "explanation": "Fractional comparison with uncountable noun."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "mistake": "The expedition crew was very freezing after crossing the glacier.",
+      "correction": "The expedition crew was absolutely freezing after crossing the glacier.",
+      "why": "'Freezing' is an extreme, non-gradable adjective and cannot be intensified with 'very'."
+    },
+    {
+      "mistake": "More you exercise, more you build cardiovascular endurance.",
+      "correction": "The more you exercise, the more you build cardiovascular endurance.",
+      "why": "Proportional comparatives require the definite article 'The' preceding both clauses ('The more... the more...')."
+    },
+    {
+      "mistake": "The cost of living in Zurich is much more higher than in Lisbon.",
+      "correction": "The cost of living in Zurich is much higher than in Lisbon.",
+      "why": "'Higher' is already a comparative form; adding 'more' creates double comparative redundancy."
+    }
+  ]
+}
