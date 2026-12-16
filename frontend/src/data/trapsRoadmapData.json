@@ -1,0 +1,436 @@
+[
+  {
+    "topic_slug": "traps_foundations",
+    "order_index": 1,
+    "level_range": "A1 - A2",
+    "practice_category": "subject_verb_agreement",
+    "title": "Foundational Grammar & Noun Traps",
+    "summary": "Eliminate L1 interference errors in subject-verb agreement, uncountable nouns, expressing age, and indirect objects.",
+    "concepts": [
+      {
+        "concept": "Agreement, Uncountables & Structure Traps",
+        "content": "Many foundational errors happen when Spanish or Romance patterns are translated word-for-word into English.",
+        "rules": [
+          {
+            "word": "people are",
+            "rule": "\"People\" is an irregular plural noun (the plural of \"person\"), so it always takes a plural verb like \"are\", \"were\", or \"have\".",
+            "examples": [
+              {
+                "sentence": "Many people are excited about the concert.",
+                "note": "Plural verb \"are\""
+              },
+              {
+                "sentence": "People have different opinions on this.",
+                "note": "Plural verb \"have\""
+              }
+            ]
+          },
+          {
+            "word": "information (uncountable)",
+            "rule": "\"Information\" and \"research\" are uncountable nouns in English. They never take \"-s\" or \"a/an\". Use \"a piece of\" to count them.",
+            "examples": [
+              {
+                "sentence": "She gave me useful information about the course.",
+                "note": "No -s ending"
+              },
+              {
+                "sentence": "I need a piece of information before deciding.",
+                "note": "Singular unit"
+              }
+            ]
+          },
+          {
+            "word": "I am [age] years old",
+            "rule": "Age is expressed in English with the verb \"to be\", never with \"to have\".",
+            "examples": [
+              {
+                "sentence": "I am 20 years old.",
+                "note": "Verb \"to be\""
+              },
+              {
+                "sentence": "My sister is 25.",
+                "note": "Short form"
+              }
+            ]
+          },
+          {
+            "word": "explain to me",
+            "rule": "\"Explain\" cannot take an indirect object pronoun directly before the thing explained. Always insert \"to\" before the listener.",
+            "examples": [
+              {
+                "sentence": "Could you explain this rule to me?",
+                "note": "Verb + object + to + person"
+              },
+              {
+                "sentence": "He explained to me how the system works.",
+                "note": "Explain + to + person"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "People is waiting outside.",
+        "correction": "People are waiting outside.",
+        "why": "\"People\" is plural in English, so singular verbs like \"is\" are incorrect."
+      },
+      {
+        "mistake": "Can you give me some informations?",
+        "correction": "Can you give me some information?",
+        "why": "\"Information\" is uncountable and cannot take a plural \"-s\"."
+      },
+      {
+        "mistake": "Please explain me the exercise.",
+        "correction": "Please explain the exercise to me.",
+        "why": "Use \"explain [something] to [someone]\"."
+      }
+    ]
+  },
+  {
+    "topic_slug": "traps_prepositions",
+    "order_index": 2,
+    "level_range": "A1 - B2",
+    "practice_category": "preposition",
+    "title": "Preposition & Phrasal Verb Traps",
+    "summary": "Master fixed verb-preposition combinations, adjective prepositions, and gerund triggers after \"to\".",
+    "concepts": [
+      {
+        "concept": "Fixed Verb & Adjective Prepositions",
+        "content": "Choosing the right preposition depends on the English verb or adjective rather than translating \"de\", \"en\", or omitting the preposition.",
+        "rules": [
+          {
+            "word": "depend on",
+            "rule": "\"Depend\" always pairs with \"on\" (or \"upon\"), never \"of\" or \"from\".",
+            "examples": [
+              {
+                "sentence": "Our weekend plans depend on the weather.",
+                "note": "Always \"depend on\""
+              },
+              {
+                "sentence": "Success depends on consistent practice.",
+                "note": "Present simple + on"
+              }
+            ]
+          },
+          {
+            "word": "listen to",
+            "rule": "Whenever \"listen\" is followed by an object (music, someone, a podcast), the preposition \"to\" is mandatory.",
+            "examples": [
+              {
+                "sentence": "I listen to podcasts while commuting.",
+                "note": "Requires \"to\""
+              },
+              {
+                "sentence": "Please listen to me carefully.",
+                "note": "Before object pronoun"
+              }
+            ]
+          },
+          {
+            "word": "interested in",
+            "rule": "The adjective \"interested\" collocates with \"in\", never \"on\", \"for\", or \"at\".",
+            "examples": [
+              {
+                "sentence": "She is very interested in linguistics.",
+                "note": "Interested + in + noun"
+              },
+              {
+                "sentence": "Are you interested in joining the team?",
+                "note": "Interested + in + V-ing"
+              }
+            ]
+          },
+          {
+            "word": "look forward to + V-ing",
+            "rule": "In \"look forward to\", the word \"to\" is a preposition rather than an infinitive marker, so any following verb must be a gerund (-ing).",
+            "examples": [
+              {
+                "sentence": "I look forward to seeing you next week.",
+                "note": "Preposition \"to\" + V-ing"
+              },
+              {
+                "sentence": "We are looking forward to hearing from you.",
+                "note": "Formal email closing"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "It depends of the traffic.",
+        "correction": "It depends on the traffic.",
+        "why": "\"Depend\" always requires \"on\", not \"of\"."
+      },
+      {
+        "mistake": "I look forward to hear from you.",
+        "correction": "I look forward to hearing from you.",
+        "why": "Here \"to\" is a preposition, so a gerund (-ing) is mandatory."
+      }
+    ]
+  },
+  {
+    "topic_slug": "traps_collocations",
+    "order_index": 3,
+    "level_range": "A2 - B2",
+    "practice_category": "collocation",
+    "title": "Make vs Do & Core Collocations",
+    "summary": "Distinguish natural English collocations involving tasks, work, mistakes, and academic research.",
+    "concepts": [
+      {
+        "concept": "High-Frequency Make & Do Traps",
+        "content": "Use \"do\" for work, tasks, and general actions; use \"make\" when creating, producing, or causing an outcome like a mistake.",
+        "rules": [
+          {
+            "word": "do homework",
+            "rule": "Academic assignments, chores, and routine tasks always use \"do\" (do homework, do housework, do an exercise).",
+            "examples": [
+              {
+                "sentence": "Have you done your homework yet?",
+                "note": "Tasks & assignments use \"do\""
+              },
+              {
+                "sentence": "I need to do the housework this morning.",
+                "note": "Household chores use \"do\""
+              }
+            ]
+          },
+          {
+            "word": "make a mistake",
+            "rule": "Use \"make\" with \"mistake\", \"decision\", \"effort\", and \"progress\". Never say \"do a mistake\".",
+            "examples": [
+              {
+                "sentence": "Everyone makes mistakes when learning a language.",
+                "note": "Always \"make a mistake\""
+              },
+              {
+                "sentence": "Try not to make the same mistake twice.",
+                "note": "Fixed collocation"
+              }
+            ]
+          },
+          {
+            "word": "do / carry out research",
+            "rule": "\"Research\" is uncountable and pairs with \"do\" or the formal verb phrase \"carry out\", never \"make research\" or \"a research\".",
+            "examples": [
+              {
+                "sentence": "Scientists are doing research on sleep.",
+                "note": "Uncountable + do"
+              },
+              {
+                "sentence": "The team carried out extensive research.",
+                "note": "Academic register"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "I always make my homework after dinner.",
+        "correction": "I always do my homework after dinner.",
+        "why": "Homework is a task/duty, which requires \"do\"."
+      },
+      {
+        "mistake": "He did a big mistake during the test.",
+        "correction": "He made a big mistake during the test.",
+        "why": "\"Mistake\" collocates strictly with \"make\"."
+      }
+    ]
+  },
+  {
+    "topic_slug": "traps_false_friends",
+    "order_index": 4,
+    "level_range": "B1 - B2",
+    "practice_category": "false_friend",
+    "title": "False Friends & Confusable Words",
+    "summary": "Spot deceptive cognates and commonly confused word pairs such as actually/currently, borrow/lend, and hard/hardly.",
+    "concepts": [
+      {
+        "concept": "Deceptive Cognates & Opposing Pairs",
+        "content": "Words that look identical to Spanish vocabulary or share roots often carry completely different meanings or directions of action.",
+        "rules": [
+          {
+            "word": "actually vs currently",
+            "rule": "\"Actually\" means \"in fact\" or \"really\" (used to clarify or contrast), whereas \"currently\" / \"nowadays\" means \"at the present time\".",
+            "examples": [
+              {
+                "sentence": "He looks young, but he is actually 40.",
+                "note": "In fact / in reality"
+              },
+              {
+                "sentence": "I am currently working on a new project.",
+                "note": "At present"
+              }
+            ]
+          },
+          {
+            "word": "embarrassed vs pregnant",
+            "rule": "\"Embarrassed\" means feeling awkward or ashamed; \"pregnant\" means expecting a baby.",
+            "examples": [
+              {
+                "sentence": "I felt embarrassed when I forgot his name.",
+                "note": "Ashamed / shy"
+              },
+              {
+                "sentence": "My sister is six months pregnant.",
+                "note": "Expecting a child"
+              }
+            ]
+          },
+          {
+            "word": "borrow vs lend",
+            "rule": "\"Borrow\" means to take something temporarily from someone; \"lend\" means to give something temporarily to someone.",
+            "examples": [
+              {
+                "sentence": "Can I borrow your dictionary for a minute?",
+                "note": "Take from someone"
+              },
+              {
+                "sentence": "Could you lend me your charger?",
+                "note": "Give to someone"
+              }
+            ]
+          },
+          {
+            "word": "hard vs hardly",
+            "rule": "\"Hard\" works as both adjective and adverb meaning with great effort; \"hardly\" is a negative adverb meaning \"almost not\" or \"scarcely\".",
+            "examples": [
+              {
+                "sentence": "She works hard to improve every day.",
+                "note": "With effort"
+              },
+              {
+                "sentence": "I could hardly hear what he said.",
+                "note": "Almost not at all"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Actually I live in Madrid.",
+        "correction": "Currently I live in Madrid.",
+        "why": "Use \"currently\" for the present time; \"actually\" means \"in fact\"."
+      },
+      {
+        "mistake": "Can you borrow me ten euros?",
+        "correction": "Can you lend me ten euros?",
+        "why": "The giver \"lends\"; the receiver \"borrows\"."
+      }
+    ]
+  },
+  {
+    "topic_slug": "traps_transformations",
+    "order_index": 5,
+    "level_range": "B1 - C1",
+    "practice_category": "transformation",
+    "title": "Word Formation & B2/C1 Patterns",
+    "summary": "Master Cambridge Use of English word transformations, concessive linkers, verb patterns, and habit structures.",
+    "concepts": [
+      {
+        "concept": "Morphological Derivations & High-Level Traps",
+        "content": "Transform adjectives and nouns accurately into verbs (-en, succeed) and avoid common B2 structural errors.",
+        "rules": [
+          {
+            "word": "success -> succeed",
+            "rule": "\"Success\" is the noun, \"successful\" is the adjective, and \"succeed\" is the regular verb (succeeded).",
+            "examples": [
+              {
+                "sentence": "She worked tirelessly and finally succeeded.",
+                "note": "Verb form"
+              },
+              {
+                "sentence": "Success requires patience and focus.",
+                "note": "Noun form"
+              }
+            ]
+          },
+          {
+            "word": "wide / strong / deep -> -en",
+            "rule": "Many English adjectives form verbs with the suffix \"-en\": wide -> widen, strong -> strengthen (from strength), deep -> deepen.",
+            "examples": [
+              {
+                "sentence": "The city plans to widen the main road.",
+                "note": "Make wider"
+              },
+              {
+                "sentence": "Daily practice will strengthen your fluency.",
+                "note": "Make stronger"
+              },
+              {
+                "sentence": "Traveling helped deepen her cultural understanding.",
+                "note": "Make deeper"
+              }
+            ]
+          },
+          {
+            "word": "despite vs in spite of",
+            "rule": "\"Despite\" NEVER takes \"of\". Use either \"despite + noun/V-ing\" or \"in spite of + noun/V-ing\".",
+            "examples": [
+              {
+                "sentence": "Despite the heavy rain, they went hiking.",
+                "note": "No \"of\" after despite"
+              },
+              {
+                "sentence": "In spite of feeling tired, he finished the essay.",
+                "note": "Uses \"in spite of\""
+              }
+            ]
+          },
+          {
+            "word": "suggest + doing / that",
+            "rule": "\"Suggest\" cannot be followed by \"object + to-infinitive\" (\"suggest someone to do\"). Use a gerund or a \"that\"-clause.",
+            "examples": [
+              {
+                "sentence": "I suggest taking the earlier train.",
+                "note": "Suggest + V-ing"
+              },
+              {
+                "sentence": "She suggested that we review the theory first.",
+                "note": "Suggest + that clause"
+              }
+            ]
+          },
+          {
+            "word": "used to do vs be used to doing",
+            "rule": "\"Used to + infinitive\" describes a finished past habit. \"Be used to + V-ing/noun\" means to be accustomed to something.",
+            "examples": [
+              {
+                "sentence": "I used to live near the coast.",
+                "note": "Past habit + infinitive"
+              },
+              {
+                "sentence": "I am used to waking up at six.",
+                "note": "Accustomed to + V-ing"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Despite of the delay, we arrived early.",
+        "correction": "Despite the delay, we arrived early.",
+        "why": "Never use \"of\" directly after \"despite\"."
+      },
+      {
+        "mistake": "The doctor suggested him to rest more.",
+        "correction": "The doctor suggested that he rest more. / suggested resting more.",
+        "why": "\"Suggest\" does not accept \"someone to do\"."
+      },
+      {
+        "mistake": "I am used to wake up early.",
+        "correction": "I am used to waking up early.",
+        "why": "In \"be used to\", \"to\" is a preposition, so it takes a gerund (-ing)."
+      }
+    ]
+  }
+]
