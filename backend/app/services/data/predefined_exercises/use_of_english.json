@@ -1,0 +1,23 @@
+{
+  "en": [
+    {
+      "id": "uoe_1",
+      "topic": "use_of_english",
+      "dynamic": "fill_in_blank",
+      "instruction": "Escribe la preposiciÃ³n adecuada:",
+      "word_name": "depend",
+      "word_id": null,
+      "context_sentence": "We cannot depend ___ their support.",
+      "sentence_parts": [
+        "We cannot depend ",
+        " their support."
+      ],
+      "options": null,
+      "pairs": null,
+      "words": null,
+      "expected_answer": "on",
+      "validation_type": "exact_match",
+      "explanation": "depend rige on"
+    }
+  ]
+}
