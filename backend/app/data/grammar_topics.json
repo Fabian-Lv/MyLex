@@ -1,0 +1,64 @@
+{
+  "en": [
+    {
+      "id": "verb_tenses",
+      "title": "Verb Tenses",
+      "description": "Practice verb conjugation across various tenses.",
+      "supported_dynamics": ["transformation", "fill_in_blank", "multiple_choice"]
+    },
+    {
+      "id": "prepositions",
+      "title": "Prepositions",
+      "description": "Correct usage of prepositions (in, on, at, for, etc.).",
+      "supported_dynamics": ["fill_in_blank", "multiple_choice", "matching", "spot_error"]
+    },
+    {
+      "id": "articles",
+      "title": "Articles & Determiners",
+      "description": "Correct usage of articles (a, an, the, some, any).",
+      "supported_dynamics": ["fill_in_blank", "multiple_choice", "swipe_a_an", "insertion"]
+    },
+    {
+      "id": "comparatives",
+      "title": "Comparatives & Superlatives",
+      "description": "Comparing nouns using adjectives.",
+      "supported_dynamics": ["transformation", "fill_in_blank", "multiple_choice", "scrambled_sentence"]
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditionals",
+      "description": "Conditional sentences (Zero, First, Second, Third).",
+      "supported_dynamics": ["fill_in_auxiliaries", "match_halves", "transformation", "multiple_choice"]
+    },
+    {
+      "id": "pronouns",
+      "title": "Pronouns",
+      "description": "Pronouns (Subject, Object, Possessive, Reflexive).",
+      "supported_dynamics": ["replace_noun", "fill_in_blank", "multiple_choice", "highlighting"]
+    },
+    {
+      "id": "passive_voice",
+      "title": "Passive Voice",
+      "description": "Focusing on the action rather than the doer.",
+      "supported_dynamics": ["transformation", "multiple_choice", "fill_in_blank"]
+    },
+    {
+      "id": "reported_speech",
+      "title": "Reported Speech",
+      "description": "Reporting what someone else said.",
+      "supported_dynamics": ["transformation", "multiple_choice", "spot_error"]
+    },
+    {
+      "id": "use_of_english",
+      "title": "Use of English",
+      "description": "Advanced vocabulary, collocations, phrasal verbs, and word formation.",
+      "supported_dynamics": ["fill_in_blank", "multiple_choice", "transformation", "word_formation"]
+    },
+    {
+      "id": "ielts_cambridge",
+      "title": "IELTS & Cambridge Advanced",
+      "description": "Rigorous exercises mimicking official English proficiency exams.",
+      "supported_dynamics": ["transformation", "spot_error", "multiple_choice", "fill_in_blank", "word_formation"]
+    }
+  ]
+}
