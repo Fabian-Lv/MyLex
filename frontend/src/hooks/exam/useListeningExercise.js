@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { resolveApiUrl } from '../../services/api';
 import { examService } from '../../services/examService';
 import { adaptiveAiService } from '../../services/adaptiveAiService';
 import {
@@ -37,7 +38,6 @@ export function useListeningExercise() {
   const waitingForNextRef = useRef(false);
   const audioBlobCacheRef = useRef(new Map());
   const staticAudioRef = useRef(null);
-  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
   const loadSectionErrors = async () => {
     try {
@@ -166,7 +166,7 @@ export function useListeningExercise() {
 
     if (audioUrl && ttsMode === 'ai') {
       stopAudio();
-      const resolvedUrl = audioUrl.startsWith('http') ? audioUrl : `${API_URL}${audioUrl}`;
+      const resolvedUrl = resolveApiUrl(audioUrl);
       let playableUrl = audioBlobCacheRef.current.get(resolvedUrl);
       if (!playableUrl) {
         try {

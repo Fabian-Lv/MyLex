@@ -2,7 +2,7 @@
 services:
   db:
     image: postgres:15-alpine
-    container_name: mylex_db
+    container_name: mylex_db_
     restart: always
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -21,7 +21,7 @@ services:
   api:
     build:
       context: ./backend
-    container_name: mylex_api
+    container_name: mylex_api_
     env_file:
       - ./backend/.env
     ports:
@@ -42,7 +42,7 @@ services:
   frontend:
     build:
       context: ./frontend
-    container_name: mylex_frontend
+    container_name: mylex_frontend_
     env_file:
       - ./frontend/.env
     ports:
