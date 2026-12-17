@@ -14,28 +14,13 @@ from app.core.exceptions import (
     ResourceNotFoundError, PermissionDeniedError, ValidationError, AuthenticationError, ExternalServiceError
 )
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    try:
-        from sqlalchemy import text
-        from app.core.database import engine
-        from app.models.word_stats import UserExerciseHistory
-        UserExerciseHistory.__table__.create(bind=engine, checkfirst=True)
-        with engine.begin() as conn:
-            conn.execute(text("ALTER TABLE user_usages ADD COLUMN IF NOT EXISTS daily_ai_tts INTEGER DEFAULT 0"))
-            conn.execute(text("ALTER TABLE error_logs ADD COLUMN IF NOT EXISTS is_resolved BOOLEAN NOT NULL DEFAULT FALSE"))
-            conn.execute(text("ALTER TABLE error_logs ADD COLUMN IF NOT EXISTS times_practiced INTEGER NOT NULL DEFAULT 0"))
-            conn.execute(text("ALTER TABLE error_logs ADD COLUMN IF NOT EXISTS resolved_at TIMESTAMPTZ"))
-    except Exception:
-        pass
-    yield
+
 
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
-    lifespan=lifespan,
 )
 
 if settings.ENVIRONMENT != "production":
