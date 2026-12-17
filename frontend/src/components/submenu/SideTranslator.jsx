@@ -1,50 +1,22 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTimes, FaExchangeAlt, FaLanguage } from 'react-icons/fa';
-import axios from 'axios';
+import { useSideTranslator } from '../../hooks/common/useSideTranslator';
 
 export default function SideTranslator({ isOpen, onClose }) {
-    const [sourceText, setSourceText] = useState('');
-    const [translatedText, setTranslatedText] = useState('');
-    const [sourceLang, setSourceLang] = useState('auto');
-    const [targetLang, setTargetLang] = useState('es');
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
-
-    const handleTranslate = async () => {
-        if (!sourceText.trim()) return;
-        setLoading(true);
-        setError(null);
-        try {
-            const response = await axios.post('http://localhost:8000/api/ai/translate', {
-                text: sourceText,
-                source: sourceLang,
-                target: targetLang
-            }, { withCredentials: true });
-            
-            if (response.data.status) {
-                setTranslatedText(response.data.translation);
-            } else {
-                setError(response.data.message || 'Translation failed');
-            }
-        } catch (err) {
-            setError(err.response?.data?.detail || 'Translation error');
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const swapLanguages = () => {
-        if (sourceLang === 'auto') return;
-        const temp = sourceLang;
-        setSourceLang(targetLang);
-        setTargetLang(temp);
-        
-        if (translatedText) {
-            setSourceText(translatedText);
-            setTranslatedText('');
-        }
-    };
+    const {
+        sourceText,
+        setSourceText,
+        translatedText,
+        sourceLang,
+        setSourceLang,
+        targetLang,
+        setTargetLang,
+        loading,
+        error,
+        handleTranslate,
+        swapLanguages
+    } = useSideTranslator();
 
     return (
         <AnimatePresence>

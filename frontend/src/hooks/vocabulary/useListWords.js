@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useVocabulary } from "./useVocabulary";
 import { useAuth } from "../auth/useAuth";
+import { API_URL } from "../../services/api";
 import { getLangCode } from "../../config/constants";
 
 export const useListWords = () => {
@@ -80,7 +81,6 @@ export const useListWords = () => {
             return;
         }
 
-        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
         const url = `${API_URL}/api/vocabulary/tts?lang=${fallbackCode}&text=${encodeURIComponent(text)}`;
         const audio = new Audio(url);
         audio.play().catch(e => {

@@ -2,11 +2,13 @@ import json
 import pytest
 from unittest.mock import AsyncMock
 
+from app.models.exam import ExamExercise
 from app.models.user import User
 from app.models.vocabulary import Word
 from app.models.word_stats import ErrorLog, GrammarTrap, WordStats, UserTrapStats
 from app.repositories.word_stats_repository import WordStatsRepository
 from app.services.exam.exam_service import ExamService
+from tests.unit.services.exam_test_payloads import WRITING_PART1_SEED
 
 
 @pytest.fixture
@@ -132,6 +134,11 @@ async def test_writing_recommends_max_10_and_marks_used_done_and_updates_stats(d
         explanation="Use 'insist on'.",
     )
     db_session.add(trap)
+    db_session.add(ExamExercise(
+        section="writing_part1",
+        level="B2",
+        content=WRITING_PART1_SEED,
+    ))
     db_session.commit()
 
     svc = ExamService()

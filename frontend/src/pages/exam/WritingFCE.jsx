@@ -1,83 +1,36 @@
-import React, { useState, useEffect } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GrPrevious } from 'react-icons/gr';
 import { FaPenFancy, FaCheckCircle, FaExclamationTriangle, FaRedo, FaStar } from 'react-icons/fa';
-import { examService } from '../../services/examService';
-import { adaptiveAiService } from '../../services/adaptiveAiService';
+import { useWritingFCE } from '../../hooks/exam/useWritingFCE';
 import ErrorReviewPanel from '../../components/common/ErrorReviewPanel';
 import aiSvg from '../../assets/icons/AI.svg';
 import { renderHighlightedCorrection } from '../../utils/highlightCorrections';
 
 export default function WritingFCE() {
-  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const initialPart = parseInt(searchParams.get('part') || '1');
-
-  const [part, setPart] = useState(initialPart);
-  const [formatType, setFormatType] = useState('essay');
-  const [loadingPrompt, setLoadingPrompt] = useState(true);
-  const [promptData, setPromptData] = useState(null);
-  const [text, setText] = useState('');
-  const [evaluating, setEvaluating] = useState(false);
-  const [evaluation, setEvaluation] = useState(null);
-  const [viewMode, setViewMode] = useState('write'); // 'write' | 'errors'
-  const [errorLogs, setErrorLogs] = useState([]);
-  const [loadingErrors, setLoadingErrors] = useState(false);
-
-  const loadWritingErrors = async () => {
-    try {
-      setLoadingErrors(true);
-      const logs = await adaptiveAiService.getErrorLogs('writing_fce', 50);
-      setErrorLogs(logs || []);
-    } catch (err) {
-      console.error('Failed to load writing errors:', err);
-    } finally {
-      setLoadingErrors(false);
-    }
-  };
-
-  useEffect(() => {
-    loadPrompt(part, formatType);
-  }, [part, formatType]);
-
-  const loadPrompt = async (p, f) => {
-    try {
-      setLoadingPrompt(true);
-      setEvaluation(null);
-      setText('');
-      const data = await examService.getWritingPrompt(p, f);
-      setPromptData(data);
-    } catch (err) {
-      console.error('Failed to load writing prompt:', err);
-    } finally {
-      setLoadingPrompt(false);
-    }
-  };
-
-  const words = text.trim() ? text.trim().split(/\s+/) : [];
-  const wordCount = words.length;
-  const isWordCountValid = wordCount >= 140 && wordCount <= 190;
-
-  const handleEvaluate = async () => {
-    if (!text.trim() || !promptData) return;
-    try {
-      setEvaluating(true);
-      const res = await examService.evaluateWriting({
-        exercise_id: promptData.exercise_id || null,
-        part,
-        format_type: formatType,
-        prompt: promptData.topic_prompt,
-        text,
-        target_words: promptData.user_random_words || []
-      });
-      setEvaluation(res);
-    } catch (err) {
-      console.error('Failed to evaluate writing:', err);
-    } finally {
-      setEvaluating(false);
-    }
-  };
+  const {
+    part,
+    setPart,
+    formatType,
+    setFormatType,
+    loadingPrompt,
+    promptData,
+    text,
+    setText,
+    evaluating,
+    evaluation,
+    viewMode,
+    setViewMode,
+    errorLogs,
+    loadingErrors,
+    wordCount,
+    isWordCountValid,
+    loadWritingErrors,
+    loadPrompt,
+    handleEvaluate
+  } = useWritingFCE();
 
   return (
     <div className="min-h-screen bg-[#071320] text-white font-sans relative overflow-hidden pb-16">

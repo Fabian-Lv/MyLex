@@ -1,105 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { FaPlay, FaVolumeUp, FaLanguage } from 'react-icons/fa';
-import api from '../../services/api';
-import { adaptiveAiService } from '../../services/adaptiveAiService';
 import { useNavigate } from 'react-router-dom';
 import { GrPrevious } from 'react-icons/gr';
-import {
-  selectBestVoice,
-  speakWithPreferredTts
-} from '../../utils/ttsVoice';
-import { useSettingsContext } from '../../hooks/settings/useSettingsContext';
-
-const getSpeechCode = (lang) => {
-  const map = {
-    'en': 'en-US',
-    'es': 'es-ES',
-    'fr': 'fr-FR',
-    'de': 'de-DE',
-    'it': 'it-IT',
-    'pt': 'pt-BR',
-    'ru': 'ru-RU',
-    'ja': 'ja-JP',
-    'ko': 'ko-KR',
-    'zh': 'zh-CN',
-    'auto': 'en-US'
-  };
-  return map[lang] || 'en-US';
-};
+import { usePronunciation } from '../../hooks/vocabulary/usePronunciation';
 
 export default function Pronunciation() {
-  const [inputValue, setInputValue] = useState('');
-  const [audioLang, setAudioLang] = useState('en');
-  const [isPlaying, setIsPlaying] = useState(false);
-  const { settings: { ttsMode } } = useSettingsContext();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
-    }
-  }, []);
-
-  const handleVoice = () => {
-    if (!inputValue.trim()) return;
-
-    // Track pronunciation lookup for adaptive exercise target pool
-    adaptiveAiService.logWordLookup({ word: inputValue.trim(), source: 'pronunciation' });
-
-    setIsPlaying(true);
-
-    if (ttsMode === 'ai') {
-      speakWithPreferredTts(inputValue, {
-        lang: getSpeechCode(audioLang),
-        modeOverride: 'ai',
-        onStart: () => setIsPlaying(true),
-        onEnd: () => setIsPlaying(false),
-        onError: () => setIsPlaying(false),
-      });
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(inputValue);
-    const code = getSpeechCode(audioLang);
-    utterance.lang = code;
-
-    const voices = window.speechSynthesis.getVoices();
-    const voice = selectBestVoice(voices, code);
-
-    if (voice) {
-      utterance.voice = voice;
-      utterance.onend = () => setIsPlaying(false);
-      utterance.onerror = () => setIsPlaying(false);
-      window.speechSynthesis.speak(utterance);
-      return;
-    }
-
-    // Fallback if no matching voices found
-    const fallbackCode = audioLang === "auto" ? "en" : audioLang.split('-')[0];
-    if (fallbackCode === 'en' || fallbackCode === 'es') {
-      utterance.onend = () => setIsPlaying(false);
-      utterance.onerror = () => setIsPlaying(false);
-      window.speechSynthesis.speak(utterance);
-      return;
-    }
-
-    // Server TTS fallback
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-    const url = `${apiUrl}/api/vocabulary/tts?lang=${fallbackCode}&text=${encodeURIComponent(inputValue)}`;
-    const audio = new Audio(url);
-    audio.play().then(() => {
-      audio.onended = () => setIsPlaying(false);
-    }).catch(e => {
-      console.error("[TTS Debug] Fallback audio failed:", e);
-      utterance.onend = () => setIsPlaying(false);
-      utterance.onerror = () => setIsPlaying(false);
-      window.speechSynthesis.speak(utterance); // absolute last resort
-    });
-  };
+  const {
+    inputValue,
+    setInputValue,
+    audioLang,
+    setAudioLang,
+    isPlaying,
+    handleVoice
+  } = usePronunciation();
 
   return (
     <div className="min-h-screen bg-[#071320] text-white font-sans relative overflow-hidden pb-12">

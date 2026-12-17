@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GrPrevious } from 'react-icons/gr';
 import {
@@ -15,139 +15,44 @@ import {
   FaPlay
 } from 'react-icons/fa';
 
-import { roadmapService } from '../../services/roadmapService';
-import { adaptiveAiService } from '../../services/adaptiveAiService';
 import TheoryView from '../../components/grammar/TheoryView';
 import QuestionCard from '../../components/grammar/QuestionCard';
 import ErrorReviewPanel from '../../components/common/ErrorReviewPanel';
+import { useGrammarTopic } from '../../hooks/grammar/useGrammarTopic';
 
 export default function GrammarTopicPage() {
-  const { slug } = useParams();
   const navigate = useNavigate();
-
-  const [activeTab, setActiveTab] = useState('theory'); // 'theory' | 'study' | 'practice' | 'errors'
-  const [loading, setLoading] = useState(true);
-  const [theory, setTheory] = useState(null);
-
-  // Study Mode State (One-by-one step index)
-  const [studyStarted, setStudyStarted] = useState(false);
-  const [studyQuestions, setStudyQuestions] = useState([]);
-  const [studyAnswers, setStudyAnswers] = useState({});
-  const [studyIndex, setStudyIndex] = useState(0);
-
-  // Practice Mode State (One-by-one step index)
-  const [practiceStarted, setPracticeStarted] = useState(false);
-  const [practiceQuestions, setPracticeQuestions] = useState([]);
-  const [practiceAnswers, setPracticeAnswers] = useState({});
-  const [practiceIndex, setPracticeIndex] = useState(0);
-  const [practiceSubmitting, setPracticeSubmitting] = useState(false);
-  const [practiceResult, setPracticeResult] = useState(null);
-  const [resultReviewIndex, setResultReviewIndex] = useState(0);
-
-  // Topic Error Logs State
-  const [topicErrors, setTopicErrors] = useState([]);
-  const [loadingErrors, setLoadingErrors] = useState(false);
-
-  useEffect(() => {
-    setStudyStarted(false);
-    setStudyQuestions([]);
-    setPracticeStarted(false);
-    setPracticeQuestions([]);
-    setPracticeResult(null);
-    loadTopicData();
-  }, [slug]);
-
-  const loadTopicData = async () => {
-    try {
-      setLoading(true);
-      const data = await roadmapService.getTopicTheory(slug);
-      setTheory(data);
-    } catch (err) {
-      console.error('Failed to load topic theory:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Load Study Exercises
-  const loadStudyExercises = async () => {
-    try {
-      setLoading(true);
-      setStudyAnswers({});
-      setStudyIndex(0);
-      const res = await roadmapService.getStudyExercises(slug, 10);
-      setStudyQuestions(res.questions || []);
-      setStudyStarted(true);
-    } catch (err) {
-      console.error('Failed to load study exercises:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Load Adaptive Practice Exercises
-  const loadPracticeExercises = async (errorsOnly = false) => {
-    try {
-      setLoading(true);
-      setPracticeResult(null);
-      setPracticeAnswers({});
-      setPracticeIndex(0);
-      setResultReviewIndex(0);
-      const res = await roadmapService.getAdaptivePractice(slug, 10, errorsOnly);
-      setPracticeQuestions(res.questions || []);
-      setPracticeStarted(true);
-    } catch (err) {
-      console.error('Failed to load practice exercises:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const loadTopicErrors = async () => {
-    try {
-      setLoadingErrors(true);
-      const logs = await adaptiveAiService.getErrorLogs('grammar_roadmap', 50);
-      setTopicErrors((logs || []).filter((l) => l.error_category === slug));
-    } catch (err) {
-      console.error('Failed to load topic errors:', err);
-    } finally {
-      setLoadingErrors(false);
-    }
-  };
-
-  const handleTabSwitch = (tab) => {
-    setActiveTab(tab);
-    if (tab === 'errors') {
-      loadTopicErrors();
-    }
-  };
-
-  // Submit Adaptive Practice
-  const handleSubmitPractice = async () => {
-    const formatted = Object.entries(practiceAnswers)
-      .filter(([, val]) => String(val || '').trim() !== '')
-      .map(([qId, val]) => ({
-        question_id: parseInt(qId),
-        user_answer: val
-      }));
-
-    const minRequired = Math.min(5, practiceQuestions.length);
-    if (formatted.length < minRequired) return;
-
-    try {
-      setPracticeSubmitting(true);
-      const res = await roadmapService.submitPractice(slug, formatted);
-      setPracticeResult(res);
-      setResultReviewIndex(0);
-    } catch (err) {
-      console.error('Failed to submit practice:', err);
-    } finally {
-      setPracticeSubmitting(false);
-    }
-  };
-
-  const currentStudyQ = studyQuestions[studyIndex];
-  const currentPracticeQ = practiceQuestions[practiceIndex];
+  const {
+    activeTab,
+    setActiveTab,
+    loading,
+    theory,
+    studyStarted,
+    studyQuestions,
+    studyAnswers,
+    setStudyAnswers,
+    studyIndex,
+    setStudyIndex,
+    practiceStarted,
+    practiceQuestions,
+    practiceAnswers,
+    setPracticeAnswers,
+    practiceIndex,
+    setPracticeIndex,
+    practiceSubmitting,
+    practiceResult,
+    resultReviewIndex,
+    setResultReviewIndex,
+    topicErrors,
+    loadingErrors,
+    loadStudyExercises,
+    loadPracticeExercises,
+    loadTopicErrors,
+    handleTabSwitch,
+    handleSubmitPractice,
+    currentStudyQ,
+    currentPracticeQ
+  } = useGrammarTopic();
 
   return (
     <div className="min-h-screen bg-[#071320] text-white font-sans relative overflow-hidden pb-16">

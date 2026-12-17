@@ -1,7 +1,5 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import useTextHighlighter from '../../hooks/common/useTextHighlighter';
 import HighlightToolbar from '../../components/common/HighlightToolbar';
 import { GrPrevious } from 'react-icons/gr';
 import {
@@ -17,110 +15,42 @@ import {
   FaExclamationTriangle
 } from 'react-icons/fa';
 import { GiParrotHead } from 'react-icons/gi';
-import { examService } from '../../services/examService';
-import { adaptiveAiService } from '../../services/adaptiveAiService';
 import ErrorReviewPanel from '../../components/common/ErrorReviewPanel';
 import aiSvg from '../../assets/icons/AI.svg';
+import { useReadingExercise } from '../../hooks/exam/useReadingExercise';
 
 export default function ReadingExercise() {
-  const { part } = useParams();
-  const navigate = useNavigate();
-  const partNumber = parseInt(part || '1');
-
-  const [penMode, setPenMode] = useState(false);
-
-  // Refs para cada zona que se puede subrayar:
-  const passageRef = useRef(null);      // texto de lectura
-  const questionsRef = useRef(null);    // bloque de preguntas
-  const sectionRef = useRef(null);      // Part 7: sección activa
-  const sentencesRef = useRef(null);    // Part 6: pool de oraciones
-  const highlightRefs = useMemo(
-    () => [passageRef, questionsRef, sectionRef, sentencesRef],
-    []
-  );
-
-  useTextHighlighter(highlightRefs, { penMode });
-
-  const [mode, setMode] = useState('bank'); // 'bank' | 'ai' | 'errors'
-  const [started, setStarted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [exercise, setExercise] = useState(null);
-  const [userAnswers, setUserAnswers] = useState({});
-  const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState(null);
-  const [errorLogs, setErrorLogs] = useState([]);
-  const [loadingErrors, setLoadingErrors] = useState(false);
-
-  // For Part 7 section tab switcher (A, B, C, D)
-  const [activeSectionTab, setActiveSectionTab] = useState('A');
-
-  useEffect(() => {
-    setStarted(false);
-    setExercise(null);
-    setResult(null);
-    setUserAnswers({});
-    if (mode === 'errors') {
-      loadSectionErrors();
-    }
-  }, [partNumber, mode]);
-
-  const loadSectionErrors = async () => {
-    try {
-      setLoadingErrors(true);
-      const logs = await adaptiveAiService.getErrorLogs(`reading_part${partNumber}`, 50);
-      setErrorLogs(logs || []);
-    } catch (err) {
-      console.error('Failed to load section errors:', err);
-    } finally {
-      setLoadingErrors(false);
-    }
-  };
-
-  const loadExercise = async (selectedMode) => {
-    try {
-      setLoading(true);
-      setResult(null);
-      setUserAnswers({});
-      setActiveSectionTab('A');
-      setStarted(true);
-      const data = await examService.getReadingExercise(partNumber, selectedMode);
-      setExercise(data);
-    } catch (err) {
-      console.error('Failed to load reading exercise:', err);
-      setExercise(null);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleAnswerChange = (itemId, val) => {
-    setUserAnswers((prev) => ({ ...prev, [itemId]: val }));
-  };
-
-  const handleSubmit = async () => {
-    if (Object.keys(userAnswers).length === 0) return;
-    try {
-      setSubmitting(true);
-      const res = await examService.submitReadingExercise(partNumber, {
-        part: partNumber,
-        mode,
-        exercise_id: exercise?.id,
-        answers: userAnswers
-      });
-      setResult(res);
-    } catch (err) {
-      console.error('Failed to submit reading answers:', err);
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const isMultipleChoiceCloze = partNumber === 1;
-  const isOpenClozeOrWordFormation = partNumber === 2 || partNumber === 3;
-  const isKeyWordTransformation = partNumber === 4;
-  const isReadingComprehension = partNumber === 5;
-  const isGappedText = partNumber === 6;
-  const isMultipleMatching = partNumber === 7;
+  const {
+    navigate,
+    partNumber,
+    penMode,
+    setPenMode,
+    passageRef,
+    questionsRef,
+    sectionRef,
+    sentencesRef,
+    mode,
+    setMode,
+    started,
+    loading,
+    exercise,
+    userAnswers,
+    submitting,
+    result,
+    errorLogs,
+    loadingErrors,
+    activeSectionTab,
+    setActiveSectionTab,
+    loadExercise,
+    handleAnswerChange,
+    handleSubmit,
+    isMultipleChoiceCloze,
+    isOpenClozeOrWordFormation,
+    isKeyWordTransformation,
+    isReadingComprehension,
+    isGappedText,
+    isMultipleMatching
+  } = useReadingExercise();
 
   return (
     <div className="min-h-screen bg-[#071320] text-white font-sans relative overflow-hidden pb-16">

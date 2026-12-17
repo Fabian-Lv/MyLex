@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { useVocabulary } from '../vocabulary/useVocabulary';
 import { progressService } from '../../services/progressService';
 import { gameStateService } from '../../services/gameStateService';
+import { API_URL } from '../../services/api';
 import { getLangCode } from '../../config/constants';
 import { selectBestVoice } from '../../utils/ttsVoice';
 
@@ -157,7 +158,6 @@ export const useListeningGame = () => {
             
             // Limit chunk size if needed, though usually examples are short enough
             const safeChunk = chunk.substring(0, 199);
-            const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
             const url = `${API_URL}/api/vocabulary/tts?lang=${fallbackCode}&text=${encodeURIComponent(safeChunk)}`;
             const audio = new Audio(url);
             currentAudioRef.current = audio;
