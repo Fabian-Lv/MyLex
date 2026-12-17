@@ -5,12 +5,16 @@ from app.services.core.admin_content_service import AdminContentService
 from app.schemas.exam_schema import SubmitListeningRequest
 from app.models.word_stats import ErrorLog
 from app.models.exam import ExamExercise
+from tests.unit.services.exam_test_payloads import write_seed_listening_banks
 
 
 @pytest.fixture
-def exam_svc():
+def exam_svc(tmp_path):
     svc = ExamService()
     svc.ai._call_llm = AsyncMock()
+    exam_data_dir = tmp_path / "exam_exercises"
+    write_seed_listening_banks(exam_data_dir)
+    svc.exam_data_dir = str(exam_data_dir)
     return svc
 
 
