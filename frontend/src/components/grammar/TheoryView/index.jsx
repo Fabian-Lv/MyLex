@@ -4,6 +4,7 @@ import {
   speakWithPreferredTts,
   stopSpeech
 } from '../../../utils/ttsVoice';
+import { resolveApiUrl } from '../../../services/api';
 import { buildTheoryDeck } from './buildSlides';
 import PresentationTopBar, { SPEED_OPTIONS } from './PresentationTopBar';
 import SlideIndexDrawer from './SlideIndexDrawer';
@@ -14,11 +15,8 @@ import RuleSlide from './slides/RuleSlide';
 import MistakeSlide from './slides/MistakeSlide';
 import CompletionSlide from './slides/CompletionSlide';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-
 function resolveAudioUrl(audioUrl) {
-  if (!audioUrl) return null;
-  return audioUrl.startsWith('http') ? audioUrl : `${API_URL}${audioUrl}`;
+  return resolveApiUrl(audioUrl);
 }
 
 const SLIDE_VARIANTS = {

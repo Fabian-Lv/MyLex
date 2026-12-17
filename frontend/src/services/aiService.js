@@ -24,5 +24,10 @@ export const aiService = {
   getPronunciationHelp: async (payload) => {
     const response = await api.post('/api/ai/pronunciation/help', payload);
     return response.data;
+  },
+
+  translate: async ({ text, source, target }) => {
+    const response = await api.post('/api/ai/translate', { text, source, target });
+    return response.data;
   }
 };

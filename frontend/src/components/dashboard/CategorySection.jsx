@@ -10,10 +10,6 @@ export default function CategorySection({ catName, items, navigate, loading, lis
             {catName}
           </h2>
         </div>
-
-        <div className="text-xs font-bold text-slate-400 bg-slate-900/80 px-3 py-1 rounded-full border border-slate-800 self-start md:self-auto">
-          {items.length} modules available
-        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[25px] justify-items-center">

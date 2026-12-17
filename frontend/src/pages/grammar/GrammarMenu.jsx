@@ -98,15 +98,10 @@ export default function GrammarMenu() {
                 <motion.div
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="mb-8 p-6 rounded-[28px] bg-gradient-to-r from-[#0b1e36] via-[#071320] to-[#0d2238] border border-[#00c3ff]/40 shadow-[0_0_25px_rgba(0,195,255,0.15)] flex flex-col sm:flex-row items-center justify-between gap-4"
+                    className="mb-8 p-6 rounded-[28px] bg-gradient-to-r from-[#0b1e36] via-[#071320] to-[#0d2238] border border-[#00c3ff]/40 flex flex-col sm:flex-row items-center justify-between gap-4"
                 >
                     <div className="space-y-1 text-center sm:text-left">
-                        <div className="flex items-center justify-center sm:justify-start gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#00c3ff]/20 text-[#00c3ff] text-[11px] font-extrabold uppercase tracking-wider border border-[#00c3ff]/40">
-                                Official Curriculum
-                            </span>
-                            <span className="text-xs text-slate-400 font-semibold">11 Pillars · A1 to C2</span>
-                        </div>
+
                         <h2 className="text-xl md:text-2xl font-extrabold text-white">
                             Grammar <span className="text-[#00c3ff]">Roadmap</span>
                         </h2>
@@ -128,11 +123,10 @@ export default function GrammarMenu() {
                 <div className="flex items-center justify-center gap-2 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl max-w-md mx-auto mb-8">
                     <button
                         onClick={() => setMenuTab('setup')}
-                        className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                            menuTab === 'setup'
-                                ? 'bg-[#00c3ff] text-slate-950 shadow-[0_0_15px_rgba(0,195,255,0.4)] font-black'
-                                : 'text-slate-400 hover:text-white'
-                        }`}
+                        className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${menuTab === 'setup'
+                            ? 'bg-[#00c3ff] text-slate-950 shadow-[0_0_15px_rgba(0,195,255,0.4)] font-black'
+                            : 'text-slate-400 hover:text-white'
+                            }`}
                     >
                         <FaPlay className="text-[10px]" />
                         <span>Practice Setup</span>
@@ -143,11 +137,10 @@ export default function GrammarMenu() {
                             setMenuTab('errors');
                             loadGrammarErrors();
                         }}
-                        className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                            menuTab === 'errors'
-                                ? 'bg-[#00c3ff] text-slate-950 shadow-[0_0_15px_rgba(0,195,255,0.4)] font-black'
-                                : 'text-slate-400 hover:text-[#00c3ff]'
-                        }`}
+                        className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${menuTab === 'errors'
+                            ? 'bg-[#00c3ff] text-slate-950 shadow-[0_0_15px_rgba(0,195,255,0.4)] font-black'
+                            : 'text-slate-400 hover:text-[#00c3ff]'
+                            }`}
                     >
                         <FaExclamationTriangle className="text-[11px]" />
                         <span>My Errors ({errorLogs.length})</span>
@@ -177,124 +170,123 @@ export default function GrammarMenu() {
                         />
                     </motion.div>
                 ) : (
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex flex-col items-center justify-center gap-6 mt-4"
-                >
-                    <div className="bg-[#0e0c1d]/60 backdrop-blur-[20px] border border-[#00c3ff]/20 rounded-[30px] p-6 md:p-8 w-full shadow-2xl">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex flex-col items-center justify-center gap-6 mt-4"
+                    >
+                        <div className="bg-[#0e0c1d]/60 backdrop-blur-[20px] border border-[#00c3ff]/20 rounded-[30px] p-6 md:p-8 w-full shadow-2xl">
 
-                        {/* 1. Language Selection */}
-                        <div className="mb-8">
-                            <h3 className="text-sm uppercase tracking-widest text-[#a0a0a0] font-bold mb-3">1. Language</h3>
-                            <select
-                                value={selectedLanguage}
-                                onChange={(e) => setSelectedLanguage(e.target.value)}
-                                className="w-full md:w-1/2 bg-[#071320] border border-[#00c3ff]/30 rounded-xl p-3 text-white focus:outline-none focus:border-[#00c3ff]"
-                            >
-                                <option value="en">English</option>
-                            </select>
-                        </div>
-
-                        {/* 2. Topic Selection */}
-                        <div className="mb-8">
-                            <h3 className="text-sm uppercase tracking-widest text-[#a0a0a0] font-bold mb-3 flex items-center justify-between">
-                                2. Grammar Topic
-                                {loadingTopics && <span className="text-[10px] text-[#00c3ff]">Loading...</span>}
-                            </h3>
-                            <div className="flex flex-wrap gap-3">
-                                {topics.map(topic => (
-                                    <button
-                                        key={topic.id}
-                                        onClick={() => toggleTopicId(topic.id)}
-                                        className={`px-4 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all border ${selectedTopicIds.includes(topic.id)
-                                            ? 'bg-[#00c3ff]/20 border-[#00c3ff] text-[#00c3ff] shadow-[0_0_15px_rgba(0,195,255,0.3)]'
-                                            : 'bg-[#071320] border-[#00c3ff]/20 text-[#a0a0a0] hover:border-[#00c3ff]/50 hover:text-white'
-                                            }`}
-                                    >
-                                        {topic.title}
-                                    </button>
-                                ))}
+                            {/* 1. Language Selection */}
+                            <div className="mb-8">
+                                <h3 className="text-sm uppercase tracking-widest text-[#a0a0a0] font-bold mb-3">1. Language</h3>
+                                <select
+                                    value={selectedLanguage}
+                                    onChange={(e) => setSelectedLanguage(e.target.value)}
+                                    className="w-full md:w-1/2 bg-[#071320] border border-[#00c3ff]/30 rounded-xl p-3 text-white focus:outline-none focus:border-[#00c3ff]"
+                                >
+                                    <option value="en">English</option>
+                                </select>
                             </div>
-                        </div>
 
-                        {/* 3. List Selection */}
-                        <div className="mb-8">
-                            <h3 className="text-sm uppercase tracking-widest text-[#a0a0a0] font-bold mb-3 flex items-center justify-between">
-                                <span>3. Vocabulary List <span className="text-xs text-[#00c3ff]/70 normal-case">(Optional - general bank used if none selected)</span></span>
-                            </h3>
-                            {lists.length === 0 ? (
-                                <p className="text-[#a0a0a0] italic text-sm">No lists found. Go add some words first, or continue without lists to use predefined exercises.</p>
-                            ) : (
-                                <div className="flex flex-wrap gap-3 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
-                                    {lists.map(list => (
+                            {/* 2. Topic Selection */}
+                            <div className="mb-8">
+                                <h3 className="text-sm uppercase tracking-widest text-[#a0a0a0] font-bold mb-3 flex items-center justify-between">
+                                    2. Grammar Topic
+                                    {loadingTopics && <span className="text-[10px] text-[#00c3ff]">Loading...</span>}
+                                </h3>
+                                <div className="flex flex-wrap gap-3">
+                                    {topics.map(topic => (
                                         <button
-                                            key={list.id}
-                                            onClick={() => toggleListId(list.id)}
-                                            className={`px-4 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all border ${selectedListIds.includes(list.id)
+                                            key={topic.id}
+                                            onClick={() => toggleTopicId(topic.id)}
+                                            className={`px-4 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all border ${selectedTopicIds.includes(topic.id)
                                                 ? 'bg-[#00c3ff]/20 border-[#00c3ff] text-[#00c3ff] shadow-[0_0_15px_rgba(0,195,255,0.3)]'
                                                 : 'bg-[#071320] border-[#00c3ff]/20 text-[#a0a0a0] hover:border-[#00c3ff]/50 hover:text-white'
                                                 }`}
                                         >
-                                            {list.name}
+                                            {topic.title}
                                         </button>
                                     ))}
                                 </div>
-                            )}
-                        </div>
+                            </div>
 
-                        {/* 4. Mode Selection */}
-                        <div className="mb-10">
-                            <h3 className="text-sm uppercase tracking-widest text-[#a0a0a0] font-bold mb-3">4. Practice Mode</h3>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div
-                                    onClick={() => setSelectedMode('no_ai')}
-                                    className={`p-5 rounded-[20px] border cursor-pointer transition-all ${selectedMode === 'no_ai'
-                                        ? 'bg-[#00c3ff]/10 border-[#00c3ff] shadow-[0_0_20px_rgba(0,195,255,0.2)]'
-                                        : 'bg-[#071320]/80 border-[#00c3ff]/20 hover:border-[#00c3ff]/50'}`}
-                                >
-                                    <h4 className={`text-lg font-bold mb-1 ${selectedMode === 'no_ai' ? 'text-[#00c3ff]' : 'text-white'}`}>Standard Mode</h4>
-                                    <p className="text-xs text-[#a0a0a0]">Traditional practice based on your vocabulary (limited) and predefined exercises.</p>
-                                </div>
-
-                                <div
-                                    onClick={() => setSelectedMode('ai')}
-                                    className={`p-5 rounded-[20px] border cursor-pointer transition-all relative overflow-hidden ${selectedMode === 'ai'
-                                        ? 'bg-[#00c3ff]/10 border-[#00c3ff] shadow-[0_0_20px_rgba(0,195,255,0.2)]'
-                                        : 'bg-[#071320]/80 border-[#00c3ff]/20 hover:border-[#00c3ff]/50'}`}
-                                >
-                                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#00c3ff]/10 rounded-full blur-[40px] pointer-events-none"></div>
-                                    <div className="flex items-center justify-between gap-3 mb-1">
-                                        <h4 className={`text-lg font-bold ${selectedMode === 'ai' ? 'text-[#00c3ff]' : 'text-white'}`}>Creative Mode (AI)</h4>
-                                        <img src={aiSvg} alt="AI" className="w-8 h-8 rounded-xl border border-[#00c3ff]/40 shrink-0" />
+                            {/* 3. List Selection */}
+                            <div className="mb-8">
+                                <h3 className="text-sm uppercase tracking-widest text-[#a0a0a0] font-bold mb-3 flex items-center justify-between">
+                                    <span>3. Vocabulary List <span className="text-xs text-[#00c3ff]/70 normal-case">(Optional - general bank used if none selected)</span></span>
+                                </h3>
+                                {lists.length === 0 ? (
+                                    <p className="text-[#a0a0a0] italic text-sm">No lists found. Go add some words first, or continue without lists to use predefined exercises.</p>
+                                ) : (
+                                    <div className="flex flex-wrap gap-3 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                                        {lists.map(list => (
+                                            <button
+                                                key={list.id}
+                                                onClick={() => toggleListId(list.id)}
+                                                className={`px-4 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all border ${selectedListIds.includes(list.id)
+                                                    ? 'bg-[#00c3ff]/20 border-[#00c3ff] text-[#00c3ff] shadow-[0_0_15px_rgba(0,195,255,0.3)]'
+                                                    : 'bg-[#071320] border-[#00c3ff]/20 text-[#a0a0a0] hover:border-[#00c3ff]/50 hover:text-white'
+                                                    }`}
+                                            >
+                                                {list.name}
+                                            </button>
+                                        ))}
                                     </div>
-                                    <p className="text-xs text-[#a0a0a0] mb-2">Dynamic and intelligent exercises generated by AI tailored to your vocabulary.</p>
-                                    <span className="inline-block bg-[#00c3ff]/20 text-[#00c3ff] text-[10px] px-2 py-1 rounded font-bold">Limit: {aiLimit}</span>
+                                )}
+                            </div>
+
+                            {/* 4. Mode Selection */}
+                            <div className="mb-10">
+                                <h3 className="text-sm uppercase tracking-widest text-[#a0a0a0] font-bold mb-3">4. Practice Mode</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div
+                                        onClick={() => setSelectedMode('no_ai')}
+                                        className={`p-5 rounded-[20px] border cursor-pointer transition-all ${selectedMode === 'no_ai'
+                                            ? 'bg-[#00c3ff]/10 border-[#00c3ff] shadow-[0_0_20px_rgba(0,195,255,0.2)]'
+                                            : 'bg-[#071320]/80 border-[#00c3ff]/20 hover:border-[#00c3ff]/50'}`}
+                                    >
+                                        <h4 className={`text-lg font-bold mb-1 ${selectedMode === 'no_ai' ? 'text-[#00c3ff]' : 'text-white'}`}>Standard Mode</h4>
+                                        <p className="text-xs text-[#a0a0a0]">Traditional practice based on your vocabulary (limited) and predefined exercises.</p>
+                                    </div>
+
+                                    <div
+                                        onClick={() => setSelectedMode('ai')}
+                                        className={`p-5 rounded-[20px] border cursor-pointer transition-all relative overflow-hidden ${selectedMode === 'ai'
+                                            ? 'bg-[#00c3ff]/10 border-[#00c3ff] shadow-[0_0_20px_rgba(0,195,255,0.2)]'
+                                            : 'bg-[#071320]/80 border-[#00c3ff]/20 hover:border-[#00c3ff]/50'}`}
+                                    >
+                                        <div className="absolute top-0 right-0 w-32 h-32 bg-[#00c3ff]/10 rounded-full blur-[40px] pointer-events-none"></div>
+                                        <div className="flex items-center justify-between gap-3 mb-1">
+                                            <h4 className={`text-lg font-bold ${selectedMode === 'ai' ? 'text-[#00c3ff]' : 'text-white'}`}>Creative Mode (AI)</h4>
+
+                                        </div>
+                                        <p className="text-xs text-[#a0a0a0] mb-2">Dynamic and intelligent exercises generated by AI tailored to your vocabulary.</p>
+                                        <span className="inline-block bg-[#00c3ff]/20 text-[#00c3ff] text-[10px] px-2 py-1 rounded font-bold">Limit: {aiLimit}</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        {/* Start Button */}
-                        <button
-                            disabled={selectedTopicIds.length === 0}
-                            onClick={handleStart}
-                            className={`relative overflow-visible w-full flex items-center justify-center gap-3 py-4 bg-gradient-to-r from-[#00c3ff]/10 to-[#00c3ff]/10 border border-[#00c3ff]/50 text-[#00c3ff] hover:from-[#00c3ff]/20 hover:to-[#00c3ff]/20 shadow-[0_0_20px_rgba(0,195,255,0.2)] font-bold uppercase tracking-wider rounded-full transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${
-                                selectedMode === 'ai' ? 'pl-16 pr-6' : 'px-6'
-                            }`}
-                        >
-                            {selectedMode === 'ai' ? (
-                                <img
-                                    src={aiSvg}
-                                    alt="AI"
-                                    className="absolute left-4 -top-4 w-16 h-16 object-contain drop-shadow-[0_4px_12px_rgba(0,195,255,0.45)] pointer-events-none select-none"
-                                />
-                            ) : (
-                                <MdNotStarted size={22} />
-                            )}
-                            <span>{selectedMode === 'ai' ? 'Generate' : 'Start'}</span>
-                        </button>
-                    </div>
-                </motion.div>
+                            {/* Start Button */}
+                            <button
+                                disabled={selectedTopicIds.length === 0}
+                                onClick={handleStart}
+                                className={`relative overflow-visible w-full flex items-center justify-center gap-3 py-4 bg-gradient-to-r from-[#00c3ff]/10 to-[#00c3ff]/10 border border-[#00c3ff]/50 text-[#00c3ff] hover:from-[#00c3ff]/20 hover:to-[#00c3ff]/20 shadow-[0_0_20px_rgba(0,195,255,0.2)] font-bold uppercase tracking-wider rounded-full transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${selectedMode === 'ai' ? 'pl-16 pr-6' : 'px-6'
+                                    }`}
+                            >
+                                {selectedMode === 'ai' ? (
+                                    <img
+                                        src={aiSvg}
+                                        alt="AI"
+                                        className="absolute left-4 -top-4 w-16 h-16 object-contain drop-shadow-[0_4px_12px_rgba(0,195,255,0.45)] pointer-events-none select-none"
+                                    />
+                                ) : (
+                                    <MdNotStarted size={22} />
+                                )}
+                                <span>{selectedMode === 'ai' ? 'Generate' : 'Start'}</span>
+                            </button>
+                        </div>
+                    </motion.div>
                 )}
             </div>
         </div>
