@@ -47,17 +47,19 @@ class ExamBaseService:
         if settings.ENVIRONMENT != "production":
             os.makedirs(self.audio_dir, exist_ok=True)
             for p in range(1, 5):
-                os.makedirs(os.path.join(self.audio_dir, f"listening_part{p}"), exist_ok=True)
+                os.makedirs(os.path.join(self.audio_dir, "en", f"listening_part{p}"), exist_ok=True)
         self._listening_content_cache: Dict[int, Dict[str, Any]] = {}
 
     def _get_part_audio_dir(
-        self, part: Optional[int] = None, exercise_key: Optional[str] = None
+        self,
+        part: Optional[int] = None,
+        exercise_key: Optional[str] = None,
+        language: str = "en",
     ) -> str:
-        base_dir = (
-            os.path.join(self.audio_dir, f"listening_part{part}")
-            if part in (1, 2, 3, 4)
-            else self.audio_dir
-        )
+        lang = (language or "en").strip().lower()
+        base_dir = os.path.join(self.audio_dir, lang)
+        if part in (1, 2, 3, 4):
+            base_dir = os.path.join(base_dir, f"listening_part{part}")
         if exercise_key:
             base_dir = os.path.join(base_dir, exercise_key)
         if settings.ENVIRONMENT != "production":
@@ -65,28 +67,33 @@ class ExamBaseService:
         return base_dir
 
     def _resolve_audio_url(
-        self, exercise_key: str, item_key: str = "master", part: Optional[int] = None
+        self,
+        exercise_key: str,
+        item_key: str = "master",
+        part: Optional[int] = None,
+        language: str = "en",
     ) -> Optional[str]:
+        lang = (language or "en").strip().lower()
         sub_filename = f"{item_key}.mp3"
         legacy_filename = f"{exercise_key}_{item_key}.mp3"
         candidates: List[tuple[str, str]] = []
         if part in (1, 2, 3, 4):
             part_folder = f"listening_part{part}"
             candidates.append((
-                f"exam_audio/{part_folder}/{exercise_key}/{sub_filename}",
-                os.path.join(self.audio_dir, part_folder, exercise_key, sub_filename),
+                f"exam_audio/{lang}/{part_folder}/{exercise_key}/{sub_filename}",
+                os.path.join(self.audio_dir, lang, part_folder, exercise_key, sub_filename),
             ))
             candidates.append((
-                f"exam_audio/{part_folder}/{legacy_filename}",
-                os.path.join(self.audio_dir, part_folder, legacy_filename),
+                f"exam_audio/{lang}/{part_folder}/{legacy_filename}",
+                os.path.join(self.audio_dir, lang, part_folder, legacy_filename),
             ))
         candidates.append((
-            f"exam_audio/{exercise_key}/{sub_filename}",
-            os.path.join(self.audio_dir, exercise_key, sub_filename),
+            f"exam_audio/{lang}/{exercise_key}/{sub_filename}",
+            os.path.join(self.audio_dir, lang, exercise_key, sub_filename),
         ))
         candidates.append((
-            f"exam_audio/{legacy_filename}",
-            os.path.join(self.audio_dir, legacy_filename),
+            f"exam_audio/{lang}/{legacy_filename}",
+            os.path.join(self.audio_dir, lang, legacy_filename),
         ))
 
         for key, local_path in candidates:

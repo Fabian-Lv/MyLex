@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, HTTPException, Depends, Query
+from fastapi import APIRouter, HTTPException, Depends, Query
 from sqlalchemy.orm import Session
 from typing import Optional
 
@@ -29,12 +29,13 @@ def get_roadmap_overview(
 @router.get("/topics/{slug}/theory", response_model=TopicTheoryResponse)
 def get_topic_theory(
     slug: str,
+    language: str = Query(default="en"),
     current_user: User = Depends(get_current_user)
 ):
     """
-    Returns full English grammar theory, examples, and common mistakes for a specific topic.
+    Returns full grammar theory, examples, and common mistakes for a specific topic.
     """
-    theory = roadmap_service.get_topic_theory(slug)
+    theory = roadmap_service.get_topic_theory(slug, language=language)
     if not theory:
         raise HTTPException(status_code=404, detail=f"Grammar topic theory not found: {slug}")
     return theory

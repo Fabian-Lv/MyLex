@@ -19,14 +19,14 @@ def test_storage_service_local_mode(tmp_path, monkeypatch):
     )
 
     svc = StorageService()
-    key = "exam_audio/listening_part1/ex_1/master.mp3"
+    key = "exam_audio/en/listening_part1/ex_1/master.mp3"
     assert svc.exists(key) is False
 
     url = svc.upload_bytes(key, b"fake-mp3-bytes")
     assert url == f"/static/{key}"
     assert svc.exists(key) is True
 
-    listed = svc.list_files("exam_audio/listening_part1/ex_1", suffix=".mp3")
+    listed = svc.list_files("exam_audio/en/listening_part1/ex_1", suffix=".mp3")
     assert listed == [key]
 
 
@@ -48,9 +48,9 @@ def test_storage_service_production_mode(monkeypatch):
     mock_paginator.paginate.return_value = [
         {
             "Contents": [
-                {"Key": "theory_audio/verb_tenses/seg_2.mp3"},
-                {"Key": "theory_audio/verb_tenses/seg_1.mp3"},
-                {"Key": "theory_audio/verb_tenses/notes.txt"},
+                {"Key": "theory_audio/en/verb_tenses/seg_2.mp3"},
+                {"Key": "theory_audio/en/verb_tenses/seg_1.mp3"},
+                {"Key": "theory_audio/en/verb_tenses/notes.txt"},
             ]
         }
     ]
@@ -59,7 +59,7 @@ def test_storage_service_production_mode(monkeypatch):
     svc = StorageService()
     svc._s3_client = mock_s3
 
-    key = "exam_audio/listening_part2/ex_9/master.mp3"
+    key = "exam_audio/en/listening_part2/ex_9/master.mp3"
     url = svc.upload_bytes(key, b"mp3-data")
     assert url == f"https://d12345.cloudfront.net/{key}"
     mock_s3.put_object.assert_called_once_with(
@@ -72,12 +72,12 @@ def test_storage_service_production_mode(monkeypatch):
     assert svc.exists(key) is True
     mock_s3.head_object.assert_called_once_with(Bucket="mylex-assets-prod", Key=key)
 
-    listed = svc.list_files("theory_audio/verb_tenses", suffix=".mp3", use_cache=True)
+    listed = svc.list_files("theory_audio/en/verb_tenses", suffix=".mp3", use_cache=True)
     assert listed == [
-        "theory_audio/verb_tenses/seg_1.mp3",
-        "theory_audio/verb_tenses/seg_2.mp3",
+        "theory_audio/en/verb_tenses/seg_1.mp3",
+        "theory_audio/en/verb_tenses/seg_2.mp3",
     ]
     # Second call uses in-memory cache
-    listed_cached = svc.list_files("theory_audio/verb_tenses", suffix=".mp3", use_cache=True)
+    listed_cached = svc.list_files("theory_audio/en/verb_tenses", suffix=".mp3", use_cache=True)
     assert listed_cached == listed
     assert mock_s3.get_paginator.call_count == 1

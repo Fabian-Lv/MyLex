@@ -33,18 +33,18 @@ const sampleTheory = {
     }
   ],
   audio_manifest: {
-    intro_main: '/static/theory_audio/conditionals/intro_main.mp3',
-    intro_concept_0: '/static/theory_audio/conditionals/intro_concept_0.mp3',
-    concept_0_main: '/static/theory_audio/conditionals/concept_0_main.mp3',
-    concept_0_node_0: '/static/theory_audio/conditionals/concept_0_node_0.mp3',
-    rule_0_0_main: '/static/theory_audio/conditionals/rule_0_0_main.mp3',
-    rule_0_0_ex_0: '/static/theory_audio/conditionals/rule_0_0_ex_0.mp3',
-    rule_0_0_ex_1: '/static/theory_audio/conditionals/rule_0_0_ex_1.mp3',
-    mistake_0_intro: '/static/theory_audio/conditionals/mistake_0_intro.mp3',
-    mistake_0_wrong: '/static/theory_audio/conditionals/mistake_0_wrong.mp3',
-    mistake_0_correct: '/static/theory_audio/conditionals/mistake_0_correct.mp3',
-    mistake_0_why: '/static/theory_audio/conditionals/mistake_0_why.mp3',
-    completion: '/static/theory_audio/conditionals/completion.mp3'
+    intro_main: '/static/theory_audio/en/conditionals/intro_main.mp3',
+    intro_concept_0: '/static/theory_audio/en/conditionals/intro_concept_0.mp3',
+    concept_0_main: '/static/theory_audio/en/conditionals/concept_0_main.mp3',
+    concept_0_node_0: '/static/theory_audio/en/conditionals/concept_0_node_0.mp3',
+    rule_0_0_main: '/static/theory_audio/en/conditionals/rule_0_0_main.mp3',
+    rule_0_0_ex_0: '/static/theory_audio/en/conditionals/rule_0_0_ex_0.mp3',
+    rule_0_0_ex_1: '/static/theory_audio/en/conditionals/rule_0_0_ex_1.mp3',
+    mistake_0_intro: '/static/theory_audio/en/conditionals/mistake_0_intro.mp3',
+    mistake_0_wrong: '/static/theory_audio/en/conditionals/mistake_0_wrong.mp3',
+    mistake_0_correct: '/static/theory_audio/en/conditionals/mistake_0_correct.mp3',
+    mistake_0_why: '/static/theory_audio/en/conditionals/mistake_0_why.mp3',
+    completion: '/static/theory_audio/en/conditionals/completion.mp3'
   }
 };
 
@@ -53,7 +53,7 @@ describe('buildTheoryDeck', () => {
     const { slides } = buildTheoryDeck(sampleTheory);
     expect(slides).toHaveLength(5);
     expect(slides[0].steps.map((s) => s.id)).toEqual(['intro_main', 'intro_concept_0']);
-    expect(slides[0].steps[0].audioUrl).toBe('/static/theory_audio/conditionals/intro_main.mp3');
+    expect(slides[0].steps[0].audioUrl).toBe('/static/theory_audio/en/conditionals/intro_main.mp3');
     expect(slides[2].steps.map((s) => s.id)).toEqual([
       'rule_0_0_main',
       'rule_0_0_ex_0',

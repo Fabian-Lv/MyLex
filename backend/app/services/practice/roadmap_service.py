@@ -99,7 +99,7 @@ class RoadmapService:
 
         return RoadmapOverviewResponse(topics=items, overall_progress=overall)
 
-    def get_topic_theory(self, slug: str) -> Optional[TopicTheoryResponse]:
+    def get_topic_theory(self, slug: str, language: str = "en") -> Optional[TopicTheoryResponse]:
         filepath = os.path.join(THEORY_DIR, f"{slug}.json")
         if not os.path.exists(filepath):
             return None
@@ -132,8 +132,9 @@ class RoadmapService:
 
         from app.services.core.storage_service import storage_service
 
+        lang = (language or data.get("language") or "en").strip().lower()
         audio_manifest: Dict[str, str] = {}
-        for key in storage_service.list_files(f"theory_audio/{slug}", suffix=".mp3", use_cache=True):
+        for key in storage_service.list_files(f"theory_audio/{lang}/{slug}", suffix=".mp3", use_cache=True):
             fname = key.rsplit("/", 1)[-1]
             seg_id = fname[:-4]
             audio_manifest[seg_id] = storage_service.get_url(key)

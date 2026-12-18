@@ -142,6 +142,7 @@ class ListeningExerciseResponse(BaseModel):
 
 class GenerateExamAudioRequest(BaseModel):
     voice: str = "alloy"
+    language: str = "en"
 
 
 class SubmitListeningRequest(BaseModel):

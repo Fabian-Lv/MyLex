@@ -39,6 +39,7 @@ class GenerateMissingAudioRequest(BaseModel):
     section: str = Field(..., description="Exam section name, e.g. 'listening'")
     part: int = Field(..., ge=1, le=4, description="Part number (1-4 for listening)")
     limit: Optional[int] = Field(default=None, ge=1, le=100)
+    language: str = Field(default="en", description="Target language code, e.g. 'en'")
 
 
 class AddGrammarTheoryRequest(BaseModel):

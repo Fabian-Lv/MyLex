@@ -166,6 +166,7 @@ async def generate_missing_exercise_audios(
         section=request.section,
         part=request.part,
         limit=request.limit,
+        language=request.language,
     )
 
 

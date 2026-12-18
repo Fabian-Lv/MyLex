@@ -52,13 +52,13 @@ def test_generate_missing_audio_for_listening_part1(client: TestClient, db_sessi
     db_session.refresh(ex_missing)
     db_session.refresh(ex_present)
 
-    def fake_resolve(ex_key, item_key, part=None):
+    def fake_resolve(ex_key, item_key, part=None, language="en"):
         if ex_key == f"ex_{ex_present.id}":
-            return f"/static/exam_audio/listening_part1/{ex_key}/{item_key}.mp3"
+            return f"/static/exam_audio/{language}/listening_part1/{ex_key}/{item_key}.mp3"
         return None
 
-    async def fake_synth(ex_id, part, content, voice="nova", force=False):
-        url = f"/static/exam_audio/listening_part{part}/ex_{ex_id}/extract_1.mp3"
+    async def fake_synth(ex_id, part, content, voice="nova", force=False, language="en"):
+        url = f"/static/exam_audio/{language}/listening_part{part}/ex_{ex_id}/extract_1.mp3"
         content["extracts"][0]["audio_url"] = url
         return content, [url]
 

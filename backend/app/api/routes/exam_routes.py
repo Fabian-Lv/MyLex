@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, HTTPException, Depends, Query
+from fastapi import APIRouter, HTTPException, Depends, Query
 from sqlalchemy.orm import Session
 from typing import Optional
 
@@ -144,10 +144,12 @@ async def generate_listening_exercise_audio(
     current_user: User = Depends(get_current_user)
 ):
     """
-    Generates and stores MP3 audio files in `data/exam_audio/` for a specific Listening exercise
+    Generates and stores MP3 audio files in `data/exam_audio/<language>/` for a specific Listening exercise
     so future playbacks serve static audio without invoking live TTS.
     """
-    return await exam_service.generate_audio_for_listening_exercise(db, exercise_id, voice=request.voice)
+    return await exam_service.generate_audio_for_listening_exercise(
+        db, exercise_id, voice=request.voice, language=request.language
+    )
 
 
 @router.post("/listening/mark-difficult-words")

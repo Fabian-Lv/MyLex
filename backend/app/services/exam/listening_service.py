@@ -134,7 +134,9 @@ class ListeningExamMixin:
         content: Dict[str, Any],
         is_partial: bool = False,
         expected_total: Optional[int] = None,
+        language: Optional[str] = None,
     ) -> ListeningExerciseResponse:
+        lang = (language or content.get("language") or "en").strip().lower()
         title = content.get("title", f"Listening Part {part}")
         instructions = content.get("instructions", "Listen to the recording. You will hear each piece twice.")
 
@@ -146,7 +148,7 @@ class ListeningExamMixin:
             for ext in content["extracts"]:
                 item = {k: v for k, v in ext.items() if k not in ["answer", "explanation"]}
                 if ex_key:
-                    resolved = self._resolve_audio_url(ex_key, f"extract_{ext.get('number', '')}", part=part)
+                    resolved = self._resolve_audio_url(ex_key, f"extract_{ext.get('number', '')}", part=part, language=lang)
                     if resolved:
                         item["audio_url"] = resolved
                 sanitized_extracts.append(item)
@@ -164,7 +166,7 @@ class ListeningExamMixin:
             for spk in content["speakers"]:
                 item = {k: v for k, v in spk.items() if k not in ["answer", "explanation"]}
                 if ex_key:
-                    resolved = self._resolve_audio_url(ex_key, f"speaker_{spk.get('speaker_id', '')}", part=part)
+                    resolved = self._resolve_audio_url(ex_key, f"speaker_{spk.get('speaker_id', '')}", part=part, language=lang)
                     if resolved:
                         item["audio_url"] = resolved
                 sanitized_speakers.append(item)
@@ -177,7 +179,7 @@ class ListeningExamMixin:
             ]
 
         master_audio_url = (
-            (self._resolve_audio_url(ex_key, "master", part=part) if ex_key else None)
+            (self._resolve_audio_url(ex_key, "master", part=part, language=lang) if ex_key else None)
             or content.get("audio_url")
         )
 
@@ -229,10 +231,11 @@ class ListeningExamMixin:
         content: Dict[str, Any],
         voice: str = "nova",
         force: bool = False,
+        language: Optional[str] = None,
     ) -> tuple[Dict[str, Any], List[str]]:
         """
         Synthesizes missing (or all if force=True) MP3 audio files for a listening exercise
-        into `data/exam_audio/listening_part{part}/ex_{id}/` using concurrent TTS calls.
+        into `data/exam_audio/<lang>/listening_part{part}/ex_{id}/` using concurrent TTS calls.
         """
         from app.core.api_key_manager import api_key_manager
         from openai import AsyncOpenAI
@@ -244,12 +247,13 @@ class ListeningExamMixin:
         from app.services.core.storage_service import storage_service
 
         client = AsyncOpenAI(api_key=active_key)
+        lang = (language or content.get("language") or "en").strip().lower()
         ex_key = f"ex_{ex_id}"
-        target_dir = self._get_part_audio_dir(part, exercise_key=ex_key)
+        target_dir = self._get_part_audio_dir(part, exercise_key=ex_key, language=lang)
         key_prefix = (
-            f"exam_audio/listening_part{part}/{ex_key}"
+            f"exam_audio/{lang}/listening_part{part}/{ex_key}"
             if part in (1, 2, 3, 4)
-            else f"exam_audio/{ex_key}"
+            else f"exam_audio/{lang}/{ex_key}"
         )
         generated_files: List[str] = []
 
@@ -313,38 +317,42 @@ class ListeningExamMixin:
         return content, generated_files
 
     def _listening_has_missing_audio(
-        self, ex_id: int, part: int, content: Dict[str, Any]
+        self, ex_id: int, part: int, content: Dict[str, Any], language: Optional[str] = None
     ) -> bool:
         """Returns True if any audio script in `content` lacks a cached MP3 file."""
+        lang = (language or content.get("language") or "en").strip().lower()
         ex_key = f"ex_{ex_id}"
-        if content.get("audio_text") and not self._resolve_audio_url(ex_key, "master", part=part):
+        if content.get("audio_text") and not self._resolve_audio_url(ex_key, "master", part=part, language=lang):
             return True
         if isinstance(content.get("extracts"), list):
             for ext in content["extracts"]:
                 if ext.get("audio_text") and not self._resolve_audio_url(
-                    ex_key, f"extract_{ext.get('number', '')}", part=part
+                    ex_key, f"extract_{ext.get('number', '')}", part=part, language=lang
                 ):
                     return True
         if isinstance(content.get("speakers"), list):
             for spk in content["speakers"]:
                 if spk.get("audio_text") and not self._resolve_audio_url(
-                    ex_key, f"speaker_{spk.get('speaker_id', '')}", part=part
+                    ex_key, f"speaker_{spk.get('speaker_id', '')}", part=part, language=lang
                 ):
                     return True
         return False
 
     async def _ensure_listening_audio_cached(
-        self, db: Session, ex: ExamExercise, part: int, content: Dict[str, Any]
+        self, db: Session, ex: ExamExercise, part: int, content: Dict[str, Any], language: Optional[str] = None
     ) -> tuple[Dict[str, Any], List[str]]:
         """
         Ensures audio files exist in the predefined folder for `ex`.
         If missing and an API key is configured, generates and caches them silently.
         """
-        if not self._listening_has_missing_audio(ex.id, part, content):
+        lang = (language or content.get("language") or "en").strip().lower()
+        if not self._listening_has_missing_audio(ex.id, part, content, language=lang):
             return content, []
 
         try:
-            updated_content, generated = await self._synthesize_content_audio(ex.id, part, content, force=False)
+            updated_content, generated = await self._synthesize_content_audio(
+                ex.id, part, content, force=False, language=lang
+            )
             if generated:
                 ex.content = updated_content
                 db.commit()
@@ -360,6 +368,7 @@ class ListeningExamMixin:
         part: int,
         voice: str = "nova",
         limit: Optional[int] = None,
+        language: str = "en",
     ) -> Dict[str, Any]:
         """
         Generates missing MP3 audio files for all stored ExamExercise rows matching
@@ -367,7 +376,7 @@ class ListeningExamMixin:
         """
         normalized_section = section.strip().lower()
         if normalized_section == "speaking":
-            return await self.generate_missing_speaking_audio(part=part, limit=limit)
+            return await self.generate_missing_speaking_audio(part=part, limit=limit, language=language)
         if normalized_section != "listening":
             raise HTTPException(
                 status_code=400,
@@ -398,13 +407,14 @@ class ListeningExamMixin:
                 break
             checked += 1
             content = dict(ex.content or {})
-            if not self._listening_has_missing_audio(ex.id, part, content):
+            ex_lang = (content.get("language") or language or "en").strip().lower()
+            if not self._listening_has_missing_audio(ex.id, part, content, language=ex_lang):
                 skipped_ids.append(ex.id)
                 continue
 
             try:
                 updated_content, files = await self._synthesize_content_audio(
-                    ex.id, part, content, voice=voice, force=False
+                    ex.id, part, content, voice=voice, force=False, language=ex_lang
                 )
                 ex.content = updated_content
                 db.commit()
@@ -430,10 +440,10 @@ class ListeningExamMixin:
         }
 
     async def generate_audio_for_listening_exercise(
-        self, db: Session, exercise_id: int, voice: str = "alloy"
+        self, db: Session, exercise_id: int, voice: str = "alloy", language: Optional[str] = None
     ) -> Dict[str, Any]:
         """
-        Pre-generates MP3 audio files for a stored Listening ExamExercise into `data/exam_audio/listening_part{part}/`
+        Pre-generates MP3 audio files for a stored Listening ExamExercise into `data/exam_audio/<lang>/listening_part{part}/`
         so subsequent playback uses static files instead of calling live TTS.
         """
         ex = db.query(ExamExercise).filter(ExamExercise.id == exercise_id).first()
@@ -443,7 +453,7 @@ class ListeningExamMixin:
         part = self._parse_listening_part(ex.section)
         content = dict(ex.content or {})
         content, generated_files = await self._synthesize_content_audio(
-            ex.id, part, content, voice=voice, force=True
+            ex.id, part, content, voice=voice, force=True, language=language
         )
         ex.content = content
         db.commit()

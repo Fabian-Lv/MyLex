@@ -52,7 +52,7 @@ def _pick_speaking_voice(voice_gender: Optional[str]) -> str:
 
 class SpeakingExamMixin:
     async def get_speaking_prompt(
-        self, db: Session, user_id: str, part: int = 1
+        self, db: Session, user_id: str, part: int = 1, language: str = "en"
     ) -> SpeakingExerciseResponse:
         section_key = f"speaking_part{part}"
         self._ensure_section_seeded(db, section_key)
@@ -74,8 +74,9 @@ class SpeakingExamMixin:
         selected = chosen[0] if chosen else random.choice(items)
 
         ex_id = str(selected.get("id") or "")
+        lang = (selected.get("language") or language or "en").strip().lower()
         partner_audio_url = selected.get("partner_audio_url") or (
-            self._resolve_audio_url(f"speaking_{ex_id}", "intro") if ex_id else None
+            self._resolve_audio_url(f"speaking_{ex_id}", "intro", language=lang) if ex_id else None
         )
         voice = selected.get("voice")
         if part >= 3 and (not voice or str(voice).lower() not in ALL_TTS_VOICES):
@@ -226,6 +227,7 @@ class SpeakingExamMixin:
         part: int,
         limit: Optional[int] = None,
         force: bool = False,
+        language: str = "en",
     ) -> Dict[str, Any]:
         """
         Pre-generates MP3 intro audio for `discussion_q[0]` in speaking_part{part}.json
@@ -271,8 +273,9 @@ class SpeakingExamMixin:
 
             from app.services.core.storage_service import storage_service
 
+            item_lang = (item.get("language") or language or "en").strip().lower()
             exercise_key = f"speaking_{ex_id}"
-            storage_key = f"exam_audio/{exercise_key}/intro.mp3"
+            storage_key = f"exam_audio/{item_lang}/{exercise_key}/intro.mp3"
 
             if force or not storage_service.exists(storage_key):
                 text = str(discussion_q[0]).strip()[:4096]

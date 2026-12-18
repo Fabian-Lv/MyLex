@@ -199,7 +199,7 @@ async def test_progressive_ai_listening_part1(exam_svc, mock_db, tmp_path):
     mock_db.refresh.side_effect = _refresh
 
     # Create predefined folder & dummy cached mp3 for item 1
-    part1_dir = tmp_path / "listening_part1"
+    part1_dir = tmp_path / "en" / "listening_part1"
     part1_dir.mkdir(parents=True, exist_ok=True)
     (part1_dir / "ex_42_extract_1.mp3").write_bytes(b"mp3")
 
@@ -210,7 +210,7 @@ async def test_progressive_ai_listening_part1(exam_svc, mock_db, tmp_path):
     assert res_first.is_partial is True
     assert res_first.expected_total == 8
     assert len(res_first.extracts) == 1
-    assert res_first.extracts[0]["audio_url"] == "/static/exam_audio/listening_part1/ex_42_extract_1.mp3"
+    assert res_first.extracts[0]["audio_url"] == "/static/exam_audio/en/listening_part1/ex_42_extract_1.mp3"
 
     # Mock DB lookup for generate_remaining_listening_items
     stored_ex = ExamExercise(id=42, section="listening_part1", content=first_payload, level="B2")
@@ -221,7 +221,7 @@ async def test_progressive_ai_listening_part1(exam_svc, mock_db, tmp_path):
     res_full = await exam_svc.generate_remaining_listening_items(mock_db, "user_1", 42)
     assert res_full.is_partial is False
     assert len(res_full.extracts) == 8
-    assert res_full.extracts[7]["audio_url"] == "/static/exam_audio/listening_part1/ex_42_extract_8.mp3"
+    assert res_full.extracts[7]["audio_url"] == "/static/exam_audio/en/listening_part1/ex_42_extract_8.mp3"
 
 
 @pytest.mark.asyncio

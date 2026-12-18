@@ -2,11 +2,11 @@
 Pre-generates MP3 narration clips for all grammar theory presentations using OpenAI TTS.
 
 Each slide segment gets its own MP3 file under:
-    backend/app/data/theory_audio/<topic_slug>/<segment_id>.mp3
+    backend/app/data/theory_audio/<language>/<topic_slug>/<segment_id>.mp3
 
 Usage (from project root or backend/):
     python backend/app/data/generate_theory_audio.py
-    python backend/app/data/generate_theory_audio.py --slug conditionals --force
+    python backend/app/data/generate_theory_audio.py --language en --slug conditionals --force
 """
 import argparse
 import asyncio
@@ -161,6 +161,7 @@ async def synthesize_segment(
 async def main() -> None:
     parser = argparse.ArgumentParser(description="Generate pre-saved TTS audio for grammar theory slides.")
     parser.add_argument("--slug", help="Only generate for a specific topic_slug")
+    parser.add_argument("--language", default="en", help="Target language code (default: en)")
     parser.add_argument("--voice", default="nova", help="OpenAI TTS voice (default: nova)")
     parser.add_argument("--force", action="store_true", help="Overwrite existing MP3 files")
     parser.add_argument("--concurrency", type=int, default=8, help="Max concurrent OpenAI TTS requests")
@@ -189,8 +190,9 @@ async def main() -> None:
         with open(filepath, "r", encoding="utf-8") as f:
             theory = json.load(f)
         slug = theory.get("topic_slug") or os.path.basename(filepath).replace(".json", "")
+        lang = (theory.get("language") or args.language or "en").strip().lower()
         segments = extract_segments(theory)
-        topic_dir = os.path.join(THEORY_AUDIO_DIR, slug)
+        topic_dir = os.path.join(THEORY_AUDIO_DIR, lang, slug)
         for seg_id, text in segments:
             out_path = os.path.join(topic_dir, f"{seg_id}.mp3")
             tasks.append(synthesize_segment(client, semaphore, out_path, text, args.voice, args.force))
