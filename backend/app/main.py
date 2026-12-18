@@ -29,14 +29,23 @@ if settings.ENVIRONMENT != "production":
     os.makedirs(THEORY_AUDIO_DIR, exist_ok=True)
     app.mount("/static/theory_audio", StaticFiles(directory=THEORY_AUDIO_DIR), name="theory_audio")
 
+raw_origins = getattr(settings, "CORS_ORIGIN", "") or ""
 allowed_origins = [
-    "http://localhost:5173",
-    "http://localhost:8000",
-    "http://localhost:5174",
-    "http://127.0.0.1:5174",
-    "https://my-lex.vercel.app",
-    "https://my-aazmlx8dp-fabianlv27s-projects.vercel.app",
+    origin.strip().rstrip("/")
+    for origin in raw_origins.split(",")
+    if origin.strip()
 ]
+
+frontend_url = getattr(settings, "FRONTEND_BASE_URL", None)
+if frontend_url:
+    allowed_origins.append(frontend_url.strip().rstrip("/"))
+
+if settings.EXTENSION_ORIGIN:
+    allowed_origins.append(settings.EXTENSION_ORIGIN.strip().rstrip("/"))
+
+allowed_origins = list(dict.fromkeys(allowed_origins))
+
+
 if settings.EXTENSION_ORIGIN:
     allowed_origins.append(settings.EXTENSION_ORIGIN)
 
