@@ -13,14 +13,16 @@ MyLex/
 │   ├── app/
 │   │   ├── api/routes/   # API endpoints (auth, vocabulary, AI, grammar, exams, writing, Stripe, etc.)
 │   │   ├── core/         # Configuration, JWT security, Redis and rate limiting
-│   │   ├── data/         # Seed data and initial content (theory, audio, roadmaps, exercises)
+│   │   ├── data/         # Seed data and initial content (theory, audio by language, roadmaps, exercises)
 │   │   ├── graph/        # LangGraph workflows (exam evaluation and exercise generation)
 │   │   ├── models/       # SQLAlchemy models
 │   │   ├── prompts/      # AI prompts for AI features, practice and exams
 │   │   ├── repositories/ # Data access layer
 │   │   ├── schemas/      # Pydantic schemas
 │   │   └── services/     # Business logic
-│   └── tests/            # Unit and integration tests (pytest)
+│   ├── tests/            # Unit and integration tests (pytest)
+│   ├── Dockerfile        # Non-root production image with entrypoint.sh
+│   └── entrypoint.sh     # Runs Alembic migrations before starting Uvicorn
 ├── frontend/             # React SPA built with Vite and Tailwind CSS
 │   └── src/
 │       ├── components/   # UI components (dashboard, dictionary, exam, grammar, modals)
@@ -28,6 +30,7 @@ MyLex/
 │       ├── hooks/        # Domain-specific custom hooks
 │       ├── pages/        # Main views (auth, dashboard, exam, games, grammar, social, vocabulary, writing)
 │       └── services/     # HTTP clients (Axios) for API communication
+├── .github/workflows/    # CI (ci.yml) and frontend S3/CloudFront deploy (deploy.yml)
 ├── storage/              # Local storage mounted in Docker
 └── docker-compose.yml    # Orchestration of PostgreSQL, Redis, Backend and Frontend
 ```
@@ -70,7 +73,7 @@ MyLex/
 
 ## Environment Variables
 
-Before starting the project, configure the `.env` files using the provided `.env.example` templates (one in the root directory and another in `backend/`).
+Before starting the project, configure the `.env` files using the provided `.env.example` templates (in the root directory, `backend/`, and `frontend/`).
 
 - **Database and ports (root `.env`):**
   - `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`
@@ -78,14 +81,17 @@ Before starting the project, configure the `.env` files using the provided `.env
 
 - **Security and API configuration (`backend/.env`):**
   - `DATABASE_URL`, `REDIS_URL`, `SECRET_KEY`, `ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES`, `ENVIRONMENT`
-  - `BACKEND_BASE_URL`, `FRONTEND_BASE_URL`, `ADMIN_API_KEY`
+  - `BACKEND_BASE_URL`, `FRONTEND_BASE_URL`, `CORS_ORIGIN` (comma-separated allowed origins), `ADMIN_API_KEY`
+
+- **Frontend configuration (`frontend/.env`):**
+  - `VITE_API_URL` (required backend API base URL), `VITE_GOOGLE_CLIENT_ID`, `VITE_ASSETS_CDN_URL`
 
 - **External services (optional, depending on the features you want to use):**
   - **AI:** `OPENAI_API_KEY` (and `GROQ_API_KEY`, if applicable)
   - **Google OAuth & Images:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_IMAGE_API_KEY`, `SEARCH_ENGINE_ID`
   - **Payments (Stripe):** `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `STRIPE_PRICE_PREMIUM_MONTHLY`, `STRIPE_PRICE_PREMIUM_YEARLY`
   - **Email:** `RESEND_API_KEY` or `EMAIL_SENDER` / `EMAIL_PASSWORD`
-  - **Production Storage:** `AWS_S3_BUCKET`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `ASSETS_CDN_URL`
+  - **Production Storage:** `AWS_S3_BUCKET`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `ASSETS_CDN_URL` (audio assets are organized by language under `exam_audio/<lang>/` and `theory_audio/<lang>/`)
 
 ---
 
@@ -149,6 +155,13 @@ npm run dev
   cd frontend
   npm test
   ```
+
+---
+
+## Deployment
+
+- **Backend (Docker):** `backend/Dockerfile` builds a non-root Python 3.11 image that runs `alembic upgrade head` via `backend/entrypoint.sh` before starting Uvicorn (`--workers 2`) on port `8000`. A rate-limit-exempt health check is exposed at `GET /health`.
+- **Frontend (AWS S3 + CloudFront):** Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds the Vite bundle (`VITE_API_URL`, `VITE_GOOGLE_CLIENT_ID`, `VITE_ASSETS_CDN_URL`), syncs `dist/` to `S3_FRONTEND_BUCKET` using AWS OIDC (`AWS_DEPLOY_ROLE_ARN`, `AWS_REGION`), and invalidates `/index.html` in `CLOUDFRONT_DISTRIBUTION_ID`.
 
 ---
 
