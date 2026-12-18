@@ -123,9 +123,7 @@ async def google_login(
 ):
     result = await auth_service.login_with_google(id_token)
     
-    # We set cookies exactly as before, addressing the cookie vulnerability
-    # using HttpOnly, Secure, SameSite=None
-    
+ 
     response.set_cookie(
         key="access_token",
         value=result["access_token"],

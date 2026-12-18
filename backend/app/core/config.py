@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     FRONTEND_BASE_URL: Optional[str] = None
     EMAIL_SENDER: Optional[str] = None
     EMAIL_PASSWORD: Optional[str] = None
-
+    CORS_ORIGIN:Optional[str]=None
     # AWS S3 & CloudFront (used when ENVIRONMENT == "production")
     AWS_S3_BUCKET: Optional[str] = None
     AWS_REGION: Optional[str] = None

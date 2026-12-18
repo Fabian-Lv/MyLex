@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+export const API_URL = import.meta.env.VITE_API_URL
 
 export const resolveApiUrl = (path) => {
   if (!path) return null;
@@ -93,7 +93,7 @@ const processQueue = (error, token = null) => {
       prom.resolve(token);
     }
   });
-  
+
   failedQueue = [];
 };
 
@@ -167,7 +167,7 @@ api.interceptors.response.use(
       !originalRequest.url.includes('/auth/refresh')
     ) {
       if (isRefreshing) {
-        return new Promise(function(resolve, reject) {
+        return new Promise(function (resolve, reject) {
           failedQueue.push({ resolve, reject });
         }).then(token => {
           originalRequest._retry = true;
@@ -179,7 +179,7 @@ api.interceptors.response.use(
 
       originalRequest._retry = true;
       isRefreshing = true;
-      
+
       try {
         await api.post('/auth/refresh');
         processQueue(null, null);
@@ -196,7 +196,7 @@ api.interceptors.response.use(
       const detailMsg = error.response.data?.detail || '';
       // Only show premium modal if it's a plan limit, not a generic rate limit (slowapi/cloudflare)
       const isPlanLimit = detailMsg.toLowerCase().includes('límite') || detailMsg.toLowerCase().includes('plan') || detailMsg.toLowerCase().includes('limit');
-      
+
       if (isPlanLimit || !detailMsg.toLowerCase().includes('rate limit')) {
         window.dispatchEvent(new CustomEvent('limit:exceeded', { detail: detailMsg || 'You have reached your plan limit.' }));
       }
