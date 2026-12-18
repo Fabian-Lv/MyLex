@@ -1,7 +1,7 @@
 import os
-from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi.middleware import SlowAPIMiddleware
 from fastapi.staticfiles import StaticFiles
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -13,9 +13,6 @@ from fastapi.responses import JSONResponse
 from app.core.exceptions import (
     ResourceNotFoundError, PermissionDeniedError, ValidationError, AuthenticationError, ExternalServiceError
 )
-
-
-
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -51,6 +48,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.state.limiter=limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_middleware(SlowAPIMiddleware)
+
+
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next):
     response = await call_next(request)
@@ -60,13 +62,16 @@ async def add_security_headers(request: Request, call_next):
     response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
     return response
 
-app.state.limiter=limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 @app.get("/")
 @limiter.limit("10/minute")
 def root(request: Request):
     return {"message": f"Welcome to {settings.PROJECT_NAME}"}
+
+@app.get("/health")
+@limiter.exempt
+def health_check(request:Request,response:Response):
+    return {"status":"ok"}
 
 @app.exception_handler(ResourceNotFoundError)
 async def resource_not_found_handler(request: Request, exc: ResourceNotFoundError):
