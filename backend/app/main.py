@@ -1,7 +1,7 @@
 import os
-from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi.middleware import SlowAPIMiddleware
 from fastapi.staticfiles import StaticFiles
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -13,9 +13,6 @@ from fastapi.responses import JSONResponse
 from app.core.exceptions import (
     ResourceNotFoundError, PermissionDeniedError, ValidationError, AuthenticationError, ExternalServiceError
 )
-
-
-
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -32,14 +29,23 @@ if settings.ENVIRONMENT != "production":
     os.makedirs(THEORY_AUDIO_DIR, exist_ok=True)
     app.mount("/static/theory_audio", StaticFiles(directory=THEORY_AUDIO_DIR), name="theory_audio")
 
+raw_origins = getattr(settings, "CORS_ORIGIN", "") or ""
 allowed_origins = [
-    "http://localhost:5173",
-    "http://localhost:8000",
-    "http://localhost:5174",
-    "http://127.0.0.1:5174",
-    "https://my-lex.vercel.app",
-    "https://my-aazmlx8dp-fabianlv27s-projects.vercel.app",
+    origin.strip().rstrip("/")
+    for origin in raw_origins.split(",")
+    if origin.strip()
 ]
+
+frontend_url = getattr(settings, "FRONTEND_BASE_URL", None)
+if frontend_url:
+    allowed_origins.append(frontend_url.strip().rstrip("/"))
+
+if settings.EXTENSION_ORIGIN:
+    allowed_origins.append(settings.EXTENSION_ORIGIN.strip().rstrip("/"))
+
+allowed_origins = list(dict.fromkeys(allowed_origins))
+
+
 if settings.EXTENSION_ORIGIN:
     allowed_origins.append(settings.EXTENSION_ORIGIN)
 
@@ -51,6 +57,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.state.limiter=limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_middleware(SlowAPIMiddleware)
+
+
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next):
     response = await call_next(request)
@@ -60,13 +71,16 @@ async def add_security_headers(request: Request, call_next):
     response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
     return response
 
-app.state.limiter=limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 @app.get("/")
 @limiter.limit("10/minute")
 def root(request: Request):
     return {"message": f"Welcome to {settings.PROJECT_NAME}"}
+
+@app.get("/health")
+@limiter.exempt
+def health_check(request:Request,response:Response):
+    return {"status":"ok"}
 
 @app.exception_handler(ResourceNotFoundError)
 async def resource_not_found_handler(request: Request, exc: ResourceNotFoundError):

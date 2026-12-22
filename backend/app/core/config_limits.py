@@ -88,8 +88,7 @@ def get_user_limit(subscription_tier: str, limit_key: str) -> int:
     """Returns the limit for a given tier and key. Applies Fair Use limits for premium if unlimited."""
     tier_limits = SUBSCRIPTION_LIMITS.get(subscription_tier, SUBSCRIPTION_LIMITS["free"])
     limit = tier_limits.get(limit_key, 0)
-    
-    # Si es ilimitado (-1) y hay un fair use limit definido, usamos el fair use limit
+ 
     if limit == -1 and limit_key in FAIR_USE_LIMITS:
         return FAIR_USE_LIMITS[limit_key]
         
