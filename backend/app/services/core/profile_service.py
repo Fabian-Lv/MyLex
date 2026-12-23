@@ -211,7 +211,6 @@ class ProfileService:
                 "daily_dictionary_queries": usage.daily_dictionary_queries if usage else 0,
                 "weekly_contextual_queries": usage.weekly_contextual_queries if usage else 0,
                 "daily_grammar_ai_exercises": usage.daily_grammar_ai_exercises if usage else 0,
-                "daily_chat_messages": usage.daily_chat_messages if usage else 0,
             },
             "vocabulary_lists": [
                 {

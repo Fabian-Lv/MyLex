@@ -1,4 +1,4 @@
-﻿import pytest
+import pytest
 from datetime import date, timedelta
 from app.models.user import User
 from app.models.usage import UserUsage
@@ -31,7 +31,7 @@ def test_get_or_create_usage_creates_new(db_session):
     assert usage.user_id == user.id
     assert usage.daily_date == date.today()
     assert usage.weekly_date == get_start_of_week(date.today())
-    assert usage.daily_chat_messages == 0
+    assert usage.daily_dict_words == 0
 
 def test_get_or_create_usage_resets_daily(db_session):
     user = create_mock_user(db_session)
@@ -42,76 +42,76 @@ def test_get_or_create_usage_resets_daily(db_session):
         user_id=user.id,
         daily_date=yesterday,
         weekly_date=get_start_of_week(yesterday),
-        daily_chat_messages=15
+        daily_dict_words=15
     )
     db_session.add(old_usage)
     db_session.commit()
     
-    # Getting usage should reset daily_chat_messages to 0
+    # Getting usage should reset daily_dict_words to 0
     usage = get_or_create_usage(db_session, user.id)
     assert usage.daily_date == date.today()
-    assert usage.daily_chat_messages == 0
+    assert usage.daily_dict_words == 0
 
 def test_check_limit_free_user(db_session):
     user = create_mock_user(db_session, tier="free")
     
-    # The limit for daily_chat_messages in free is 20
-    assert SUBSCRIPTION_LIMITS["free"]["daily_chat_messages"] == 20
+    # The limit for daily_dict_words in free is 20
+    assert SUBSCRIPTION_LIMITS["free"]["daily_dict_words"] == 20
     
     # User has 0, should pass
-    assert check_limit_only(db_session, user, "daily_chat_messages", 1) == True
+    assert check_limit_only(db_session, user, "daily_dict_words", 1) == True
     
     # Let's set the usage to 20
     usage = get_or_create_usage(db_session, user.id)
-    usage.daily_chat_messages = 20
+    usage.daily_dict_words = 20
     db_session.commit()
     
     # Now it should raise UsageLimitException
     with pytest.raises(UsageLimitException) as excinfo:
-        check_limit_only(db_session, user, "daily_chat_messages", 1)
+        check_limit_only(db_session, user, "daily_dict_words", 1)
     detail_str = str(excinfo.value.detail).lower()
     assert "limit" in detail_str or "lÃ­mite" in detail_str
 
 def test_check_limit_pro_user(db_session):
     user = create_mock_user(db_session, tier="pro")
     
-    # The limit for daily_chat_messages in pro is 100
-    assert SUBSCRIPTION_LIMITS["pro"]["daily_chat_messages"] == 100
+    # The limit for daily_dict_words in pro is 100
+    assert SUBSCRIPTION_LIMITS["pro"]["daily_dict_words"] == 100
     
     usage = get_or_create_usage(db_session, user.id)
-    usage.daily_chat_messages = 99
+    usage.daily_dict_words = 99
     db_session.commit()
     
     # Should pass
-    assert check_limit_only(db_session, user, "daily_chat_messages", 1) == True
+    assert check_limit_only(db_session, user, "daily_dict_words", 1) == True
     
-    usage.daily_chat_messages = 100
+    usage.daily_dict_words = 100
     db_session.commit()
     
     # Should fail
     with pytest.raises(UsageLimitException):
-        check_limit_only(db_session, user, "daily_chat_messages", 1)
+        check_limit_only(db_session, user, "daily_dict_words", 1)
 
 def test_check_limit_premium_fair_use(db_session):
     user = create_mock_user(db_session, tier="premium")
     
-    # The limit for daily_chat_messages in premium is -1, fair use is 500
-    assert SUBSCRIPTION_LIMITS["premium"]["daily_chat_messages"] == -1
-    assert FAIR_USE_LIMITS["daily_chat_messages"] == 500
+    # The limit for daily_dict_words in premium is -1, fair use is 1000
+    assert SUBSCRIPTION_LIMITS["premium"]["daily_dict_words"] == -1
+    assert FAIR_USE_LIMITS["daily_dict_words"] == 1000
     
     usage = get_or_create_usage(db_session, user.id)
-    usage.daily_chat_messages = 499
+    usage.daily_dict_words = 999
     db_session.commit()
     
     # Should pass
-    assert check_limit_only(db_session, user, "daily_chat_messages", 1) == True
+    assert check_limit_only(db_session, user, "daily_dict_words", 1) == True
     
-    usage.daily_chat_messages = 500
+    usage.daily_dict_words = 1000
     db_session.commit()
     
     # Should fail because it exceeds fair use soft limit
     with pytest.raises(UsageLimitException):
-        check_limit_only(db_session, user, "daily_chat_messages", 1)
+        check_limit_only(db_session, user, "daily_dict_words", 1)
 
 def test_increment_usage(db_session):
     user = create_mock_user(db_session, tier="free")
