@@ -1,13 +1,13 @@
-
 import api from './api';
 
-export const googleImagesService = {
-    search: async (imageQuery, startIndex) => {
+export const imagesService = {
+    search: async (imageQuery, page = 1, perPage = 10) => {
         try {
             const response = await api.get('/api/images/search', {
                 params: {
                     q: imageQuery,
-                    start: startIndex
+                    page,
+                    per_page: perPage
                 }
             });
             return response.data;

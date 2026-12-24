@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { googleImagesService } from "../../services/googleImagesService";
+import { imagesService } from "../../services/imagesService";
 import { selectBestVoice } from "../../utils/ttsVoice";
 
 // Helper for TTS language mapping
@@ -53,8 +53,8 @@ export const useDictionaryElementCard = ({
     const searchImages = async (query) => {
         setIsSearchingImages(true);
         try {
-            const results = await googleImagesService.search(query);
-            setImageResults(results);
+            const data = await imagesService.search(query, 1);
+            setImageResults(data.items || []);
         } catch (error) {
             console.error("Error searching images:", error);
             setImageResults([]);

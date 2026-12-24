@@ -1,6 +1,6 @@
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { googleImagesService } from '../../services/googleImagesService';
+import { imagesService } from '../../services/imagesService';
 
 export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLoading) => {
     const navigate = useNavigate();
@@ -111,15 +111,14 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
         setImagePage(1);
         document.getElementById('details-section').scrollIntoView({ behavior: 'smooth' });
     };
-    // --- Handlers del Buscador de Imágenes (Google Custom Search API) ---
-    const searchGoogleImages = async (isLoadMore = false) => {
+    // --- Handlers del Buscador de Imágenes (Pixabay API) ---
+    const searchImages = async (isLoadMore = false) => {
         if (!imageQuery.trim()) return;
 
         setIsSearchingImages(true);
-        // Calcular el 'start' index para la paginación (1, 11, 21...)
-        const startIndex = isLoadMore ? ((imagePage - 1) * 10) + 1 : 1;
+        const page = isLoadMore ? imagePage : 1;
         try {
-            const data = await googleImagesService.search(imageQuery, startIndex);
+            const data = await imagesService.search(imageQuery, page);
 
             if (data.items) {
                 if (isLoadMore) {
@@ -141,7 +140,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
     const handleImageSearchSubmit = (e) => {
         e.preventDefault();
         setImagePage(1);
-        searchGoogleImages(false);
+        searchImages(false);
     };
 
     const handleLoadMoreImages = () => {
@@ -150,7 +149,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
 
     useEffect(() => {
         if (imagePage > 1) {
-            searchGoogleImages(true);
+            searchImages(true);
         }
     }, [imagePage]);
 
@@ -233,7 +232,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
         successMessage, setSuccessMessage,
         handleSearch,
         handleSelectResult,
-        searchGoogleImages, handleImageSearchSubmit, handleLoadMoreImages,
+        searchImages, handleImageSearchSubmit, handleLoadMoreImages,
         toggleListSelection, handleSubmit, toggleWordType
     };
 }

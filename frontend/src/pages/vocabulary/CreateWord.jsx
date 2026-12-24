@@ -18,7 +18,7 @@ export default function CreateWord() {
   const { searchWord, setSearchWord, useContextMode, setUseContextMode, searchResults, aiContext,
     setAiContext, handleSubmit, handleSelectResult, handleSearch, setSelectedListId,
     selectedListId, error, formData, setFormData, imageQuery, setImageQuery, imageResults,
-    isSearchingImages, imagePage, setImagePage, searchGoogleImages, handleImageSearchSubmit,
+    isSearchingImages, imagePage, setImagePage, searchImages, handleImageSearchSubmit,
     handleLoadMoreImages, toggleListSelection, toggleWordType, saving, setSaving, successMessage } = useCreateWord(lists, addWord, fetchLists, searchDictionary, aiLoading);
 
   return (

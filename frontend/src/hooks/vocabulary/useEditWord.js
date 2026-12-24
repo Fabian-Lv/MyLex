@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { googleImagesService } from '../../services/googleImagesService';
+import { imagesService } from '../../services/imagesService';
 
 export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails, searchDictionary, aiLoading) => {
     const navigate = useNavigate();
@@ -107,7 +107,7 @@ export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails,
         e.preventDefault();
         setIsSearchingImages(true);
         try {
-            const data = await googleImagesService.search(imageQuery, 1);
+            const data = await imagesService.search(imageQuery, 1);
             setImageResults(data.items || []);
         } catch (err) {
             console.error(err);
