@@ -40,3 +40,6 @@ env/
 *.log
 logs/
 coverage/
+
+/backend/app/data/word_images/*
+!/backend/app/data/word_images/.gitkeep

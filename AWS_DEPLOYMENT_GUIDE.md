@@ -211,13 +211,14 @@ BACKEND_BASE_URL=https://<cloudfront-backend>.cloudfront.net
 
 # S3 and CDN (NO AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY: uses the IAM Role)
 AWS_S3_BUCKET=<short-name-of-the-audio-bucket>
+IMAGES_S3_BUCKET=<short-name-of-the-images-bucket>
 AWS_REGION=eu-south-2
 ASSETS_CDN_URL=https://<cloudfront-frontend>.cloudfront.net
 
 # External services
 GOOGLE_CLIENT_ID=<your-client-id>
 OPENAI_API_KEY=<your-api-key>
-GOOGLE_IMAGE_API_KEY=<your-api-key>
+PIXABAY_API_KEY=<your-api-key>
 # STRIPE_*, RESEND_API_KEY, REDIS_URL (optional), etc.
 ```
 > **Important note:** In `backend/app/core/config.py`, the variable is called `CORS_ORIGIN` (singular), and `AWS_S3_BUCKET` must contain **only the bucket name**, never an ARN or a CloudFront URL.
