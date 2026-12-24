@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from app.core.config import settings
-from app.api.routes import auth_routes, vocabulary_routes, ai_routes, progress_routes, google_images_routes, profile_routes, chat_routes, stripe_routes, grammar_routes, game_routes
+from app.api.routes import auth_routes, vocabulary_routes, ai_routes, progress_routes, images_routes, profile_routes, chat_routes, stripe_routes, grammar_routes, game_routes
 from app.core.limiter import limiter
 from fastapi import Request
 from fastapi.responses import JSONResponse
@@ -108,7 +108,7 @@ app.include_router(vocabulary_routes.router, prefix="/api/vocabulary", tags=["Vo
 app.include_router(ai_routes.router, prefix="/api/ai", tags=["AI Tools"])
 app.include_router(progress_routes.router, prefix="/api", tags=["Game Progress"])
 app.include_router(game_routes.router, prefix="/api", tags=["Game State"])
-app.include_router(google_images_routes.router, prefix="/api", tags=["Google Images"])
+app.include_router(images_routes.router, prefix="/api", tags=["Images"])
 app.include_router(profile_routes.router, prefix="/api", tags=["Profile & Friends"])
 app.include_router(chat_routes.router, prefix="/api/chat", tags=["Chat & Gamification"])
 app.include_router(stripe_routes.router, prefix="/api/stripe", tags=["Stripe Integration"])
