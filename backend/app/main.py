@@ -29,6 +29,10 @@ if settings.ENVIRONMENT != "production":
     os.makedirs(THEORY_AUDIO_DIR, exist_ok=True)
     app.mount("/static/theory_audio", StaticFiles(directory=THEORY_AUDIO_DIR), name="theory_audio")
 
+    WORD_IMAGES_DIR = os.path.join(os.path.dirname(__file__), "data", "word_images")
+    os.makedirs(WORD_IMAGES_DIR, exist_ok=True)
+    app.mount("/static/word_images", StaticFiles(directory=WORD_IMAGES_DIR), name="word_images")
+
 raw_origins = getattr(settings, "CORS_ORIGIN", "") or ""
 allowed_origins = [
     origin.strip().rstrip("/")

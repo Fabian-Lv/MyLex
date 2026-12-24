@@ -1,21 +1,44 @@
+import json
+import logging
 import httpx
 from app.core.config import settings
 from app.core.exceptions import ExternalServiceError
+from app.core.redis import redis_client
+
+logger = logging.getLogger(__name__)
+
+PIXABAY_CACHE_TTL_SECONDS = 86400  # 24 hours per Pixabay API terms
 
 
 class PixabayService:
-    """Service for searching images via the Pixabay REST API."""
+    """Service for searching images via the Pixabay REST API with 24h Redis caching."""
 
     BASE_URL = "https://pixabay.com/api/"
 
     def __init__(self):
         self.api_key = settings.PIXABAY_API_KEY
 
+    @staticmethod
+    def _cache_key(query: str, page: int, per_page: int) -> str:
+        return f"pixabay:search:{query.lower()}:{page}:{per_page}"
+
     async def search_images(self, query: str, page: int = 1, per_page: int = 10) -> dict:
-        """Search Pixabay images and normalize results to {items, total}."""
+        """Search Pixabay images (cached 24h in Redis) and normalize results."""
         clean_query = query.strip()
         if not clean_query:
             return {"items": [], "total": 0}
+
+        norm_page = max(1, page)
+        norm_per_page = max(3, min(per_page, 50))
+        cache_key = self._cache_key(clean_query, norm_page, norm_per_page)
+
+        if redis_client is not None:
+            try:
+                cached = await redis_client.get(cache_key)
+                if cached:
+                    return json.loads(cached)
+            except Exception as exc:
+                logger.warning("Redis cache read failed for Pixabay (%s); continuing.", exc)
 
         if not self.api_key:
             raise ExternalServiceError("Pixabay API key is not configured.")
@@ -25,8 +48,8 @@ class PixabayService:
             "q": clean_query,
             "lang": "en",
             "safesearch": "true",
-            "page": max(1, page),
-            "per_page": max(3, min(per_page, 50)),
+            "page": norm_page,
+            "per_page": norm_per_page,
         }
 
         try:
@@ -47,12 +70,22 @@ class PixabayService:
             if not link:
                 continue
             items.append({
+                "pixabay_id": hit.get("id"),
+                "page_url": hit.get("pageURL"),
                 "link": link,
                 "thumbnail": hit.get("previewURL") or link,
                 "title": hit.get("tags") or clean_query,
             })
 
-        return {
+        result = {
             "items": items,
             "total": data.get("totalHits", len(items)),
         }
+
+        if redis_client is not None:
+            try:
+                await redis_client.set(cache_key, json.dumps(result), ex=PIXABAY_CACHE_TTL_SECONDS)
+            except Exception as exc:
+                logger.warning("Redis cache write failed for Pixabay (%s); continuing.", exc)
+
+        return result
