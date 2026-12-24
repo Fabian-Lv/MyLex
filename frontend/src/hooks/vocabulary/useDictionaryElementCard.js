@@ -107,9 +107,17 @@ export const useDictionaryElementCard = ({
         await searchImages(imageQuery);
     };
 
-    const handleSelectImage = (imgUrl) => {
+    const handleSelectImage = (imgOrResult) => {
+        const imgUrl = typeof imgOrResult === 'string' ? imgOrResult : imgOrResult?.link;
+        const pixabayId = typeof imgOrResult === 'object' ? (imgOrResult?.pixabay_id ?? null) : null;
+        const imagePageUrl = typeof imgOrResult === 'object' ? (imgOrResult?.page_url ?? null) : null;
         const newObjs = [...SelectedObjects];
-        newObjs[Index] = { ...newObjs[Index], image: imgUrl };
+        newObjs[Index] = {
+            ...newObjs[Index],
+            image: imgUrl,
+            pixabay_id: pixabayId,
+            image_page_url: imagePageUrl
+        };
         setSelectedObjects(newObjs);
         clearResults();
     };

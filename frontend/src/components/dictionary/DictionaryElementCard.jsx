@@ -325,7 +325,7 @@ function DictionaryElementCard({
                                                     <img
                                                         key={i}
                                                         src={res.link}
-                                                        onClick={() => { handleSelectImage(res.link); setShowSearch(false); }}
+                                                        onClick={() => { handleSelectImage(res); setShowSearch(false); }}
                                                         style={{ width: '100%', height: '80px', objectFit: 'cover', borderRadius: '8px', cursor: 'pointer', border: '1px solid rgba(0,195,255,0.2)' }}
                                                         alt={`Result ${i}`}
                                                     />
