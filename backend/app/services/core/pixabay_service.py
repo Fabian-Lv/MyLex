@@ -56,14 +56,26 @@ class PixabayService:
             async with httpx.AsyncClient(timeout=10.0) as client:
                 response = await client.get(self.BASE_URL, params=params)
         except httpx.RequestError as exc:
+            logger.warning("Pixabay request failed: %s", exc)
             raise ExternalServiceError("Unable to reach Pixabay image service.") from exc
 
+        if response.status_code == 429:
+            logger.warning("Pixabay rate limit exceeded (429).")
+            raise ExternalServiceError("Pixabay rate limit exceeded. Please try again in a moment.")
+        if response.status_code in (400, 401, 403):
+            logger.error("Pixabay API rejected request with status %s.", response.status_code)
+            raise ExternalServiceError("Pixabay authentication or request configuration failed.")
         if response.status_code != 200:
+            logger.error("Pixabay API returned unexpected status %s.", response.status_code)
             raise ExternalServiceError(
                 f"Pixabay image service returned status {response.status_code}."
             )
 
-        data = response.json()
+        try:
+            data = response.json()
+        except ValueError as exc:
+            logger.error("Pixabay API returned invalid JSON: %s", exc)
+            raise ExternalServiceError("Invalid response received from Pixabay image service.") from exc
         items = []
         for hit in data.get("hits", []):
             link = hit.get("webformatURL") or hit.get("largeImageURL") or hit.get("previewURL")

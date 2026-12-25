@@ -108,20 +108,28 @@ class ImageStorageService:
             bucket = settings.IMAGES_S3_BUCKET or settings.AWS_S3_BUCKET
             if not bucket:
                 raise ExternalServiceError("IMAGES_S3_BUCKET is not configured.")
-            s3 = self._get_s3_client()
-            s3.put_object(
-                Bucket=bucket,
-                Key=key,
-                Body=data,
-                ContentType=content_type,
-                CacheControl="public, max-age=31536000, immutable",
-            )
+            try:
+                s3 = self._get_s3_client()
+                s3.put_object(
+                    Bucket=bucket,
+                    Key=key,
+                    Body=data,
+                    ContentType=content_type,
+                    CacheControl="public, max-age=31536000, immutable",
+                )
+            except Exception as exc:
+                logger.error("Failed to upload Pixabay image to S3 (%s): %s", bucket, exc)
+                raise ExternalServiceError("Failed to store the selected image.") from exc
             return self._build_public_url(key, bucket)
 
-        target_dir = os.path.join(DATA_DIR, self.FOLDER)
-        os.makedirs(target_dir, exist_ok=True)
-        local_path = os.path.join(target_dir, filename)
-        with open(local_path, "wb") as f:
-            f.write(data)
+        try:
+            target_dir = os.path.join(DATA_DIR, self.FOLDER)
+            os.makedirs(target_dir, exist_ok=True)
+            local_path = os.path.join(target_dir, filename)
+            with open(local_path, "wb") as f:
+                f.write(data)
+        except OSError as exc:
+            logger.error("Failed to write Pixabay image locally (%s): %s", key, exc)
+            raise ExternalServiceError("Failed to store the selected image.") from exc
 
         return self._build_public_url(key, bucket="")
