@@ -26,6 +26,7 @@ function DictionaryElementCard({
         setShowSearch,
         imageResults,
         isSearchingImages,
+        imageError,
         handleClose,
         closeTab,
         handleImageSearch,
@@ -320,7 +321,11 @@ function DictionaryElementCard({
                                         </form>
 
                                         <div style={{ flexGrow: 1, overflowY: 'auto', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px' }}>
-                                            {imageResults.length > 0 ? (
+                                            {imageError ? (
+                                                <div role="alert" style={{ gridColumn: 'span 2', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fca5a5', fontSize: '12px', textAlign: 'center', padding: '10px' }}>
+                                                    {imageError}
+                                                </div>
+                                            ) : imageResults.length > 0 ? (
                                                 imageResults.map((res, i) => (
                                                     <img
                                                         key={i}

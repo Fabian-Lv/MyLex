@@ -17,7 +17,7 @@ export default function EditWord() {
     searchWord, setSearchWord, useAiMode, setUseAiMode, searchResults, aiContext,
     setAiContext, handleSubmit, handleSelectResult, handleSearch, setSelectedListId,
     selectedListId, error, formData, setFormData, imageQuery, setImageQuery, imageResults,
-    isSearchingImages, imagePage, setImagePage, handleImageSearchSubmit,
+    isSearchingImages, imageError, imagePage, setImagePage, handleImageSearchSubmit,
     handleLoadMoreImages, toggleListSelection, saving, loadingWord, toggleWordType
   } = useEditWord(id, lists, updateWord, fetchLists, fetchWordDetails, searchDictionary, aiLoading);
 
@@ -217,6 +217,12 @@ export default function EditWord() {
                   ) : "Search"}
                 </button>
               </div>
+
+              {imageError && (
+                <div className="mb-4 rounded-[12px] border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-300" role="alert">
+                  {imageError}
+                </div>
+              )}
 
               {imageResults.length > 0 && (
                 <div className="mb-4">

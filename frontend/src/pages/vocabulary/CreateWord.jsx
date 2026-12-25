@@ -18,7 +18,7 @@ export default function CreateWord() {
   const { searchWord, setSearchWord, useContextMode, setUseContextMode, searchResults, aiContext,
     setAiContext, handleSubmit, handleSelectResult, handleSearch, setSelectedListId,
     selectedListId, error, formData, setFormData, imageQuery, setImageQuery, imageResults,
-    isSearchingImages, imagePage, setImagePage, searchImages, handleImageSearchSubmit,
+    isSearchingImages, imageError, imagePage, setImagePage, searchImages, handleImageSearchSubmit,
     handleLoadMoreImages, toggleListSelection, toggleWordType, saving, setSaving, successMessage } = useCreateWord(lists, addWord, fetchLists, searchDictionary, aiLoading);
 
   return (
@@ -344,6 +344,12 @@ export default function CreateWord() {
                   ) : "Search"}
                 </button>
               </div>
+
+              {imageError && (
+                <div className="mb-4 rounded-[12px] border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-300" role="alert">
+                  {imageError}
+                </div>
+              )}
 
               {/* Grid de Resultados de Imágenes */}
               {imageResults.length > 0 && (

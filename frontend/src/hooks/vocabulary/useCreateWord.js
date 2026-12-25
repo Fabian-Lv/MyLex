@@ -1,6 +1,6 @@
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { imagesService } from '../../services/imagesService';
+import { imagesService, getImageSearchErrorMessage } from '../../services/imagesService';
 
 export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLoading) => {
     const navigate = useNavigate();
@@ -16,7 +16,8 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
     const [imageQuery, setImageQuery] = useState('');
     const [imageResults, setImageResults] = useState([]);
     const [isSearchingImages, setIsSearchingImages] = useState(false);
-    const [imagePage, setImagePage] = useState(1); // Para paginación (parámetro 'start')
+    const [imageError, setImageError] = useState('');
+    const [imagePage, setImagePage] = useState(1);
 
     // --- Estado del Formulario Principal ---
     const [formData, setFormData] = useState({
@@ -116,6 +117,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
         if (!imageQuery.trim()) return;
 
         setIsSearchingImages(true);
+        setImageError('');
         const page = isLoadMore ? imagePage : 1;
         try {
             const data = await imagesService.search(imageQuery, page);
@@ -131,6 +133,10 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
             }
         } catch (error) {
             console.error('Error al buscar imágenes', error);
+            setImageError(getImageSearchErrorMessage(error));
+            if (!isLoadMore) {
+                setImageResults([]);
+            }
         } finally {
             setIsSearchingImages(false);
         }
@@ -225,6 +231,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
         imageQuery, setImageQuery,
         imageResults, setImageResults,
         isSearchingImages, setIsSearchingImages,
+        imageError, setImageError,
         imagePage, setImagePage,
         formData, setFormData,
         saving, setSaving,

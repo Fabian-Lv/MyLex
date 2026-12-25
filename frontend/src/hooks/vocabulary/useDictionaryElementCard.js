@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { imagesService } from "../../services/imagesService";
+import { imagesService, getImageSearchErrorMessage } from "../../services/imagesService";
 import { selectBestVoice } from "../../utils/ttsVoice";
 
 // Helper for TTS language mapping
@@ -33,6 +33,7 @@ export const useDictionaryElementCard = ({
 
     const [imageResults, setImageResults] = useState([]);
     const [isSearchingImages, setIsSearchingImages] = useState(false);
+    const [imageError, setImageError] = useState("");
 
     useEffect(() => {
         if (typeof localStorage !== 'undefined') {
@@ -52,11 +53,13 @@ export const useDictionaryElementCard = ({
 
     const searchImages = async (query) => {
         setIsSearchingImages(true);
+        setImageError("");
         try {
             const data = await imagesService.search(query, 1);
             setImageResults(data.items || []);
         } catch (error) {
             console.error("Error searching images:", error);
+            setImageError(getImageSearchErrorMessage(error));
             setImageResults([]);
         } finally {
             setIsSearchingImages(false);
@@ -65,6 +68,7 @@ export const useDictionaryElementCard = ({
 
     const clearResults = () => {
         setImageResults([]);
+        setImageError("");
     };
 
     useEffect(() => {
@@ -167,6 +171,7 @@ export const useDictionaryElementCard = ({
         setShowSearch,
         imageResults,
         isSearchingImages,
+        imageError,
         handleClose,
         closeTab,
         handleImageSearch,
