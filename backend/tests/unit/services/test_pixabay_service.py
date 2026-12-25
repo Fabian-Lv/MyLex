@@ -132,7 +132,46 @@ async def test_search_images_http_error(monkeypatch):
 
     with patch("app.services.core.pixabay_service.httpx.AsyncClient", return_value=mock_client):
         service = PixabayService()
-        with pytest.raises(ExternalServiceError, match="status 429"):
+        with pytest.raises(ExternalServiceError, match="rate limit exceeded"):
+            await service.search_images("apple")
+
+
+@pytest.mark.asyncio
+async def test_search_images_auth_error(monkeypatch):
+    monkeypatch.setattr("app.services.core.pixabay_service.settings.PIXABAY_API_KEY", "bad-key")
+    monkeypatch.setattr("app.services.core.pixabay_service.redis_client", None)
+
+    mock_response = MagicMock()
+    mock_response.status_code = 403
+
+    mock_client = AsyncMock()
+    mock_client.get.return_value = mock_response
+    mock_client.__aenter__.return_value = mock_client
+    mock_client.__aexit__.return_value = False
+
+    with patch("app.services.core.pixabay_service.httpx.AsyncClient", return_value=mock_client):
+        service = PixabayService()
+        with pytest.raises(ExternalServiceError, match="authentication or request configuration failed"):
+            await service.search_images("apple")
+
+
+@pytest.mark.asyncio
+async def test_search_images_invalid_json(monkeypatch):
+    monkeypatch.setattr("app.services.core.pixabay_service.settings.PIXABAY_API_KEY", "test-pixabay-key")
+    monkeypatch.setattr("app.services.core.pixabay_service.redis_client", None)
+
+    mock_response = MagicMock()
+    mock_response.status_code = 200
+    mock_response.json.side_effect = ValueError("Invalid JSON")
+
+    mock_client = AsyncMock()
+    mock_client.get.return_value = mock_response
+    mock_client.__aenter__.return_value = mock_client
+    mock_client.__aexit__.return_value = False
+
+    with patch("app.services.core.pixabay_service.httpx.AsyncClient", return_value=mock_client):
+        service = PixabayService()
+        with pytest.raises(ExternalServiceError, match="Invalid response received"):
             await service.search_images("apple")
 
 
