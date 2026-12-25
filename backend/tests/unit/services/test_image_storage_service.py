@@ -1,4 +1,3 @@
-import os
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -6,9 +5,35 @@ from app.core.exceptions import ValidationError
 from app.services.core.image_storage_service import ImageStorageService
 
 
+def _mock_stream_client(status_code=200, headers=None, chunks=None, final_url="https://pixabay.com/get/apple.jpg"):
+    mock_response = MagicMock()
+    mock_response.status_code = status_code
+    mock_response.headers = headers or {"content-type": "image/jpeg"}
+    mock_response.url = final_url
+
+    async def aiter_bytes():
+        for c in (chunks if chunks is not None else [b"fake-bytes"]):
+            yield c
+
+    mock_response.aiter_bytes = aiter_bytes
+
+    stream_ctx = AsyncMock()
+    stream_ctx.__aenter__.return_value = mock_response
+    stream_ctx.__aexit__.return_value = False
+
+    mock_client = MagicMock()
+    mock_client.stream.return_value = stream_ctx
+
+    client_ctx = AsyncMock()
+    client_ctx.__aenter__.return_value = mock_client
+    client_ctx.__aexit__.return_value = False
+    return client_ctx
+
+
 def test_is_pixabay_url():
     assert ImageStorageService.is_pixabay_url("https://pixabay.com/get/abc.jpg") is True
     assert ImageStorageService.is_pixabay_url("https://cdn.pixabay.com/photo/abc.jpg") is True
+    assert ImageStorageService.is_pixabay_url("https://user@pixabay.com/get/abc.jpg") is False
     assert ImageStorageService.is_pixabay_url("http://pixabay.com/get/abc.jpg") is False
     assert ImageStorageService.is_pixabay_url("https://example.com/abc.jpg") is False
     assert ImageStorageService.is_pixabay_url(None) is False
@@ -27,17 +52,13 @@ async def test_persist_pixabay_image_local(tmp_path, monkeypatch):
     monkeypatch.setattr("app.services.core.image_storage_service.settings.BACKEND_BASE_URL", "http://localhost:8000")
     monkeypatch.setattr("app.services.core.image_storage_service.DATA_DIR", str(tmp_path))
 
-    mock_response = MagicMock()
-    mock_response.status_code = 200
-    mock_response.headers = {"content-type": "image/jpeg"}
-    mock_response.content = b"fake-jpeg-bytes"
+    client_ctx = _mock_stream_client(
+        headers={"content-type": "image/jpeg"},
+        chunks=[b"fake-jpeg-bytes"],
+        final_url="https://pixabay.com/get/apple_640.jpg",
+    )
 
-    mock_client = AsyncMock()
-    mock_client.get.return_value = mock_response
-    mock_client.__aenter__.return_value = mock_client
-    mock_client.__aexit__.return_value = False
-
-    with patch("app.services.core.image_storage_service.httpx.AsyncClient", return_value=mock_client):
+    with patch("app.services.core.image_storage_service.httpx.AsyncClient", return_value=client_ctx):
         service = ImageStorageService()
         result_url = await service.persist_image_if_pixabay(
             "https://pixabay.com/get/apple_640.jpg",
@@ -56,19 +77,14 @@ async def test_persist_pixabay_image_production_s3_cloudfront(monkeypatch):
     monkeypatch.setattr("app.services.core.image_storage_service.settings.IMAGES_S3_BUCKET", "mylex-images-bucket")
     monkeypatch.setattr("app.services.core.image_storage_service.settings.ASSETS_CDN_URL", "https://d123.cloudfront.net")
 
-    mock_response = MagicMock()
-    mock_response.status_code = 200
-    mock_response.headers = {"content-type": "image/png"}
-    mock_response.content = b"fake-png-bytes"
-
-    mock_client = AsyncMock()
-    mock_client.get.return_value = mock_response
-    mock_client.__aenter__.return_value = mock_client
-    mock_client.__aexit__.return_value = False
-
+    client_ctx = _mock_stream_client(
+        headers={"content-type": "image/png"},
+        chunks=[b"fake-png-bytes"],
+        final_url="https://cdn.pixabay.com/photo/apple.png",
+    )
     mock_s3 = MagicMock()
 
-    with patch("app.services.core.image_storage_service.httpx.AsyncClient", return_value=mock_client):
+    with patch("app.services.core.image_storage_service.httpx.AsyncClient", return_value=client_ctx):
         service = ImageStorageService()
         service._s3_client = mock_s3
         result_url = await service.persist_image_if_pixabay(
@@ -88,17 +104,26 @@ async def test_persist_pixabay_image_production_s3_cloudfront(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_persist_pixabay_rejects_non_image():
-    mock_response = MagicMock()
-    mock_response.status_code = 200
-    mock_response.headers = {"content-type": "text/html"}
-    mock_response.content = b"<html>not an image</html>"
+    client_ctx = _mock_stream_client(
+        headers={"content-type": "text/html"},
+        chunks=[b"<html>not an image</html>"],
+    )
 
-    mock_client = AsyncMock()
-    mock_client.get.return_value = mock_response
-    mock_client.__aenter__.return_value = mock_client
-    mock_client.__aexit__.return_value = False
-
-    with patch("app.services.core.image_storage_service.httpx.AsyncClient", return_value=mock_client):
+    with patch("app.services.core.image_storage_service.httpx.AsyncClient", return_value=client_ctx):
         service = ImageStorageService()
         with pytest.raises(ValidationError, match="not a supported image type"):
             await service.persist_image_if_pixabay("https://pixabay.com/get/bad.html")
+
+
+@pytest.mark.asyncio
+async def test_persist_pixabay_rejects_redirect_off_pixabay():
+    client_ctx = _mock_stream_client(
+        headers={"content-type": "image/jpeg"},
+        chunks=[b"fake"],
+        final_url="http://169.254.169.254/latest/meta-data/",
+    )
+
+    with patch("app.services.core.image_storage_service.httpx.AsyncClient", return_value=client_ctx):
+        service = ImageStorageService()
+        with pytest.raises(ValidationError, match="not an allowed Pixabay host"):
+            await service.persist_image_if_pixabay("https://pixabay.com/get/redirect.jpg")
