@@ -120,7 +120,7 @@ Using separate buckets prevents accidentally deleting audios when running `aws s
 From `backend/` in PowerShell (using a temporary folder via `--config` to avoid the `wincred` error on Windows):
 
 ```powershell
-cd C:\Users\endga\OneDrive\Escritorio\FABIAN\Mylex\backend
+cd <path-to-repo>\backend
 
 aws login
 
@@ -257,7 +257,7 @@ sudo docker run -d --name mylex-api --restart always -p 8000:8000 --env-file /ho
 
 ### C. Update Frontend (code or `VITE_*` variables)
 ```powershell
-cd C:\Users\endga\OneDrive\Escritorio\FABIAN\Mylex\frontend
+cd <path-to-repo>\frontend
 npm run build
 aws s3 sync dist/ s3://<your-frontend-bucket> --delete
 ```
