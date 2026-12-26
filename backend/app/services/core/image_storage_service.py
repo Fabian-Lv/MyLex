@@ -43,6 +43,8 @@ class ImageStorageService:
             parsed = urlparse(url.strip())
         except ValueError:
             return False
+        if parsed.username or parsed.password:
+            return False
         host = (parsed.hostname or "").lower()
         return parsed.scheme == "https" and (host == "pixabay.com" or host.endswith(".pixabay.com"))
 
@@ -72,6 +74,46 @@ class ImageStorageService:
             return f"{backend_base}/static/{key}"
         return f"/static/{key}"
 
+    async def _download_pixabay_bytes(self, url: str) -> tuple[bytes, str, str]:
+        """Stream-download an image from Pixabay enforcing host, type, and size limits."""
+        try:
+            async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
+                async with client.stream("GET", url.strip()) as response:
+                    if response.status_code != 200:
+                        raise ExternalServiceError(
+                            f"Failed to download Pixabay image (status {response.status_code})."
+                        )
+
+                    final_url = str(response.url) if getattr(response, "url", None) else url
+                    if not self.is_pixabay_url(final_url):
+                        raise ValidationError("Redirected image URL is not an allowed Pixabay host.")
+
+                    content_type = response.headers.get("content-type", "").split(";")[0].strip().lower()
+                    ext = CONTENT_TYPE_EXT.get(content_type)
+                    if not ext:
+                        raise ValidationError("Downloaded Pixabay asset is not a supported image type.")
+
+                    content_length = response.headers.get("content-length")
+                    if content_length and content_length.isdigit() and int(content_length) > MAX_IMAGE_BYTES:
+                        raise ValidationError("Downloaded Pixabay image exceeds the 5 MB size limit.")
+
+                    chunks = []
+                    total = 0
+                    async for chunk in response.aiter_bytes():
+                        total += len(chunk)
+                        if total > MAX_IMAGE_BYTES:
+                            raise ValidationError("Downloaded Pixabay image exceeds the 5 MB size limit.")
+                        chunks.append(chunk)
+
+                    data = b"".join(chunks)
+        except httpx.RequestError as exc:
+            raise ExternalServiceError("Unable to download image from Pixabay.") from exc
+
+        if not data:
+            raise ValidationError("Downloaded Pixabay image is empty.")
+
+        return data, content_type, ext
+
     async def persist_image_if_pixabay(
         self,
         url: Optional[str],
@@ -81,27 +123,10 @@ class ImageStorageService:
         if not url or not self.is_pixabay_url(url):
             return url
 
-        try:
-            async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
-                response = await client.get(url.strip())
-        except httpx.RequestError as exc:
-            raise ExternalServiceError("Unable to download image from Pixabay.") from exc
+        data, content_type, ext = await self._download_pixabay_bytes(url)
 
-        if response.status_code != 200:
-            raise ExternalServiceError(
-                f"Failed to download Pixabay image (status {response.status_code})."
-            )
-
-        content_type = response.headers.get("content-type", "").split(";")[0].strip().lower()
-        ext = CONTENT_TYPE_EXT.get(content_type)
-        if not ext:
-            raise ValidationError("Downloaded Pixabay asset is not a supported image type.")
-
-        data = response.content
-        if not data or len(data) > MAX_IMAGE_BYTES:
-            raise ValidationError("Downloaded Pixabay image exceeds the 5 MB size limit.")
-
-        filename = f"pixabay_{pixabay_id}{ext}" if pixabay_id else f"{uuid.uuid4().hex}{ext}"
+        safe_id = pixabay_id if isinstance(pixabay_id, int) and pixabay_id > 0 else None
+        filename = f"pixabay_{safe_id}{ext}" if safe_id else f"{uuid.uuid4().hex}{ext}"
         key = f"{self.FOLDER}/{filename}"
 
         if self.is_production:
