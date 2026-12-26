@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { googleImagesService } from '../../services/googleImagesService';
+import { imagesService, getImageSearchErrorMessage } from '../../services/imagesService';
 
 export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails, searchDictionary, aiLoading) => {
     const navigate = useNavigate();
@@ -13,6 +13,7 @@ export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails,
     const [imageQuery, setImageQuery] = useState('');
     const [imageResults, setImageResults] = useState([]);
     const [isSearchingImages, setIsSearchingImages] = useState(false);
+    const [imageError, setImageError] = useState('');
     const [imagePage, setImagePage] = useState(1);
 
     const [formData, setFormData] = useState({
@@ -105,12 +106,16 @@ export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails,
 
     const handleImageSearchSubmit = async (e) => {
         e.preventDefault();
+        if (!imageQuery.trim()) return;
         setIsSearchingImages(true);
+        setImageError('');
         try {
-            const data = await googleImagesService.search(imageQuery, 1);
+            const data = await imagesService.search(imageQuery, 1);
             setImageResults(data.items || []);
         } catch (err) {
             console.error(err);
+            setImageError(getImageSearchErrorMessage(err));
+            setImageResults([]);
         } finally {
             setIsSearchingImages(false);
         }
@@ -139,7 +144,7 @@ export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails,
             await updateWord(id, payload);
             navigate(-1);
         } catch (err) {
-            setError("Failed to update the word.");
+            setError(err?.response?.data?.detail || "Failed to update the word.");
         } finally {
             setSaving(false);
         }
@@ -149,7 +154,7 @@ export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails,
         searchWord, setSearchWord, useAiMode, setUseAiMode, searchResults, aiContext,
         setAiContext, handleSubmit, handleSelectResult, handleSearch, toggleListSelection,
         error, formData, setFormData, imageQuery, setImageQuery, imageResults,
-        isSearchingImages, imagePage, setImagePage, handleImageSearchSubmit,
+        isSearchingImages, imageError, imagePage, setImagePage, handleImageSearchSubmit,
         saving, loadingWord, toggleWordType
     };
 };

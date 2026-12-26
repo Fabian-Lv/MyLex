@@ -82,10 +82,11 @@ Before starting the project, configure the `.env` files using the provided `.env
 
 - **External services (optional, depending on the features you want to use):**
   - **AI:** `OPENAI_API_KEY` (and `GROQ_API_KEY`, if applicable)
-  - **Google OAuth & Images:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_IMAGE_API_KEY`, `SEARCH_ENGINE_ID`
+  - **Google OAuth:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+  - **Images (Pixabay):** `PIXABAY_API_KEY`
   - **Payments (Stripe):** `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `STRIPE_PRICE_PREMIUM_MONTHLY`, `STRIPE_PRICE_PREMIUM_YEARLY`
   - **Email:** `RESEND_API_KEY` or `EMAIL_SENDER` / `EMAIL_PASSWORD`
-  - **Production Storage:** `AWS_S3_BUCKET`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `ASSETS_CDN_URL`
+  - **Production Storage:** `AWS_S3_BUCKET`, `IMAGES_S3_BUCKET`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `ASSETS_CDN_URL`
 
 ---
 

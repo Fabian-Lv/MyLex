@@ -19,10 +19,14 @@ class WordBase(BaseModel):
 
 class WordCreate(WordBase):
     list_ids: Optional[List[int]] = []
+    pixabay_id: Optional[int] = None
+    image_page_url: Optional[str] = Field(None, max_length=500)
 
 class WordUpdate(WordBase):
     name: Optional[str] = None
     list_ids: Optional[List[int]] = None
+    pixabay_id: Optional[int] = None
+    image_page_url: Optional[str] = Field(None, max_length=500)
 
 class WordInDBBase(WordBase):
     id: int

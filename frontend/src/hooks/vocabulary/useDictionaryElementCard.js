@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { googleImagesService } from "../../services/googleImagesService";
+import { imagesService, getImageSearchErrorMessage } from "../../services/imagesService";
 import { selectBestVoice } from "../../utils/ttsVoice";
 
 // Helper for TTS language mapping
@@ -33,6 +33,7 @@ export const useDictionaryElementCard = ({
 
     const [imageResults, setImageResults] = useState([]);
     const [isSearchingImages, setIsSearchingImages] = useState(false);
+    const [imageError, setImageError] = useState("");
 
     useEffect(() => {
         if (typeof localStorage !== 'undefined') {
@@ -52,11 +53,13 @@ export const useDictionaryElementCard = ({
 
     const searchImages = async (query) => {
         setIsSearchingImages(true);
+        setImageError("");
         try {
-            const results = await googleImagesService.search(query);
-            setImageResults(results);
+            const data = await imagesService.search(query, 1);
+            setImageResults(data.items || []);
         } catch (error) {
             console.error("Error searching images:", error);
+            setImageError(getImageSearchErrorMessage(error));
             setImageResults([]);
         } finally {
             setIsSearchingImages(false);
@@ -65,6 +68,7 @@ export const useDictionaryElementCard = ({
 
     const clearResults = () => {
         setImageResults([]);
+        setImageError("");
     };
 
     useEffect(() => {
@@ -107,9 +111,17 @@ export const useDictionaryElementCard = ({
         await searchImages(imageQuery);
     };
 
-    const handleSelectImage = (imgUrl) => {
+    const handleSelectImage = (imgOrResult) => {
+        const imgUrl = typeof imgOrResult === 'string' ? imgOrResult : imgOrResult?.link;
+        const pixabayId = typeof imgOrResult === 'object' ? (imgOrResult?.pixabay_id ?? null) : null;
+        const imagePageUrl = typeof imgOrResult === 'object' ? (imgOrResult?.page_url ?? null) : null;
         const newObjs = [...SelectedObjects];
-        newObjs[Index] = { ...newObjs[Index], image: imgUrl };
+        newObjs[Index] = {
+            ...newObjs[Index],
+            image: imgUrl,
+            pixabay_id: pixabayId,
+            image_page_url: imagePageUrl
+        };
         setSelectedObjects(newObjs);
         clearResults();
     };
@@ -159,6 +171,7 @@ export const useDictionaryElementCard = ({
         setShowSearch,
         imageResults,
         isSearchingImages,
+        imageError,
         handleClose,
         closeTab,
         handleImageSearch,

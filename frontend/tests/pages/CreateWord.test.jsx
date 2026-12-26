@@ -36,7 +36,7 @@ describe('CreateWord Page', () => {
     setSelectedListId: vi.fn(), selectedListId: null,
     error: '', formData: { name: '', meaning: [], word_types: '', list_ids: [] },
     setFormData: vi.fn(), imageQuery: '', setImageQuery: vi.fn(), imageResults: [],
-    isSearchingImages: false, imagePage: 1, setImagePage: vi.fn(), searchGoogleImages: vi.fn(),
+    isSearchingImages: false, imagePage: 1, setImagePage: vi.fn(), searchImages: vi.fn(),
     handleImageSearchSubmit: vi.fn(), handleLoadMoreImages: vi.fn(),
     toggleListSelection: vi.fn(), toggleWordType: vi.fn(), saving: false, setSaving: vi.fn()
   };

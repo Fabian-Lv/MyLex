@@ -27,8 +27,7 @@ class Settings(BaseSettings):
     STRIPE_PRICE_PREMIUM_YEARLY: Optional[str] = None
 
     REDIS_URL: Optional[str] = None
-    GOOGLE_IMAGE_API_KEY: Optional[str] = None
-    SEARCH_ENGINE_ID: Optional[str] = None
+    PIXABAY_API_KEY: Optional[str] = None
     BACKEND_BASE_URL: Optional[str] = None
     RESEND_API_KEY: Optional[str] = None
     FRONTEND_BASE_URL: Optional[str] = None
@@ -37,6 +36,7 @@ class Settings(BaseSettings):
     CORS_ORIGIN:Optional[str]=None
     # AWS S3 & CloudFront (used when ENVIRONMENT == "production")
     AWS_S3_BUCKET: Optional[str] = None
+    IMAGES_S3_BUCKET: Optional[str] = None
     AWS_REGION: Optional[str] = None
     AWS_ACCESS_KEY_ID: Optional[str] = None
     AWS_SECRET_ACCESS_KEY: Optional[str] = None

@@ -50,6 +50,8 @@ class Word(Base):
     grammar = Column(JSON().with_variant(JSONB, "postgresql"), nullable=True, default={})
     
     image = Column(String, nullable=True)
+    pixabay_id = Column(Integer, nullable=True)
+    image_page_url = Column(String, nullable=True)
     synonyms = Column(String, nullable=True)
     antonyms = Column(String, nullable=True)
 

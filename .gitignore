@@ -40,3 +40,8 @@ env/
 *.log
 logs/
 coverage/
+
+/backend/app/data/exam_exercises/*
+!/backend/app/data/exam_exercises/.gitkeep
+/backend/app/data/word_images/*
+!/backend/app/data/word_images/.gitkeep

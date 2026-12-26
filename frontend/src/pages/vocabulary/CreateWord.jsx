@@ -18,7 +18,7 @@ export default function CreateWord() {
   const { searchWord, setSearchWord, useContextMode, setUseContextMode, searchResults, aiContext,
     setAiContext, handleSubmit, handleSelectResult, handleSearch, setSelectedListId,
     selectedListId, error, formData, setFormData, imageQuery, setImageQuery, imageResults,
-    isSearchingImages, imagePage, setImagePage, searchGoogleImages, handleImageSearchSubmit,
+    isSearchingImages, imageError, imagePage, setImagePage, searchImages, handleImageSearchSubmit,
     handleLoadMoreImages, toggleListSelection, toggleWordType, saving, setSaving, successMessage } = useCreateWord(lists, addWord, fetchLists, searchDictionary, aiLoading);
 
   return (
@@ -345,6 +345,12 @@ export default function CreateWord() {
                 </button>
               </div>
 
+              {imageError && (
+                <div className="mb-4 rounded-[12px] border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-red-300" role="alert">
+                  {imageError}
+                </div>
+              )}
+
               {/* Grid de Resultados de Imágenes */}
               {imageResults.length > 0 && (
                 <div className="mb-4">
@@ -353,7 +359,12 @@ export default function CreateWord() {
                       <div
                         key={i}
                         className={`cursor-pointer rounded-[10px] overflow-hidden border-2 transition-all duration-200 aspect-square ${formData.image === result.link ? 'border-[#00c3ff] shadow-[0_0_15px_rgba(0,195,255,0.6)] scale-105 z-10' : 'border-transparent hover:border-[#00c3ff]/50'}`}
-                        onClick={() => setFormData({ ...formData, image: result.link })}
+                        onClick={() => setFormData({
+                          ...formData,
+                          image: result.link,
+                          pixabay_id: result.pixabay_id ?? null,
+                          image_page_url: result.page_url ?? null,
+                        })}
                       >
                         <img
                           src={result.link}
@@ -388,7 +399,7 @@ export default function CreateWord() {
                 <input
                   type="url"
                   value={formData.image}
-                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                  onChange={(e) => setFormData({ ...formData, image: e.target.value, pixabay_id: null, image_page_url: null })}
                   placeholder="https://example.com/image.jpg"
                   className="w-full bg-[#071320] border border-[#00c3ff]/20 rounded-[15px] px-4 py-2.5 text-[#a0a0a0] text-sm focus:outline-none focus:border-[#00c3ff]/50 transition-all duration-300"
                 />
