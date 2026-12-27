@@ -46,3 +46,4 @@ coverage/
 /backend/app/data/word_images/*
 !/backend/app/data/word_images/.gitkeep
 AWS_DEPLOYMENT_GUIDE.local.md
+nginx/certs/
