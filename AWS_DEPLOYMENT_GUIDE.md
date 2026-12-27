@@ -94,7 +94,7 @@ Using separate buckets prevents accidentally deleting audios when running `aws s
 2. Attach managed policies:
    - `AmazonEC2ContainerRegistryReadOnly` (allows `docker pull` from ECR).
    - `AmazonSSMManagedInstanceCore` (allows access via **Session Manager** without relying on IP or opening port 22).
-3. Add an **Inline policy** for the audios bucket:
+3. Add an **Inline policy** for the audio and images buckets:
    ```json
    {
      "Version": "2012-10-17",
@@ -102,12 +102,18 @@ Using separate buckets prevents accidentally deleting audios when running `aws s
        {
          "Effect": "Allow",
          "Action": ["s3:ListBucket"],
-         "Resource": "arn:aws:s3:::<your-audio-bucket>"
+         "Resource": [
+           "arn:aws:s3:::<your-audio-bucket>",
+           "arn:aws:s3:::<your-images-bucket>"
+         ]
        },
        {
          "Effect": "Allow",
          "Action": ["s3:GetObject", "s3:PutObject"],
-         "Resource": "arn:aws:s3:::<your-audio-bucket>/*"
+         "Resource": [
+           "arn:aws:s3:::<your-audio-bucket>/*",
+           "arn:aws:s3:::<your-images-bucket>/*"
+         ]
        }
      ]
    }
