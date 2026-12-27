@@ -6,17 +6,10 @@ export default function Login() {
   const {
     user,
     authLoading,
-    navigate,
-    isRegistering,
-    setIsRegistering,
     loading,
     error,
-    setError,
     successMsg,
-    setSuccessMsg,
     formData,
-    acceptedLegal,
-    setAcceptedLegal,
     handleChange,
     handleEmailSubmit,
     handleGoogleLogin
@@ -42,7 +35,7 @@ export default function Login() {
             My<span className='text-[#00c3ff]'>Lex</span>
           </h1>
           <p className="text-[#a0a0a0] mt-2 text-sm uppercase tracking-widest font-bold">
-            Sign in with Google
+            Sign in to your account
           </p>
         </div>
 
@@ -58,11 +51,57 @@ export default function Login() {
           </div>
         )}
 
-        {/* Email/password form temporarily hidden while using Google-only authentication.
-        <form onSubmit={handleEmailSubmit} className="flex flex-col gap-5 mb-6">
-          ...
+        <form onSubmit={handleEmailSubmit} className="flex flex-col gap-4 mb-5">
+          <div>
+            <label htmlFor="email" className="block text-xs uppercase tracking-wider text-[#a0a0a0] font-bold mb-1.5">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="you@example.com"
+              className="w-full bg-[#071320]/80 border border-[#00c3ff]/30 rounded-[15px] px-4 py-3 text-white placeholder-[#a0a0a0]/50 focus:outline-none focus:border-[#00c3ff] focus:ring-1 focus:ring-[#00c3ff] transition-all"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="password" className="block text-xs uppercase tracking-wider text-[#a0a0a0] font-bold mb-1.5">
+              Password
+            </label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              value={formData.password}
+              onChange={handleChange}
+              placeholder="••••••••"
+              className="w-full bg-[#071320]/80 border border-[#00c3ff]/30 rounded-[15px] px-4 py-3 text-white placeholder-[#a0a0a0]/50 focus:outline-none focus:border-[#00c3ff] focus:ring-1 focus:ring-[#00c3ff] transition-all"
+            />
+          </div>
+
+          <p className="text-xs text-[#a0a0a0] text-center">
+            Email &amp; password sign-in is currently unavailable for general accounts. Please use Google.
+          </p>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-[#00c3ff]/20 border border-[#00c3ff]/50 text-[#00c3ff] py-3 rounded-full font-extrabold uppercase tracking-wider hover:bg-[#00c3ff]/30 transition-colors duration-300 disabled:opacity-50"
+          >
+            {loading ? 'Signing in...' : 'Sign in'}
+          </button>
         </form>
-        */}
+
+        <div className="flex items-center gap-3 mb-5">
+          <div className="h-px flex-1 bg-[#00c3ff]/20"></div>
+          <span className="text-xs uppercase tracking-widest text-[#a0a0a0] font-bold">or continue with</span>
+          <div className="h-px flex-1 bg-[#00c3ff]/20"></div>
+        </div>
 
         <button
           type="button"

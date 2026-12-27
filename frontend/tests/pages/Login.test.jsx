@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import api from '../../src/services/api';
 import Login from '../../src/pages/auth/Login';
 import { AuthProvider } from '../../src/contexts/AuthContext';
@@ -22,11 +23,13 @@ describe('Login Page Integration', () => {
         });
 
         render(
-            <MemoryRouter initialEntries={['/login']}>
-                <AuthProvider>
-                    <Login />
-                </AuthProvider>
-            </MemoryRouter>
+            <GoogleOAuthProvider clientId="test-client-id">
+                <MemoryRouter initialEntries={['/login']}>
+                    <AuthProvider>
+                        <Login />
+                    </AuthProvider>
+                </MemoryRouter>
+            </GoogleOAuthProvider>
         );
 
         // Fill out form
@@ -64,11 +67,13 @@ describe('Login Page Integration', () => {
         });
 
         render(
-            <MemoryRouter initialEntries={['/login']}>
-                <AuthProvider>
-                    <Login />
-                </AuthProvider>
-            </MemoryRouter>
+            <GoogleOAuthProvider clientId="test-client-id">
+                <MemoryRouter initialEntries={['/login']}>
+                    <AuthProvider>
+                        <Login />
+                    </AuthProvider>
+                </MemoryRouter>
+            </GoogleOAuthProvider>
         );
 
         fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), {
