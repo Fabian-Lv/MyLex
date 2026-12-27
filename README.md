@@ -78,7 +78,7 @@ Before starting the project, configure the `.env` files using the provided `.env
 
 - **Security and API configuration (`backend/.env`):**
   - `DATABASE_URL`, `REDIS_URL`, `SECRET_KEY`, `ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES`, `ENVIRONMENT`
-  - `BACKEND_BASE_URL`, `FRONTEND_BASE_URL`, `ADMIN_API_KEY`
+  - `BACKEND_BASE_URL`, `FRONTEND_BASE_URL`, `ADMIN_API_KEY`, `EMAIL_LOGIN_ALLOWLIST`
 
 - **External services (optional, depending on the features you want to use):**
   - **AI:** `OPENAI_API_KEY` (and `GROQ_API_KEY`, if applicable)
@@ -86,7 +86,7 @@ Before starting the project, configure the `.env` files using the provided `.env
   - **Images (Pixabay):** `PIXABAY_API_KEY`
   - **Payments (Stripe):** `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`, `STRIPE_PRICE_PREMIUM_MONTHLY`, `STRIPE_PRICE_PREMIUM_YEARLY`
   - **Email:** `RESEND_API_KEY` or `EMAIL_SENDER` / `EMAIL_PASSWORD`
-  - **Production Storage:** `AWS_S3_BUCKET`, `IMAGES_S3_BUCKET`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `ASSETS_CDN_URL`
+  - **Production / Staging Storage:** `AWS_S3_BUCKET`, `IMAGES_S3_BUCKET`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL`, `ASSETS_CDN_URL`
 
 ---
 
@@ -103,6 +103,32 @@ The following services will be available by default, depending on your `.env` co
 - **Frontend:** `http://localhost:5173`
 - **Backend API:** `http://localhost:8000` (Swagger documentation available at `/docs`)
 - **PostgreSQL** and **Redis:** Available on the ports configured in `.env`.
+
+### Option 1b: Local Staging with Floci (S3 + CloudFront/TLS Emulation)
+
+To emulate the production AWS architecture locally (Floci S3 + Nginx HTTPS reverse proxy + production `backend/Dockerfile` without `--reload`):
+
+1. Generate local TLS certificates in `nginx/certs/` (using `mkcert`):
+   ```bash
+   mkdir -p nginx/certs
+   mkcert -cert-file nginx/certs/localhost.pem -key-file nginx/certs/localhost-key.pem localhost 127.0.0.1
+   ```
+2. Build the frontend static bundle pointing to the HTTPS staging backend:
+   ```bash
+   cd frontend
+   VITE_API_URL=https://localhost:8444 npm run build
+   cd ..
+   ```
+   *(In PowerShell: `$env:VITE_API_URL="https://localhost:8444"; npm run build`)*
+3. Start the staging stack:
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.staging.yml up --build
+   ```
+
+Staging endpoints:
+- **Frontend & S3 Assets (HTTPS):** `https://localhost:8443`
+- **Backend API (HTTPS):** `https://localhost:8444`
+- **Floci S3 Endpoint:** `http://localhost:4566`
 
 ---
 
