@@ -67,7 +67,7 @@ def append_items_to_json_bank(
     If `lang_key` is provided (e.g. "en"), stores under `data[lang_key]` dict structure.
     Returns the number of newly added items.
     """
-    if not new_items or max_items <= 0 or settings.ENVIRONMENT == "production":
+    if not new_items or max_items <= 0 or settings.ENVIRONMENT in ("production", "staging"):
         return 0
 
     fp_fn = fingerprint_fn or _default_fingerprint

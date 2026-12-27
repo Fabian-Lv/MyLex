@@ -127,3 +127,49 @@ async def test_persist_pixabay_rejects_redirect_off_pixabay():
         service = ImageStorageService()
         with pytest.raises(ValidationError, match="not an allowed Pixabay host"):
             await service.persist_image_if_pixabay("https://pixabay.com/get/redirect.jpg")
+
+
+@pytest.mark.asyncio
+async def test_persist_pixabay_image_staging_s3_endpoint_url(monkeypatch):
+    monkeypatch.setattr("app.services.core.image_storage_service.settings.ENVIRONMENT", "staging")
+    monkeypatch.setattr("app.services.core.image_storage_service.settings.IMAGES_S3_BUCKET", "mylex-images-staging")
+    monkeypatch.setattr("app.services.core.image_storage_service.settings.ASSETS_CDN_URL", "https://localhost:8443")
+    monkeypatch.setattr("app.services.core.image_storage_service.settings.AWS_REGION", "eu-south-2")
+    monkeypatch.setattr("app.services.core.image_storage_service.settings.AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setattr("app.services.core.image_storage_service.settings.AWS_SECRET_ACCESS_KEY", "test")
+    monkeypatch.setattr("app.services.core.image_storage_service.settings.AWS_ENDPOINT_URL", "http://floci:4566")
+
+    client_ctx = _mock_stream_client(
+        headers={"content-type": "image/png"},
+        chunks=[b"staging-png-bytes"],
+        final_url="https://cdn.pixabay.com/photo/apple.png",
+    )
+    mock_s3 = MagicMock()
+    mock_boto_client = MagicMock(return_value=mock_s3)
+
+    with (
+        patch("app.services.core.image_storage_service.httpx.AsyncClient", return_value=client_ctx),
+        patch("boto3.client", mock_boto_client),
+    ):
+        service = ImageStorageService()
+        assert service.is_production is True
+        result_url = await service.persist_image_if_pixabay(
+            "https://cdn.pixabay.com/photo/apple.png",
+            pixabay_id=99,
+        )
+
+    assert result_url == "https://localhost:8443/word_images/pixabay_99.png"
+    mock_boto_client.assert_called_once_with(
+        "s3",
+        region_name="eu-south-2",
+        aws_access_key_id="test",
+        aws_secret_access_key="test",
+        endpoint_url="http://floci:4566",
+    )
+    mock_s3.put_object.assert_called_once_with(
+        Bucket="mylex-images-staging",
+        Key="word_images/pixabay_99.png",
+        Body=b"staging-png-bytes",
+        ContentType="image/png",
+        CacheControl="public, max-age=31536000, immutable",
+    )

@@ -33,7 +33,7 @@ class ImageStorageService:
 
     @property
     def is_production(self) -> bool:
-        return settings.ENVIRONMENT == "production"
+        return settings.ENVIRONMENT in ("production", "staging")
 
     @staticmethod
     def is_pixabay_url(url: Optional[str]) -> bool:
@@ -58,6 +58,8 @@ class ImageStorageService:
             if settings.AWS_ACCESS_KEY_ID and settings.AWS_SECRET_ACCESS_KEY:
                 client_kwargs["aws_access_key_id"] = settings.AWS_ACCESS_KEY_ID
                 client_kwargs["aws_secret_access_key"] = settings.AWS_SECRET_ACCESS_KEY
+            if getattr(settings, "AWS_ENDPOINT_URL", None):
+                client_kwargs["endpoint_url"] = settings.AWS_ENDPOINT_URL
             self._s3_client = boto3.client("s3", **client_kwargs)
         return self._s3_client
 

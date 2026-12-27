@@ -81,3 +81,43 @@ def test_storage_service_production_mode(monkeypatch):
     listed_cached = svc.list_files("theory_audio/verb_tenses", suffix=".mp3", use_cache=True)
     assert listed_cached == listed
     assert mock_s3.get_paginator.call_count == 1
+
+
+def test_storage_service_staging_mode_uses_endpoint_url(monkeypatch):
+    monkeypatch.setattr(
+        "app.services.core.storage_service.settings",
+        SimpleNamespace(
+            ENVIRONMENT="staging",
+            ASSETS_CDN_URL="https://localhost:8443",
+            AWS_S3_BUCKET="mylex-audio-staging",
+            AWS_REGION="eu-south-2",
+            AWS_ACCESS_KEY_ID="test",
+            AWS_SECRET_ACCESS_KEY="test",
+            AWS_ENDPOINT_URL="http://floci:4566",
+        ),
+    )
+
+    mock_s3 = MagicMock()
+    mock_boto_client = MagicMock(return_value=mock_s3)
+    monkeypatch.setattr("boto3.client", mock_boto_client)
+
+    svc = StorageService()
+    assert svc.is_production is True
+
+    key = "exam_audio/listening_part1/ex_1/master.mp3"
+    url = svc.upload_bytes(key, b"staging-mp3")
+
+    assert url == f"https://localhost:8443/{key}"
+    mock_boto_client.assert_called_once_with(
+        "s3",
+        region_name="eu-south-2",
+        aws_access_key_id="test",
+        aws_secret_access_key="test",
+        endpoint_url="http://floci:4566",
+    )
+    mock_s3.put_object.assert_called_once_with(
+        Bucket="mylex-audio-staging",
+        Key=key,
+        Body=b"staging-mp3",
+        ContentType="audio/mpeg",
+    )

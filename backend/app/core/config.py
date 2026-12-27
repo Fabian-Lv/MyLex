@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     ADMIN_API_KEY: Optional[str] = None
     EXTENSION_ORIGIN: Optional[str] = None
+    EMAIL_LOGIN_ALLOWLIST: Optional[str] = None
 
     GOOGLE_CLIENT_ID: Optional[str] = None
     OPENAI_API_KEY: Optional[str] = None
@@ -34,12 +35,13 @@ class Settings(BaseSettings):
     EMAIL_SENDER: Optional[str] = None
     EMAIL_PASSWORD: Optional[str] = None
     CORS_ORIGIN:Optional[str]=None
-    # AWS S3 & CloudFront (used when ENVIRONMENT == "production")
+    # AWS S3 & CloudFront (used when ENVIRONMENT in ("production", "staging"))
     AWS_S3_BUCKET: Optional[str] = None
     IMAGES_S3_BUCKET: Optional[str] = None
     AWS_REGION: Optional[str] = None
     AWS_ACCESS_KEY_ID: Optional[str] = None
     AWS_SECRET_ACCESS_KEY: Optional[str] = None
+    AWS_ENDPOINT_URL: Optional[str] = None
     ASSETS_CDN_URL: Optional[str] = None
 
     model_config = SettingsConfigDict(
