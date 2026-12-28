@@ -1,14 +1,11 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { GrPrevious } from 'react-icons/gr';
 import {
   FaMicrophone,
   FaStop,
   FaPlay,
   FaCheckCircle,
-  FaLightbulb,
   FaVolumeUp,
-  FaComments,
   FaRedo,
   FaExclamationTriangle,
   FaUserCircle
@@ -33,11 +30,11 @@ export default function SpeakingExercise() {
     sessionPronunciationTips,
     isPartnerSpeaking,
     prompt,
+    decisionQuestion,
     images,
     options,
     isRecording,
     recordingSeconds,
-    audioBlob,
     audioUrl,
     transcription,
     transcribing,
@@ -50,6 +47,7 @@ export default function SpeakingExercise() {
     chatHistory,
     partnerLoading,
     loadSpeakingErrors,
+    playPartnerTurnAudio,
     stopPartnerAudio,
     setupExercise,
     handleStartDebate,
