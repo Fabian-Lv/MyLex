@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { GrPrevious } from 'react-icons/gr';
@@ -8,8 +7,7 @@ import {
   FaHeadphones,
   FaMicrophone,
   FaArrowRight,
-  FaClock,
-  FaCheckCircle
+  FaClock
 } from 'react-icons/fa';
 
 export default function ExamMenu() {

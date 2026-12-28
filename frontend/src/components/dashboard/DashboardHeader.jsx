@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FaCog, FaSignOutAlt, FaFire } from 'react-icons/fa';
 

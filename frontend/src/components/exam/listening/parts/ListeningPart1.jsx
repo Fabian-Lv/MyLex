@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FaVolumeUp, FaStop, FaCheckCircle, FaTimes } from 'react-icons/fa';
 import { useListeningExam } from '../ListeningExamContext';

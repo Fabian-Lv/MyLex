@@ -1,4 +1,3 @@
-import React from 'react';
 import ModuleCard from './ModuleCard';
 
 export default function CategorySection({ catName, items, navigate, loading, lists, words }) {

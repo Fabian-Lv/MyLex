@@ -1,4 +1,3 @@
-import React from 'react';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useRandomGame } from '../../hooks/games/useRandomGame';
@@ -6,7 +5,7 @@ import { gameStateService } from '../../services/gameStateService';
 import { useState } from 'react';
 import { GrPrevious } from 'react-icons/gr';
 import { MdNotStarted } from 'react-icons/md';
-import { FaGrinSquint, FaLaugh, FaMeh, FaDizzy, FaVolumeUp, FaUndo } from 'react-icons/fa';
+import { FaGrinSquint, FaLaugh, FaMeh, FaDizzy, FaVolumeUp } from 'react-icons/fa';
 import { MdOutlineFlipCameraAndroid } from 'react-icons/md';
 
 export default function RandomGame() {

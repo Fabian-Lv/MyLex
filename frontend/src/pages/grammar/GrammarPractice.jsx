@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useGrammar } from '../../hooks/grammar/useGrammar';
 import TransformationExercise from '../../components/grammar/TransformationExercise';

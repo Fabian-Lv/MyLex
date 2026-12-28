@@ -1,4 +1,3 @@
-import React from 'react';
 import { GrPrevious } from 'react-icons/gr';
 
 export default function ExamHeader({ title, onBack, backLabel = 'Exam Menu', children }) {

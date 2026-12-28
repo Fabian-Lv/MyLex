@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTimes, FaExchangeAlt, FaLanguage } from 'react-icons/fa';
 import { useSideTranslator } from '../../hooks/common/useSideTranslator';

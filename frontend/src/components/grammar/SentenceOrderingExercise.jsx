@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 
 export default function SentenceOrderingExercise({ exercise, onComplete }) {
     const tokens = useMemo(() => {

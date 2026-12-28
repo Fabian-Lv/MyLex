@@ -106,7 +106,7 @@ export const adaptiveAiService = {
     try {
       const response = await api.post('/api/word-stats/log-word-lookup', { word, source });
       return response.data;
-    } catch (e) {
+    } catch {
       // Non-blocking telemetry
       return null;
     }

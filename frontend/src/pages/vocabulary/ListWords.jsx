@@ -1,4 +1,3 @@
-import React from 'react';
 import { IoAddCircleSharp } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
 import { FaImage, FaCog, FaCopy } from "react-icons/fa"
@@ -23,7 +22,7 @@ export default function ListWords() {
     newLanguage, setNewLanguage,
     wordToMove, setWordToMove,
     wordToDelete, setWordToDelete,
-    wordForDetail, setWordForDetail,
+    wordForDetail,
     deleteMode, setDeleteMode,
     currentPage, setCurrentPage,
     itemsPerPage,

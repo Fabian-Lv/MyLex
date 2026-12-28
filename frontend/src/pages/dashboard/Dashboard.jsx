@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { categories, filterTabs } from '../../components/dashboard/categories';
 import { useDashboard } from '../../hooks/dashboard/useDashboard';
 import DashboardHeader from '../../components/dashboard/DashboardHeader';

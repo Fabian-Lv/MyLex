@@ -1,4 +1,3 @@
-import React from "react";
 import { BsXLg } from "react-icons/bs";
 import { FaPuzzlePiece } from "react-icons/fa";
 import { useDictionaryGrammarCard } from "../../hooks/vocabulary/useDictionaryGrammarCard";

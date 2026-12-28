@@ -1,5 +1,4 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { GrPrevious } from 'react-icons/gr';
 import {
   FaHeadphones,
@@ -10,8 +9,7 @@ import {
   FaTimes,
   FaRedo,
   FaDatabase,
-  FaVolumeUp,
-  FaExclamationTriangle
+  FaVolumeUp
 } from 'react-icons/fa';
 import { GiParrotHead } from 'react-icons/gi';
 import ErrorReviewPanel from '../../components/common/ErrorReviewPanel';

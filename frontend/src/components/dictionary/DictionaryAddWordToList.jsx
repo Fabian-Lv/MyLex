@@ -1,4 +1,3 @@
-import React from "react";
 import { BsFillSendCheckFill } from "react-icons/bs";
 import { useDictionaryAddWord } from "../../hooks/vocabulary/useDictionaryAddWord";
 

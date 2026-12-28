@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaDatabase, FaPlay } from 'react-icons/fa';
 import { GiParrotHead } from 'react-icons/gi';
 import ErrorReviewPanel from '../../common/ErrorReviewPanel';

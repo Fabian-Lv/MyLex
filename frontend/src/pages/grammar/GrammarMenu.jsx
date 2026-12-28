@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useGrammar } from '../../hooks/grammar/useGrammar';
 import { useAuth } from '../../hooks/auth/useAuth';
 import { adaptiveAiService } from '../../services/adaptiveAiService';
-import { MdNotStarted, MdLock } from 'react-icons/md';
+import { MdNotStarted } from 'react-icons/md';
 import { GrPrevious } from 'react-icons/gr';
 import { FaExclamationTriangle, FaPlay } from 'react-icons/fa';
 import { motion } from 'framer-motion';

@@ -1,12 +1,12 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar, Legend
+  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
+  ResponsiveContainer, PieChart, Pie, Cell
 } from 'recharts';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { GrPrevious } from 'react-icons/gr';
-import { FaFilter, FaCalendarAlt, FaGamepad, FaListUl, FaTags, FaCheckCircle, FaTimesCircle, FaFire, FaExclamationTriangle } from 'react-icons/fa';
+import { FaFilter, FaCalendarAlt, FaGamepad, FaListUl, FaTags, FaFire, FaExclamationTriangle } from 'react-icons/fa';
 import { useStatistics } from '../../hooks/dashboard/useStatistics';
 
 const COLORS = ['#00c3ff', '#0080ff', '#ffffff', '#0040ff', '#a0a0a0'];

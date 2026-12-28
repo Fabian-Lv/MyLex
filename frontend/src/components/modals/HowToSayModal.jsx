@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTimes, FaRobot, FaMagic, FaCheck, FaLanguage } from 'react-icons/fa';
+import { FaTimes, FaRobot, FaCheck, FaLanguage } from 'react-icons/fa';
 
-export default function HowToSayModal({ isOpen, onClose, onInsert, howToSayFunc, userAiLanguage }) {
+export default function HowToSayModal({ isOpen, onClose, onInsert, howToSayFunc }) {
     const [phrase, setPhrase] = useState('');
     const [sourceLanguage, setSourceLanguage] = useState('es');
     const [targetLanguage, setTargetLanguage] = useState('en');

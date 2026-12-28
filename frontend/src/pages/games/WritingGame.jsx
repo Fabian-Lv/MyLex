@@ -1,4 +1,3 @@
-import React from 'react';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useWritingGame } from '../../hooks/games/useWritingGame';
@@ -15,7 +14,7 @@ export default function WritingGame() {
   const {
     lists, loading, showGame, shuffledWords, index, text, setText,
     selectedListId, setSelectedListId, aiFeedback, aiError, aiLoading,
-    loadLists, startGame, handleCheck, nextLevel, skipLevel, quitGame, currentWords
+    startGame, handleCheck, nextLevel, skipLevel, quitGame, currentWords
   } = useWritingGame();
 
   const [activeStates, setActiveStates] = useState([]);
