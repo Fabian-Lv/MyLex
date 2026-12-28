@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { FaPlay, FaPuzzlePiece, FaCheck, FaGlobe, FaBrain, FaRocket, FaLinkedin, FaGithub, FaEnvelope, FaChartLine, FaSpinner } from 'react-icons/fa';

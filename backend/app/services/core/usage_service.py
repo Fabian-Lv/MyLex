@@ -36,12 +36,7 @@ def get_or_create_usage(db: Session, user_id: str) -> UserUsage:
         usage.daily_dict_words = 0
         usage.daily_grammar_analysis = 0
         usage.daily_writing_corrections = 0
-        usage.daily_chat_messages = 0
-        usage.daily_chat_grammar_corrections = 0
-        usage.daily_icebreakers = 0
-        usage.daily_fluid_corrections = 0
         usage.daily_ai_pronunciation = 0
-        usage.daily_direct_mode_messages = 0
         usage.daily_grammar_ai_exercises = 0
         usage.daily_how_to_say = 0
         usage.daily_ai_tts = 0

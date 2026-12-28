@@ -83,6 +83,7 @@ export function useWritingFCE() {
     setText,
     evaluating,
     evaluation,
+    setEvaluation,
     viewMode,
     setViewMode,
     errorLogs,

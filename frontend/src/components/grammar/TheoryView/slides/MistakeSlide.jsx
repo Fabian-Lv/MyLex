@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FaTimesCircle, FaCheckCircle, FaVolumeUp, FaInfoCircle } from 'react-icons/fa';
 

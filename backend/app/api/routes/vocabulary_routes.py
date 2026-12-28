@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, Depends, Query, HTTPException, status
+from fastapi import APIRouter, Depends, Query, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.core.database import get_db
@@ -112,13 +112,14 @@ def copy_list(
 # --- Words Endpoints ---
 
 @router.post("/words", response_model=WordResponse)
-def create_word(
+async def create_word(
     request: Request,
     word_in: WordCreate,
     current_user: User = Depends(get_current_user),
     word_service: WordService = Depends(get_word_service)
 ):
     from app.core.config_limits import get_user_limit
+    from app.services.core.image_storage_service import ImageStorageService
     limit = get_user_limit(current_user.subscription_tier, "max_words_per_list")
     if limit != -1:
         if word_in.list_ids:
@@ -127,6 +128,16 @@ def create_word(
                 if db_list and len(db_list.words) >= limit:
                     from fastapi import HTTPException, status
                     raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=f"You have reached the limit of {limit} words per list.")
+
+    if word_in.image:
+        storage = ImageStorageService()
+        if storage.is_pixabay_url(word_in.image):
+            word_in.image = await storage.persist_image_if_pixabay(
+                word_in.image, pixabay_id=word_in.pixabay_id
+            )
+        else:
+            word_in.pixabay_id = None
+            word_in.image_page_url = None
 
     return word_service.create_word(current_user.id, word_in)
 
@@ -152,13 +163,24 @@ def get_word(
     return db_word
 
 @router.put("/words/{word_id}", response_model=WordResponse)
-def update_word(
+async def update_word(
     request: Request,
     word_id: int,
     word_in: WordUpdate,
     current_user: User = Depends(get_current_user),
     word_service: WordService = Depends(get_word_service)
 ):
+    from app.services.core.image_storage_service import ImageStorageService
+    if word_in.image:
+        storage = ImageStorageService()
+        if storage.is_pixabay_url(word_in.image):
+            word_in.image = await storage.persist_image_if_pixabay(
+                word_in.image, pixabay_id=word_in.pixabay_id
+            )
+        else:
+            word_in.pixabay_id = None
+            word_in.image_page_url = None
+
     db_word = word_service.update_word(word_id, current_user.id, word_in)
     if not db_word:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Word not found")

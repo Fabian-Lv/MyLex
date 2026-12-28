@@ -42,7 +42,7 @@ def test_get_user_limit_tiers():
 
 
 def test_get_user_limit_premium_fair_use():
-    assert get_user_limit("premium", "daily_chat_messages") == FAIR_USE_LIMITS["daily_chat_messages"]
+    assert get_user_limit("premium", "daily_dict_words") == FAIR_USE_LIMITS["daily_dict_words"]
 
 
 # --- security ---

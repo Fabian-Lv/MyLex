@@ -110,6 +110,7 @@ export function useReadingExercise() {
     questionsRef,
     sectionRef,
     sentencesRef,
+    highlightRefs,
     mode,
     setMode,
     started,

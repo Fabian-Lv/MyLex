@@ -1,12 +1,12 @@
 import os
-from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi.middleware import SlowAPIMiddleware
 from fastapi.staticfiles import StaticFiles
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from app.core.config import settings
-from app.api.routes import auth_routes, vocabulary_routes, ai_routes, progress_routes, google_images_routes, profile_routes, chat_routes, stripe_routes, grammar_routes, game_routes
+from app.api.routes import auth_routes, vocabulary_routes, ai_routes, progress_routes, images_routes, profile_routes, chat_routes, stripe_routes, grammar_routes, game_routes
 from app.core.limiter import limiter
 from fastapi import Request
 from fastapi.responses import JSONResponse
@@ -14,16 +14,13 @@ from app.core.exceptions import (
     ResourceNotFoundError, PermissionDeniedError, ValidationError, AuthenticationError, ExternalServiceError
 )
 
-
-
-
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
 )
 
-if settings.ENVIRONMENT != "production":
+if settings.ENVIRONMENT == "local":
     EXAM_AUDIO_DIR = os.path.join(os.path.dirname(__file__), "data", "exam_audio")
     os.makedirs(EXAM_AUDIO_DIR, exist_ok=True)
     app.mount("/static/exam_audio", StaticFiles(directory=EXAM_AUDIO_DIR), name="exam_audio")
@@ -32,14 +29,27 @@ if settings.ENVIRONMENT != "production":
     os.makedirs(THEORY_AUDIO_DIR, exist_ok=True)
     app.mount("/static/theory_audio", StaticFiles(directory=THEORY_AUDIO_DIR), name="theory_audio")
 
+    WORD_IMAGES_DIR = os.path.join(os.path.dirname(__file__), "data", "word_images")
+    os.makedirs(WORD_IMAGES_DIR, exist_ok=True)
+    app.mount("/static/word_images", StaticFiles(directory=WORD_IMAGES_DIR), name="word_images")
+
+raw_origins = getattr(settings, "CORS_ORIGIN", "") or ""
 allowed_origins = [
-    "http://localhost:5173",
-    "http://localhost:8000",
-    "http://localhost:5174",
-    "http://127.0.0.1:5174",
-    "https://my-lex.vercel.app",
-    "https://my-aazmlx8dp-fabianlv27s-projects.vercel.app",
+    origin.strip().rstrip("/")
+    for origin in raw_origins.split(",")
+    if origin.strip()
 ]
+
+frontend_url = getattr(settings, "FRONTEND_BASE_URL", None)
+if frontend_url:
+    allowed_origins.append(frontend_url.strip().rstrip("/"))
+
+if settings.EXTENSION_ORIGIN:
+    allowed_origins.append(settings.EXTENSION_ORIGIN.strip().rstrip("/"))
+
+allowed_origins = list(dict.fromkeys(allowed_origins))
+
+
 if settings.EXTENSION_ORIGIN:
     allowed_origins.append(settings.EXTENSION_ORIGIN)
 
@@ -51,6 +61,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.state.limiter=limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_middleware(SlowAPIMiddleware)
+
+
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next):
     response = await call_next(request)
@@ -60,13 +75,16 @@ async def add_security_headers(request: Request, call_next):
     response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
     return response
 
-app.state.limiter=limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 @app.get("/")
 @limiter.limit("10/minute")
 def root(request: Request):
     return {"message": f"Welcome to {settings.PROJECT_NAME}"}
+
+@app.get("/health")
+@limiter.exempt
+def health_check(request:Request,response:Response):
+    return {"status":"ok"}
 
 @app.exception_handler(ResourceNotFoundError)
 async def resource_not_found_handler(request: Request, exc: ResourceNotFoundError):
@@ -94,7 +112,7 @@ app.include_router(vocabulary_routes.router, prefix="/api/vocabulary", tags=["Vo
 app.include_router(ai_routes.router, prefix="/api/ai", tags=["AI Tools"])
 app.include_router(progress_routes.router, prefix="/api", tags=["Game Progress"])
 app.include_router(game_routes.router, prefix="/api", tags=["Game State"])
-app.include_router(google_images_routes.router, prefix="/api", tags=["Google Images"])
+app.include_router(images_routes.router, prefix="/api", tags=["Images"])
 app.include_router(profile_routes.router, prefix="/api", tags=["Profile & Friends"])
 app.include_router(chat_routes.router, prefix="/api/chat", tags=["Chat & Gamification"])
 app.include_router(stripe_routes.router, prefix="/api/stripe", tags=["Stripe Integration"])

@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useState, useEffect, useCallback } from 'react';
 import { authService } from '../services/authService';
 import api from '../services/api';
 
@@ -26,7 +26,7 @@ export const AuthProvider = ({ children }) => {
           })
           .catch(() => {});
       }
-    } catch (error) {
+    } catch {
       setUser(null);
     } finally {
       setLoading(false);

@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Statistics from '../../src/pages/dashboard/Statistics';
@@ -73,8 +72,8 @@ describe('Statistics Page', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText('5 Días')).toBeInTheDocument(); // streak
-      expect(screen.getByText('10 Días')).toBeInTheDocument(); // longest streak
+      expect(screen.getByText('5 Days')).toBeInTheDocument(); // streak
+      expect(screen.getByText('10 Days')).toBeInTheDocument(); // longest streak
     });
 
     // Check charts mocked container

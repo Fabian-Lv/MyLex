@@ -1,53 +1,66 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { SettingsProvider } from './contexts/SettingsContext';
 import { VocabularyProvider } from './contexts/VocabularyContext';
 import { AiProvider } from './contexts/AiContext';
 import { ProtectedRoute } from './components/functions/ProtectedRoute';
-import Login from './pages/auth/Login';
-import Dashboard from './pages/dashboard/Dashboard';
-import AllLists from './pages/vocabulary/AllLists';
-import ListWords from './pages/vocabulary/ListWords';
-import ForgotPassword from './pages/auth/ForgotPassword';
-import ResetPassword from './pages/auth/ResetPassword';
-import VerifyEmail from './pages/auth/VerifyEmail';
-import CreateWord from './pages/vocabulary/CreateWord';
-import EditWord from './pages/vocabulary/EditWord';
-import Statistics from './pages/dashboard/Statistics';
-import MyProfile from './pages/social/MyProfile';
-import UserProfile from './pages/social/UserProfile';
-import Friends from './pages/social/Friends';
-import SearchUsers from './pages/social/SearchUsers';
-
-import RandomGame from './pages/games/RandomGame';
-import HangmanGame from './pages/games/HangmanGame';
-import VisualMemoryGame from './pages/games/VisualMemoryGame';
-import SynAntGame from './pages/games/SynAntGame';
-import ListeningGame from './pages/games/ListeningGame';
-import WritingGame from './pages/games/WritingGame';
-import Settings from './pages/settings/Settings';
-import Premium from './pages/settings/Premium';
-import Pronunciation from './pages/vocabulary/Pronunciation';
-import GrammarMenu from './pages/grammar/GrammarMenu';
-import GrammarPractice from './pages/grammar/GrammarPractice';
-import GrammarRoadmap from './pages/grammar/GrammarRoadmap';
-import GrammarTopicPage from './pages/grammar/GrammarTopicPage';
-import ExamMenu from './pages/exam/ExamMenu';
-import ReadingExercise from './pages/exam/ReadingExercise';
-import WritingFCE from './pages/exam/WritingFCE';
-import ListeningExercise from './pages/exam/ListeningExercise';
-import SpeakingExercise from './pages/exam/SpeakingExercise';
-import WritingMenu from './pages/writing/WritingMenu';
-import WritingEditor from './pages/writing/WritingEditor';
-import AdaptiveWritingPage from './pages/writing/AdaptiveWritingPage';
 import Navbar from './components/submenu/Navbar';
 import ScrollToTop from './components/functions/ScrollToTop';
-import LandingPage from './pages/public/LandingPage';
-import NotFound from './pages/public/NotFound';
-import PrivacyPolicy from './pages/public/PrivacyPolicy';
-import DictionaryPage from './pages/vocabulary/DictionaryPage';
-import StudyMapPage from './pages/dashboard/StudyMapPage';
-import TrapsPracticePage from './pages/grammar/TrapsPracticePage';
+import LimitExceededModal from './components/modals/LimitExceededModal';
+import ColdStartLoader from './components/functions/ColdStartLoader';
+import CookieBanner from './components/functions/CookieBanner';
+
+const Login = lazy(() => import('./pages/auth/Login'));
+const Dashboard = lazy(() => import('./pages/dashboard/Dashboard'));
+const AllLists = lazy(() => import('./pages/vocabulary/AllLists'));
+const ListWords = lazy(() => import('./pages/vocabulary/ListWords'));
+const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'));
+const VerifyEmail = lazy(() => import('./pages/auth/VerifyEmail'));
+const CreateWord = lazy(() => import('./pages/vocabulary/CreateWord'));
+const EditWord = lazy(() => import('./pages/vocabulary/EditWord'));
+const Statistics = lazy(() => import('./pages/dashboard/Statistics'));
+const MyProfile = lazy(() => import('./pages/social/MyProfile'));
+const UserProfile = lazy(() => import('./pages/social/UserProfile'));
+const Friends = lazy(() => import('./pages/social/Friends'));
+const SearchUsers = lazy(() => import('./pages/social/SearchUsers'));
+
+const RandomGame = lazy(() => import('./pages/games/RandomGame'));
+const HangmanGame = lazy(() => import('./pages/games/HangmanGame'));
+const VisualMemoryGame = lazy(() => import('./pages/games/VisualMemoryGame'));
+const SynAntGame = lazy(() => import('./pages/games/SynAntGame'));
+const ListeningGame = lazy(() => import('./pages/games/ListeningGame'));
+const WritingGame = lazy(() => import('./pages/games/WritingGame'));
+const Settings = lazy(() => import('./pages/settings/Settings'));
+const Premium = lazy(() => import('./pages/settings/Premium'));
+const Pronunciation = lazy(() => import('./pages/vocabulary/Pronunciation'));
+const GrammarMenu = lazy(() => import('./pages/grammar/GrammarMenu'));
+const GrammarPractice = lazy(() => import('./pages/grammar/GrammarPractice'));
+const GrammarRoadmap = lazy(() => import('./pages/grammar/GrammarRoadmap'));
+const GrammarTopicPage = lazy(() => import('./pages/grammar/GrammarTopicPage'));
+const ExamMenu = lazy(() => import('./pages/exam/ExamMenu'));
+const ReadingExercise = lazy(() => import('./pages/exam/ReadingExercise'));
+const WritingFCE = lazy(() => import('./pages/exam/WritingFCE'));
+const ListeningExercise = lazy(() => import('./pages/exam/ListeningExercise'));
+const SpeakingExercise = lazy(() => import('./pages/exam/SpeakingExercise'));
+const WritingMenu = lazy(() => import('./pages/writing/WritingMenu'));
+const WritingEditor = lazy(() => import('./pages/writing/WritingEditor'));
+const AdaptiveWritingPage = lazy(() => import('./pages/writing/AdaptiveWritingPage'));
+const LandingPage = lazy(() => import('./pages/public/LandingPage'));
+const NotFound = lazy(() => import('./pages/public/NotFound'));
+const PrivacyPolicy = lazy(() => import('./pages/public/PrivacyPolicy'));
+const DictionaryPage = lazy(() => import('./pages/vocabulary/DictionaryPage'));
+const StudyMapPage = lazy(() => import('./pages/dashboard/StudyMapPage'));
+const TrapsPracticePage = lazy(() => import('./pages/grammar/TrapsPracticePage'));
+
+function PageLoader() {
+  return (
+    <div className="flex h-screen items-center justify-center bg-slate-900">
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-500 border-t-transparent"></div>
+    </div>
+  );
+}
 
 function Layout({ children, flush = false }) {
   return (
@@ -60,10 +73,6 @@ function Layout({ children, flush = false }) {
   );
 }
 
-import LimitExceededModal from './components/modals/LimitExceededModal';
-import ColdStartLoader from './components/functions/ColdStartLoader';
-import CookieBanner from './components/functions/CookieBanner';
-
 function App() {
   return (
     <AuthProvider>
@@ -75,6 +84,7 @@ function App() {
             <LimitExceededModal />
             <ColdStartLoader />
             <CookieBanner />
+            <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/app/login" element={<Login />} />
               <Route path="/app/verify-email" element={<VerifyEmail />} />
@@ -127,6 +137,7 @@ function App() {
               <Route path="/cookies" element={<PrivacyPolicy docType="cookies" />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
           </Router>
           </AiProvider>
         </VocabularyProvider>

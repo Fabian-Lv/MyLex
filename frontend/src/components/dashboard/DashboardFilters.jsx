@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaQuestionCircle } from 'react-icons/fa';
 
 export default function DashboardFilters({ filterTabs, activeTab, setActiveTab, onHowToStart }) {

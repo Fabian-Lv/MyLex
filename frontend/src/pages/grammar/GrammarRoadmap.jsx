@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { GrPrevious } from 'react-icons/gr';
-import { FaLock, FaCheckCircle, FaPlay, FaFire, FaBookOpen } from 'react-icons/fa';
+import { FaLock, FaCheckCircle, FaPlay, FaFire } from 'react-icons/fa';
 import { roadmapService } from '../../services/roadmapService';
 
 export default function GrammarRoadmap() {

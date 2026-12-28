@@ -14,7 +14,6 @@ from app.core.database import Base, get_db
 from app.models.user import User
 from app.models.vocabulary import Word, VocabularyList
 from app.models.profile import UserProfile, FriendRequest
-from app.models.chat import ChatRoom, ChatParticipant, ChatMessage, AIPersona
 
 # SQLite database for testing in memory
 SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"

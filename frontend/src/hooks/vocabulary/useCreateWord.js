@@ -1,9 +1,8 @@
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { googleImagesService } from '../../services/googleImagesService';
+import { imagesService, getImageSearchErrorMessage } from '../../services/imagesService';
 
-export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLoading) => {
-    const navigate = useNavigate();
+export const useCreateWord = (lists, addWord, fetchLists, searchDictionary) => {
     const [searchParams] = useSearchParams();
     const defaultListId = searchParams.get('listId') || 0;
     // --- Estados del Buscador de Diccionario ---
@@ -16,7 +15,8 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
     const [imageQuery, setImageQuery] = useState('');
     const [imageResults, setImageResults] = useState([]);
     const [isSearchingImages, setIsSearchingImages] = useState(false);
-    const [imagePage, setImagePage] = useState(1); // Para paginación (parámetro 'start')
+    const [imageError, setImageError] = useState('');
+    const [imagePage, setImagePage] = useState(1);
 
     // --- Estado del Formulario Principal ---
     const [formData, setFormData] = useState({
@@ -71,7 +71,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
                     setSearchResults(results);
                 }
             }
-        } catch (err) {
+        } catch {
             setError("Failed to fetch definitions.");
         }
     };
@@ -111,15 +111,15 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
         setImagePage(1);
         document.getElementById('details-section').scrollIntoView({ behavior: 'smooth' });
     };
-    // --- Handlers del Buscador de Imágenes (Google Custom Search API) ---
-    const searchGoogleImages = async (isLoadMore = false) => {
+    // --- Handlers del Buscador de Imágenes (Pixabay API) ---
+    const searchImages = async (isLoadMore = false) => {
         if (!imageQuery.trim()) return;
 
         setIsSearchingImages(true);
-        // Calcular el 'start' index para la paginación (1, 11, 21...)
-        const startIndex = isLoadMore ? ((imagePage - 1) * 10) + 1 : 1;
+        setImageError('');
+        const page = isLoadMore ? imagePage : 1;
         try {
-            const data = await googleImagesService.search(imageQuery, startIndex);
+            const data = await imagesService.search(imageQuery, page);
 
             if (data.items) {
                 if (isLoadMore) {
@@ -132,6 +132,10 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
             }
         } catch (error) {
             console.error('Error al buscar imágenes', error);
+            setImageError(getImageSearchErrorMessage(error));
+            if (!isLoadMore) {
+                setImageResults([]);
+            }
         } finally {
             setIsSearchingImages(false);
         }
@@ -141,7 +145,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
     const handleImageSearchSubmit = (e) => {
         e.preventDefault();
         setImagePage(1);
-        searchGoogleImages(false);
+        searchImages(false);
     };
 
     const handleLoadMoreImages = () => {
@@ -150,7 +154,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
 
     useEffect(() => {
         if (imagePage > 1) {
-            searchGoogleImages(true);
+            searchImages(true);
         }
     }, [imagePage]);
 
@@ -211,7 +215,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
                 setSuccessMessage('');
             }, 3000);
             // navigate('/app/lists');
-        } catch (err) {
+        } catch {
             setError("Failed to save the word.");
         } finally {
             setSaving(false);
@@ -226,6 +230,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
         imageQuery, setImageQuery,
         imageResults, setImageResults,
         isSearchingImages, setIsSearchingImages,
+        imageError, setImageError,
         imagePage, setImagePage,
         formData, setFormData,
         saving, setSaving,
@@ -233,7 +238,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
         successMessage, setSuccessMessage,
         handleSearch,
         handleSelectResult,
-        searchGoogleImages, handleImageSearchSubmit, handleLoadMoreImages,
+        searchImages, handleImageSearchSubmit, handleLoadMoreImages,
         toggleListSelection, handleSubmit, toggleWordType
     };
 }

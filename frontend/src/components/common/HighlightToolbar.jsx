@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaHighlighter, FaEraser } from 'react-icons/fa';
 
 export default function HighlightToolbar({

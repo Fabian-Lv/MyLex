@@ -1,5 +1,4 @@
-import React from 'react';
-import { useEffect, useRef, useMemo, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useListeningGame } from '../../hooks/games/useListeningGame';
 import { gameStateService } from '../../services/gameStateService';
@@ -14,7 +13,7 @@ export default function ListeningGame() {
   const {
     lists, loading, showGame, shuffledWords, index, userAnswers, setUserAnswers,
     gameStatus, selectedListId, setSelectedListId, score, setGameStatus,
-    loadLists, startGame, handleAnswer, nextLevel, quitGame, playFullAudio, stopAudio,
+    startGame, handleAnswer, nextLevel, quitGame,
     subIndex, setSubIndex, inputRef, currentWord, puzzle, overrideLang, setOverrideLang,
     audioState, toggleAudio
   } = useListeningGame();
@@ -308,10 +307,10 @@ export default function ListeningGame() {
                       Hidden words: {puzzle.examples[subIndex]
                         .filter(item => item.type === 'blank' && !item.isMain)
                         .map((item, idx, arr) => (
-                          <React.Fragment key={item.id}>
+                          <Fragment key={item.id}>
                             <span className="font-bold text-white">"{item.correct}"</span>
                             {idx < arr.length - 1 ? ', ' : ''}
-                          </React.Fragment>
+                          </Fragment>
                         ))}
                     </p>
                   )}

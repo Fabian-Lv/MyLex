@@ -1,10 +1,10 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaHome, FaListUl, FaChartLine,
   FaUserCircle, FaCog, FaSignOutAlt, FaChevronDown,
-  FaPlusCircle, FaComments, FaGlobe, FaUsers, FaSearch, FaBars, FaTimes, FaStar, FaCheckCircle, FaEye, FaEyeSlash, FaCrown
+  FaPlusCircle, FaGlobe, FaUsers, FaSearch, FaBars, FaTimes, FaStar, FaCheckCircle, FaEye, FaEyeSlash, FaCrown
 } from 'react-icons/fa';
 import { useNavbar } from '../../hooks/common/useNavbar';
 import logoImg from '../../assets/icons/logo.png';

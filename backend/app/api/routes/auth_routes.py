@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, Depends, Body, Response, Cookie, HTTPException, BackgroundTasks, status
+from fastapi import APIRouter, Depends, Body, Response, Cookie, HTTPException, BackgroundTasks, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.schemas.user import GoogleAuthRequest, UserRegister, UserLogin, EmailVerification, ForgotPasswordRequest, ResetPasswordRequest
@@ -67,35 +67,35 @@ def cleanup_tokens_task(auth_service: AuthService):
 #         new_password=data.new_password
 #     )
 #
-# @router.post("/login")
-# @limiter.limit("5/minute")
-# async def login(
-#     request: Request,
-#     response: Response,
-#     data: UserLogin,
-#     auth_service: AuthService = Depends(get_auth_service)
-# ):
-#     result = auth_service.traditional_login(email=data.email, password=data.password)
-#     
-#     response.set_cookie(
-#         key="access_token",
-#         value=result["access_token"],
-#         max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
-#         httponly=True, secure=True, samesite="None", path="/"
-#     )
-#
-#     response.set_cookie(
-#         key="refresh_token",
-#         value=result["refresh_token"],
-#         max_age=30 * 24 * 60 * 60,
-#         httponly=True, secure=True, samesite="None", path="/auth/refresh"
-#     )
-#
-#     return {
-#         "status": True,
-#         "access_token": result["access_token"],
-#         "user": result["user"]
-#     }
+@router.post("/login")
+@limiter.limit("5/minute")
+async def login(
+    request: Request,
+    response: Response,
+    data: UserLogin,
+    auth_service: AuthService = Depends(get_auth_service)
+):
+    result = auth_service.traditional_login(email=data.email, password=data.password)
+
+    response.set_cookie(
+        key="access_token",
+        value=result["access_token"],
+        max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        httponly=True, secure=True, samesite="None", path="/"
+    )
+
+    response.set_cookie(
+        key="refresh_token",
+        value=result["refresh_token"],
+        max_age=30 * 24 * 60 * 60,
+        httponly=True, secure=True, samesite="None", path="/auth/refresh"
+    )
+
+    return {
+        "status": True,
+        "access_token": result["access_token"],
+        "user": result["user"]
+    }
 
 @router.post("/google_signin")
 @limiter.limit("5/minute")

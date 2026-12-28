@@ -11,7 +11,6 @@ from app.core.database import Base
 from app.models import user 
 from app.models import vocabulary
 from app.models import profile
-from app.models import chat
 from app.models import usage
 from app.models import writing
 from app.models import game

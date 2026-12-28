@@ -22,7 +22,9 @@ def test_dictionary_prompts_specify_result_object_format():
 
 
 @pytest.mark.asyncio
-async def test_search_dictionary_parses_result_array_and_no_context_prompt():
+async def test_search_dictionary_parses_result_array_and_no_context_prompt(monkeypatch):
+    monkeypatch.setattr("app.core.redis.redis_client", None)
+    monkeypatch.setattr("app.core.database.SessionLocal", lambda: (_ for _ in ()).throw(RuntimeError("skip db cache")))
     service = AIService()
     captured = {}
 
@@ -53,7 +55,8 @@ async def test_search_dictionary_parses_result_array_and_no_context_prompt():
 
 
 @pytest.mark.asyncio
-async def test_search_dictionary_normalizes_single_dict_and_unwrapped_dict():
+async def test_search_dictionary_normalizes_single_dict_and_unwrapped_dict(monkeypatch):
+    monkeypatch.setattr("app.core.redis.redis_client", None)
     service = AIService()
 
     with patch.object(

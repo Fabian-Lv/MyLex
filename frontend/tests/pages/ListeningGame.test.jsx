@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import ListeningGame from '../../src/pages/games/ListeningGame';
@@ -25,7 +24,9 @@ describe('ListeningGame Page', () => {
     gameStatus: 'playing', selectedListId: null, setSelectedListId: vi.fn(),
     score: { correct: 0, wrong: 0 }, setGameStatus: vi.fn(),
     loadLists: vi.fn(), startGame: vi.fn(), handleAnswer: vi.fn(), nextLevel: vi.fn(),
-    quitGame: vi.fn(), playFullAudio: vi.fn()
+    quitGame: vi.fn(), playFullAudio: vi.fn(), subIndex: 0, setSubIndex: vi.fn(),
+    inputRef: { current: null }, currentWord: null, puzzle: null,
+    overrideLang: 'auto', setOverrideLang: vi.fn(), audioState: 'stopped', toggleAudio: vi.fn()
   };
 
   beforeEach(() => {
@@ -44,10 +45,18 @@ describe('ListeningGame Page', () => {
   });
 
   it('renders game UI when playing with examples', () => {
+    const word = { name: 'Test', meaning: 'Testing', examples: ['This is a test.'] };
     useListeningGameHook.useListeningGame.mockReturnValue({
       ...mockGameState,
       showGame: true,
-      shuffledWords: [{ name: 'Test', meaning: 'Testing', examples: ['This is a test.'] }],
+      shuffledWords: [word],
+      currentWord: word,
+      puzzle: {
+        examples: [[
+          { type: 'text', content: 'This is a' },
+          { type: 'blank', id: '0', correct: 'test', isMain: true }
+        ]]
+      },
       index: 0,
       userAnswers: {}
     });
@@ -59,7 +68,7 @@ describe('ListeningGame Page', () => {
     );
 
     expect(screen.getByText('What did you hear?')).toBeInTheDocument();
-    expect(screen.getByText('Listen to word and examples')).toBeInTheDocument();
+    expect(screen.getByTitle('Play Audio')).toBeInTheDocument();
     
     // There should be input for "test" (since it's the main word)
     const inputs = screen.getAllByRole('textbox');
@@ -67,10 +76,12 @@ describe('ListeningGame Page', () => {
   });
 
   it('renders simple input when no examples', () => {
+    const word = { name: 'Word', meaning: 'Just a word', examples: [] };
     useListeningGameHook.useListeningGame.mockReturnValue({
       ...mockGameState,
       showGame: true,
-      shuffledWords: [{ name: 'Word', meaning: 'Just a word', examples: [] }],
+      shuffledWords: [word],
+      currentWord: word,
       index: 0,
       userAnswers: {}
     });
@@ -85,10 +96,12 @@ describe('ListeningGame Page', () => {
   });
 
   it('calls handleAnswer when verify button clicked', () => {
+    const word = { name: 'Test', meaning: 'Testing', examples: [] };
     useListeningGameHook.useListeningGame.mockReturnValue({
       ...mockGameState,
       showGame: true,
-      shuffledWords: [{ name: 'Test', meaning: 'Testing', examples: [] }],
+      shuffledWords: [word],
+      currentWord: word,
       index: 0,
       userAnswers: { main: 'test' }
     });
@@ -105,11 +118,13 @@ describe('ListeningGame Page', () => {
   });
 
   it('shows success message when gameStatus is won', () => {
+    const word = { name: 'Test', meaning: 'Testing', examples: [] };
     useListeningGameHook.useListeningGame.mockReturnValue({
       ...mockGameState,
       showGame: true,
       gameStatus: 'won',
-      shuffledWords: [{ name: 'Test', meaning: 'Testing', examples: [] }],
+      shuffledWords: [word],
+      currentWord: word,
       index: 0,
     });
 

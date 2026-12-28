@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GrPrevious } from 'react-icons/gr';
@@ -23,6 +22,7 @@ import { useGrammarTopic } from '../../hooks/grammar/useGrammarTopic';
 export default function GrammarTopicPage() {
   const navigate = useNavigate();
   const {
+    slug,
     activeTab,
     setActiveTab,
     loading,
@@ -47,7 +47,6 @@ export default function GrammarTopicPage() {
     loadingErrors,
     loadStudyExercises,
     loadPracticeExercises,
-    loadTopicErrors,
     handleTabSwitch,
     handleSubmitPractice,
     currentStudyQ,

@@ -1,9 +1,8 @@
-import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   FaUserCircle, FaGlobeAmericas, FaBookOpen, FaUsers,
-  FaLayerGroup, FaTrophy, FaFlag, FaUserPlus, FaUserCheck,
+  FaLayerGroup, FaTrophy, FaFlag, FaUserPlus,
   FaClock, FaUserMinus, FaArrowLeft
 } from 'react-icons/fa';
 import { useUserProfile } from '../../hooks/social/useUserProfile';

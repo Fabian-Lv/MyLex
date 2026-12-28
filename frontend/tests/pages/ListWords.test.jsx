@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import ListWords from '../../src/pages/vocabulary/ListWords';
 import * as useListWordsHook from '../../src/hooks/vocabulary/useListWords';
@@ -38,7 +37,7 @@ describe('ListWords Page', () => {
     itemsPerPage: 10,
     playSound: vi.fn(),
     handleEditList: vi.fn(), handleDeleteList: vi.fn(), handleDeleteWord: vi.fn(), handleMoveWord: vi.fn(),
-    openDetail: vi.fn()
+    openDetail: vi.fn(), isOwner: true
   };
 
   beforeEach(() => {
@@ -103,7 +102,7 @@ describe('ListWords Page', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /Add Word/i }));
-    expect(mockNavigate).toHaveBeenCalledWith('/create-word?listId=1');
+    expect(mockNavigate).toHaveBeenCalledWith('/app/create-word?listId=1');
   });
 
   it('renders edit list modal when showEditListMenu is true', () => {

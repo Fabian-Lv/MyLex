@@ -1,4 +1,3 @@
-import React from 'react';
 import CreateListModal from '../../components/modals/CreateListModal';
 import { useAllLists } from '../../hooks/vocabulary/useAllLists';
 

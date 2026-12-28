@@ -1,9 +1,12 @@
-from app.core.exceptions import ResourceNotFoundError, ValidationError, AuthenticationError
+from app.core.exceptions import ResourceNotFoundError, ValidationError, AuthenticationError, ExternalServiceError
 from sqlalchemy.orm import Session
 from jose import jwt, JOSEError
 from app.core.config import settings
 from app.core.security import create_access_token, create_refresh_token
 from app.repositories.user_repository import UserRepository
+import base64
+import hmac
+import json
 import os
 import time
 from datetime import datetime, timedelta, timezone
@@ -128,22 +131,76 @@ class AuthService:
         except JOSEError:
             raise ValidationError("Invalid or expired reset token")
 
+    @staticmethod
+    def _load_email_login_allowlist() -> list[dict[str, str]]:
+        raw = (getattr(settings, "EMAIL_LOGIN_ALLOWLIST", None) or "").strip()
+        if not raw:
+            return []
+
+        parsed = None
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            try:
+                decoded = base64.b64decode(raw).decode("utf-8")
+                parsed = json.loads(decoded)
+            except Exception:
+                return []
+
+        if not isinstance(parsed, list):
+            return []
+
+        entries: list[dict[str, str]] = []
+        for item in parsed:
+            if not isinstance(item, dict):
+                continue
+            email = str(item.get("email") or "").strip().lower()
+            password_hash = str(item.get("password_hash") or "").strip()
+            if email and password_hash:
+                entries.append({"email": email, "password_hash": password_hash})
+        return entries
+
+    def _is_allowlisted_login(self, email: str, password: str) -> bool:
+        normalized_email = (email or "").strip().lower()
+        if not normalized_email or not password:
+            return False
+
+        for entry in self._load_email_login_allowlist():
+            if hmac.compare_digest(normalized_email, entry["email"]):
+                try:
+                    if verify_password(password, entry["password_hash"]):
+                        return True
+                except (ValueError, TypeError):
+                    return False
+        return False
+
     def traditional_login(self, email: str, password: str):
-        user = self.user_repo.get_user_by_email(email)
+        if not self._is_allowlisted_login(email, password):
+            raise ExternalServiceError(
+                "Email and password login is currently unavailable. Please sign in with Google."
+            )
+
+        normalized_email = email.strip().lower()
+        user = self.user_repo.get_user_by_email(normalized_email)
         if not user:
-            raise AuthenticationError("Invalid credentials")
-        
-        if not user.hashed_password or not verify_password(password, user.hashed_password):
-            raise AuthenticationError("Invalid credentials")
-            
+            user = self.user_repo.create_user(
+                id=str(uuid.uuid4()),
+                email=normalized_email,
+                name=normalized_email.split("@")[0],
+                age=None,
+                hashed_password=None,
+                is_verified=True,
+            )
+
         if not user.is_active:
             raise ValidationError("Inactive user")
-            
+
         if not user.is_verified:
-            raise ValidationError("Please verify your email first")
+            user.is_verified = True
+            self.db.commit()
 
         access_token = create_access_token(
-            subject=user.id, 
+            subject=user.id,
             extra_data={"email": user.email, "username": user.name}
         )
         refresh_token, jti, refresh_expire = create_refresh_token(subject=user.id)

@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useWriting } from '../../hooks/writing/useWriting';
 import { useAuth } from '../../hooks/auth/useAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-    MdSave, MdArrowBack, MdTranslate, MdKeyboardArrowRight, 
-    MdKeyboardArrowLeft, MdOutlineMenuBook, MdCheckCircle
+    MdSave, MdArrowBack, MdTranslate, MdOutlineMenuBook, MdCheckCircle
 } from 'react-icons/md';
 import HowToSayModal from '../../components/modals/HowToSayModal';
 
@@ -58,7 +57,7 @@ export default function WritingEditor() {
                 setShowSavedToast(true);
                 setTimeout(() => setShowSavedToast(false), 3000);
             }
-        } catch (error) {
+        } catch {
             setSaveStatus('Error saving');
         }
         setTimeout(() => { if(saveStatus === 'Saving...') setSaveStatus('Saved')}, 2000);

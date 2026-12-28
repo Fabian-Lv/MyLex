@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import talkingSvgUrl from '../../assets/icons/talking.svg';
 
 let cachedTalkingSvgMarkup = null;
