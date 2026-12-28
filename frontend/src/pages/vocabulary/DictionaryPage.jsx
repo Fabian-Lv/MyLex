@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaPlay, FaVolumeUp, FaLanguage, FaSearch, FaPuzzlePiece, FaCogs, FaTimes } from 'react-icons/fa';
+import { FaVolumeUp, FaLanguage, FaSearch, FaPuzzlePiece, FaCogs, FaTimes } from 'react-icons/fa';
 import { BsTranslate } from 'react-icons/bs';
 import { RiRobot3Fill } from 'react-icons/ri';
 import { GrPrevious } from 'react-icons/gr';

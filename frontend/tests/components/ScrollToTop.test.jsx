@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import ScrollToTop from '../../src/components/ScrollToTop';
+import ScrollToTop from '../../src/components/functions/ScrollToTop';
 
 describe('ScrollToTop Component', () => {
     beforeEach(() => {

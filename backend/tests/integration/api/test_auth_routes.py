@@ -1,11 +1,13 @@
+import base64
+import json
 import pytest
 from app.models.user import User
 from app.core.security import get_password_hash
 
-EMAIL_AUTH_DISABLED_REASON = "Email/password routes are temporarily disabled (Google-only auth)"
+EMAIL_REGISTER_DISABLED_REASON = "Email registration routes are temporarily disabled (Google-only + allowlisted login)"
 
 
-@pytest.mark.skip(reason=EMAIL_AUTH_DISABLED_REASON)
+@pytest.mark.skip(reason=EMAIL_REGISTER_DISABLED_REASON)
 def test_register_route(client):
     payload = {
         "email": "integration@test.com",
@@ -20,7 +22,7 @@ def test_register_route(client):
     assert "registered successfully" in data["detail"]
 
 
-@pytest.mark.skip(reason=EMAIL_AUTH_DISABLED_REASON)
+@pytest.mark.skip(reason=EMAIL_REGISTER_DISABLED_REASON)
 def test_register_route_duplicate(client):
     payload = {
         "email": "duplicate@test.com",
@@ -35,58 +37,63 @@ def test_register_route_duplicate(client):
     assert "Email already registered" in response.json()["detail"]
 
 
-@pytest.mark.skip(reason=EMAIL_AUTH_DISABLED_REASON)
-def test_login_route_success(client, db_session):
-    # Setup test user directly in DB
-    user = User(
-        id="auth-test-id",
-        email="login@test.com",
-        name="Login Test",
-        hashed_password=get_password_hash("SecurePass123!"),
-        is_verified=True,
-        is_active=True
-    )
-    db_session.add(user)
-    db_session.commit()
+def test_login_route_success_with_allowlist_json(client, db_session, monkeypatch):
+    allowlist = json.dumps([
+        {"email": "login@test.com", "password_hash": get_password_hash("SecurePass123!")}
+    ])
+    monkeypatch.setattr("app.services.core.auth_service.settings.EMAIL_LOGIN_ALLOWLIST", allowlist)
 
     payload = {
-        "email": "login@test.com",
+        "email": "LOGIN@test.com",
         "password": "SecurePass123!"
     }
     response = client.post("/auth/login", json=payload)
-    
+
     assert response.status_code == 200
     data = response.json()
     assert data["status"] is True
     assert "access_token" in data
     assert data["user"]["email"] == "login@test.com"
-    
-    # Check if cookies are set
     assert "access_token" in response.cookies
     assert "refresh_token" in response.cookies
 
 
-@pytest.mark.skip(reason=EMAIL_AUTH_DISABLED_REASON)
-def test_login_route_invalid_password(client, db_session):
-    user = User(
-        id="auth-test-id-2",
-        email="wrongpass@test.com",
-        name="Wrong Pass Test",
-        hashed_password=get_password_hash("SecurePass123!"),
-        is_verified=True,
-        is_active=True
+def test_login_route_success_with_allowlist_base64(client, db_session, monkeypatch):
+    raw = json.dumps([
+        {"email": "b64@test.com", "password_hash": get_password_hash("Base64Pass123!")}
+    ]).encode("utf-8")
+    monkeypatch.setattr(
+        "app.services.core.auth_service.settings.EMAIL_LOGIN_ALLOWLIST",
+        base64.b64encode(raw).decode("utf-8"),
     )
-    db_session.add(user)
-    db_session.commit()
 
-    payload = {
-        "email": "wrongpass@test.com",
-        "password": "WrongPassword!"
-    }
-    response = client.post("/auth/login", json=payload)
-    
-    assert response.status_code == 401
-    assert "Invalid credentials" in response.json()["detail"]
+    response = client.post("/auth/login", json={"email": "b64@test.com", "password": "Base64Pass123!"})
+    assert response.status_code == 200
+    assert response.json()["user"]["email"] == "b64@test.com"
+
+
+def test_login_route_unavailable_for_non_allowlisted_or_wrong_password(client, monkeypatch):
+    allowlist = json.dumps([
+        {"email": "allowed@test.com", "password_hash": get_password_hash("SecurePass123!")}
+    ])
+    monkeypatch.setattr("app.services.core.auth_service.settings.EMAIL_LOGIN_ALLOWLIST", allowlist)
+
+    # Non-allowlisted email -> 503
+    resp_other = client.post("/auth/login", json={"email": "other@test.com", "password": "SecurePass123!"})
+    assert resp_other.status_code == 503
+    assert "unavailable" in resp_other.json()["detail"].lower()
+
+    # Allowlisted email with wrong password -> 503 (prevents email enumeration)
+    resp_wrong_pw = client.post("/auth/login", json={"email": "allowed@test.com", "password": "WrongPassword!"})
+    assert resp_wrong_pw.status_code == 503
+    assert "unavailable" in resp_wrong_pw.json()["detail"].lower()
+
+
+def test_login_route_unavailable_when_allowlist_empty(client, monkeypatch):
+    monkeypatch.setattr("app.services.core.auth_service.settings.EMAIL_LOGIN_ALLOWLIST", None)
+    response = client.post("/auth/login", json={"email": "any@test.com", "password": "Password123!"})
+    assert response.status_code == 503
+    assert "unavailable" in response.json()["detail"].lower()
 
 
 def test_refresh_missing_cookie(client):

@@ -1,5 +1,3 @@
-﻿import React from 'react';
-import { FaTimes, FaLayerGroup } from 'react-icons/fa';
 import { LANGUAGES } from '../../config/constants';
 import { useCreateList } from '../../hooks/vocabulary/useCreateList';
 

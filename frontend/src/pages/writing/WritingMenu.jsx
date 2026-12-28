@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useWriting } from '../../hooks/writing/useWriting';
 import { MdAdd, MdDelete, MdEditDocument } from 'react-icons/md';

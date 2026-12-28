@@ -169,7 +169,7 @@ api.interceptors.response.use(
       if (isRefreshing) {
         return new Promise(function(resolve, reject) {
           failedQueue.push({ resolve, reject });
-        }).then(token => {
+        }).then(() => {
           originalRequest._retry = true;
           return api(originalRequest);
         }).catch(err => {

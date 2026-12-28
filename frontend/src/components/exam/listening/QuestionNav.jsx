@@ -1,4 +1,3 @@
-import React from 'react';
 import { useListeningExam } from './ListeningExamContext';
 import { listeningItemsFor, listeningItemId } from './listeningItems';
 

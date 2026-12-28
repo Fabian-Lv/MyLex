@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import CreateWord from '../../src/pages/vocabulary/CreateWord';
 import * as useVocabularyHook from '../../src/hooks/vocabulary/useVocabulary';
@@ -59,8 +58,8 @@ describe('CreateWord Page', () => {
     expect(screen.getByRole('button', { name: /Save Word/i })).toBeInTheDocument();
   });
 
-  it('shows AI context textarea when useAiMode is true', () => {
-    useCreateWordHook.useCreateWord.mockReturnValue({ ...mockCreateWordState, useAiMode: true });
+  it('shows AI context textarea when useContextMode is true', () => {
+    useCreateWordHook.useCreateWord.mockReturnValue({ ...mockCreateWordState, useContextMode: true });
     render(
       <MemoryRouter>
         <CreateWord />

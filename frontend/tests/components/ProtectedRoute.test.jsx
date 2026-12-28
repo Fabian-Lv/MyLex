@@ -1,8 +1,7 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { ProtectedRoute } from '../../src/components/ProtectedRoute';
+import { ProtectedRoute } from '../../src/components/functions/ProtectedRoute';
 import * as useAuthHook from '../../src/hooks/auth/useAuth';
 
 vi.mock('../../src/hooks/auth/useAuth', () => ({
@@ -28,7 +27,7 @@ describe('ProtectedRoute Component', () => {
     render(
       <MemoryRouter initialEntries={['/protected']}>
         <Routes>
-          <Route path="/login" element={<div>Login Page</div>} />
+          <Route path="/app/login" element={<div>Login Page</div>} />
           <Route path="/protected" element={
             <ProtectedRoute>
               <div>Protected Content</div>

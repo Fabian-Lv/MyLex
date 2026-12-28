@@ -1,9 +1,8 @@
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { imagesService, getImageSearchErrorMessage } from '../../services/imagesService';
 
-export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLoading) => {
-    const navigate = useNavigate();
+export const useCreateWord = (lists, addWord, fetchLists, searchDictionary) => {
     const [searchParams] = useSearchParams();
     const defaultListId = searchParams.get('listId') || 0;
     // --- Estados del Buscador de Diccionario ---
@@ -72,7 +71,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
                     setSearchResults(results);
                 }
             }
-        } catch (err) {
+        } catch {
             setError("Failed to fetch definitions.");
         }
     };
@@ -216,7 +215,7 @@ export const useCreateWord = (lists, addWord, fetchLists, searchDictionary, aiLo
                 setSuccessMessage('');
             }, 3000);
             // navigate('/app/lists');
-        } catch (err) {
+        } catch {
             setError("Failed to save the word.");
         } finally {
             setSaving(false);

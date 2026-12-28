@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaDatabase, FaRedo } from 'react-icons/fa';
 import { GiParrotHead } from 'react-icons/gi';
 import ExamHeader from '../ExamHeader';

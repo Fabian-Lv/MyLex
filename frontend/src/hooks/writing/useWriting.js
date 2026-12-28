@@ -82,17 +82,13 @@ export const useWriting = () => {
     };
 
     const howToSay = async (text, sourceLanguage, targetLanguage, useAi = true) => {
-        try {
-            const response = await api.post('/api/writing/how-to-say', {
-                text,
-                source_language: sourceLanguage,
-                target_language: targetLanguage,
-                use_ai: useAi
-            });
-            return response.data;
-        } catch (err) {
-            throw err;
-        }
+        const response = await api.post('/api/writing/how-to-say', {
+            text,
+            source_language: sourceLanguage,
+            target_language: targetLanguage,
+            use_ai: useAi
+        });
+        return response.data;
     };
 
     return {

@@ -20,7 +20,7 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
 )
 
-if settings.ENVIRONMENT != "production":
+if settings.ENVIRONMENT == "local":
     EXAM_AUDIO_DIR = os.path.join(os.path.dirname(__file__), "data", "exam_audio")
     os.makedirs(EXAM_AUDIO_DIR, exist_ok=True)
     app.mount("/static/exam_audio", StaticFiles(directory=EXAM_AUDIO_DIR), name="exam_audio")

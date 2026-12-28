@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useVocabulary } from '../../hooks/vocabulary/useVocabulary';
 import { useAi } from '../../hooks/common/useAi';
@@ -14,11 +13,11 @@ export default function EditWord() {
   const { searchDictionary, loading: aiLoading } = useAi();
 
   const {
-    searchWord, setSearchWord, useAiMode, setUseAiMode, searchResults, aiContext,
-    setAiContext, handleSubmit, handleSelectResult, handleSearch, setSelectedListId,
-    selectedListId, error, formData, setFormData, imageQuery, setImageQuery, imageResults,
-    isSearchingImages, imageError, imagePage, setImagePage, handleImageSearchSubmit,
-    handleLoadMoreImages, toggleListSelection, saving, loadingWord, toggleWordType
+    searchWord, setSearchWord, useAiMode, setUseAiMode, searchResults,
+    handleSubmit, handleSelectResult, handleSearch,
+    error, formData, setFormData, imageQuery, setImageQuery, imageResults,
+    isSearchingImages, imageError, imagePage, handleImageSearchSubmit,
+    handleLoadMoreImages, saving, loadingWord, toggleWordType
   } = useEditWord(id, lists, updateWord, fetchLists, fetchWordDetails, searchDictionary, aiLoading);
 
   if (loadingWord) {

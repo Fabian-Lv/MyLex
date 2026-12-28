@@ -1,9 +1,8 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
-  FaUserCircle, FaSearch, FaUserPlus, FaUserCheck,
-  FaClock, FaCheck, FaTimes, FaUsers, FaInbox, FaArrowLeft
+  FaUserCircle, FaUserCheck,
+  FaCheck, FaTimes, FaUsers, FaInbox, FaArrowLeft
 } from 'react-icons/fa';
 import { useFriends } from '../../hooks/social/useFriends';
 

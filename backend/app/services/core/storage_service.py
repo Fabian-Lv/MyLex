@@ -11,8 +11,8 @@ logger = logging.getLogger(__name__)
 class StorageService:
     """
     Dual storage abstraction for media/audio assets:
-    - Local (`ENVIRONMENT != "production"`): reads/writes under `DATA_DIR` and serves `/static/...`
-    - Production (`ENVIRONMENT == "production"`): reads/writes in AWS S3 and returns CloudFront URLs.
+    - Local (`ENVIRONMENT == "local"`): reads/writes under `DATA_DIR` and serves `/static/...`
+    - Staging/Production (`ENVIRONMENT in ("production", "staging")`): reads/writes in S3 (or Floci) and returns CDN/S3 URLs.
     """
 
     def __init__(self) -> None:
@@ -21,7 +21,7 @@ class StorageService:
 
     @property
     def is_production(self) -> bool:
-        return settings.ENVIRONMENT == "production"
+        return settings.ENVIRONMENT in ("production", "staging")
 
     @staticmethod
     def _normalize_key(key: str) -> str:
@@ -41,6 +41,8 @@ class StorageService:
             if settings.AWS_ACCESS_KEY_ID and settings.AWS_SECRET_ACCESS_KEY:
                 client_kwargs["aws_access_key_id"] = settings.AWS_ACCESS_KEY_ID
                 client_kwargs["aws_secret_access_key"] = settings.AWS_SECRET_ACCESS_KEY
+            if getattr(settings, "AWS_ENDPOINT_URL", None):
+                client_kwargs["endpoint_url"] = settings.AWS_ENDPOINT_URL
             self._s3_client = boto3.client("s3", **client_kwargs)
         return self._s3_client
 

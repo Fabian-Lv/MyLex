@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import WritingGame from '../../src/pages/games/WritingGame';
@@ -23,7 +22,8 @@ describe('WritingGame Page', () => {
     lists: [{ id: 1, name: 'List 1' }], loading: false, showGame: false,
     shuffledWords: [], index: 0, text: '', setText: vi.fn(),
     selectedListId: null, setSelectedListId: vi.fn(), aiFeedback: null, aiError: null, aiLoading: false,
-    loadLists: vi.fn(), startGame: vi.fn(), handleCheck: vi.fn(), nextLevel: vi.fn(), quitGame: vi.fn()
+    loadLists: vi.fn(), startGame: vi.fn(), handleCheck: vi.fn(), nextLevel: vi.fn(), quitGame: vi.fn(),
+    currentWords: []
   };
 
   beforeEach(() => {
@@ -46,6 +46,7 @@ describe('WritingGame Page', () => {
       ...mockGameState,
       showGame: true,
       shuffledWords: [{ name: 'Word1' }, { name: 'Word2' }, { name: 'Word3' }],
+      currentWords: [{ name: 'Word1' }, { name: 'Word2' }, { name: 'Word3' }],
       index: 0
     });
 
@@ -70,6 +71,7 @@ describe('WritingGame Page', () => {
       ...mockGameState,
       showGame: true,
       shuffledWords: [{ name: 'Word1' }],
+      currentWords: [{ name: 'Word1' }],
       index: 0,
       text: 'My sentence'
     });
@@ -90,6 +92,7 @@ describe('WritingGame Page', () => {
       ...mockGameState,
       showGame: true,
       shuffledWords: [{ name: 'Word1' }],
+      currentWords: [{ name: 'Word1' }],
       index: 0,
       text: 'My sentence',
       aiFeedback: {

@@ -37,7 +37,7 @@ export const useListWords = () => {
         try {
             const data = await fetchListDetails(id);
             setList(data);
-        } catch (e) {
+        } catch {
             setList(null);
         } finally {
             setLoading(false);

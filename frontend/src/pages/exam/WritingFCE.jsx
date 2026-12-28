@@ -1,8 +1,7 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { GrPrevious } from 'react-icons/gr';
-import { FaPenFancy, FaCheckCircle, FaExclamationTriangle, FaRedo, FaStar } from 'react-icons/fa';
+import { FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
 import { useWritingFCE } from '../../hooks/exam/useWritingFCE';
 import ErrorReviewPanel from '../../components/common/ErrorReviewPanel';
 import aiSvg from '../../assets/icons/AI.svg';
@@ -21,6 +20,7 @@ export default function WritingFCE() {
     setText,
     evaluating,
     evaluation,
+    setEvaluation,
     viewMode,
     setViewMode,
     errorLogs,

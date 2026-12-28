@@ -1,18 +1,14 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import HighlightToolbar from '../../components/common/HighlightToolbar';
 import { GrPrevious } from 'react-icons/gr';
 import {
-  FaBookOpen,
   FaDatabase,
   FaCheckCircle,
   FaTimes,
   FaRedo,
-  FaLightbulb,
   FaPuzzlePiece,
   FaLayerGroup,
-  FaPlay,
-  FaExclamationTriangle
+  FaPlay
 } from 'react-icons/fa';
 import { GiParrotHead } from 'react-icons/gi';
 import ErrorReviewPanel from '../../components/common/ErrorReviewPanel';
@@ -29,6 +25,7 @@ export default function ReadingExercise() {
     questionsRef,
     sectionRef,
     sentencesRef,
+    highlightRefs,
     mode,
     setMode,
     started,

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { imagesService, getImageSearchErrorMessage } from '../../services/imagesService';
 
-export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails, searchDictionary, aiLoading) => {
+export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails, searchDictionary) => {
     const navigate = useNavigate();
 
     const [searchWord, setSearchWord] = useState('');
@@ -54,7 +54,7 @@ export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails,
                     list_ids: word.lists ? word.lists.map(l => l.id) : []
                 });
                 setImageQuery(word.name || '');
-            } catch (err) {
+            } catch {
                 setError("Failed to load word details.");
             } finally {
                 setLoadingWord(false);
@@ -76,7 +76,7 @@ export const useEditWord = (id, lists, updateWord, fetchLists, fetchWordDetails,
                 context: aiContext
             });
             setSearchResults(results);
-        } catch (err) {
+        } catch {
             setError("Failed to fetch definitions.");
         }
     };

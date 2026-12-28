@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 
 const PAIR_COLORS = [
     'bg-cyan-500/20 border-cyan-400 text-cyan-300',

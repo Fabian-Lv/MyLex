@@ -43,7 +43,6 @@ export const useDictionaryMenu = ({
   
   const [translation, setTranslation] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
 
   const [useAI, setUseAI] = useState(true);
   const [useAIContext, setUseAIContext] = useState(false);

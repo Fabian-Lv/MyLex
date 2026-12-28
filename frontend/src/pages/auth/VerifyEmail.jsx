@@ -1,4 +1,3 @@
-import React from 'react';
 import { useVerifyEmail } from '../../hooks/auth/useVerifyEmail';
 
 export default function VerifyEmail() {

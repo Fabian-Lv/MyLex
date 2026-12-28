@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import MyProfile from '../../src/pages/social/MyProfile';
+import { AuthContext } from '../../src/contexts/AuthContext';
 import { profileService } from '../../src/services/profileService';
 import { vocabularyService } from '../../src/services/vocabularyService';
 
@@ -45,21 +45,21 @@ describe('MyProfile Page', () => {
     vocabularyService.getUserLists.mockResolvedValue(mockLists);
   });
 
-  it('renders loading state initially', () => {
-    render(
+  const renderMyProfile = () => render(
+    <AuthContext.Provider value={{ user: { id: 1, username: 'testuser' }, setUser: vi.fn() }}>
       <MemoryRouter>
         <MyProfile />
       </MemoryRouter>
-    );
+    </AuthContext.Provider>
+  );
+
+  it('renders loading state initially', () => {
+    renderMyProfile();
     // There's a spinner, we wait for it to disappear
   });
 
   it('renders profile data and lists after loading', async () => {
-    render(
-      <MemoryRouter>
-        <MyProfile />
-      </MemoryRouter>
-    );
+    renderMyProfile();
 
     await waitFor(() => {
       expect(screen.getByText('testuser')).toBeInTheDocument();
@@ -77,11 +77,7 @@ describe('MyProfile Page', () => {
       bio: 'New Bio'
     });
 
-    render(
-      <MemoryRouter>
-        <MyProfile />
-      </MemoryRouter>
-    );
+    renderMyProfile();
 
     await waitFor(() => {
       expect(screen.getByText('testuser')).toBeInTheDocument();

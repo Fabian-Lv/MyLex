@@ -1,10 +1,8 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useVocabulary } from '../../hooks/vocabulary/useVocabulary';
 import { useAi } from '../../hooks/common/useAi';
 import { GrPrevious } from "react-icons/gr";
 import { FaSearch, FaSave, FaImage, FaChevronDown } from "react-icons/fa";
-import { RiRobot3Fill } from 'react-icons/ri';
 import { useCreateWord } from '../../hooks/vocabulary/useCreateWord';
 import { MdDeleteOutline } from "react-icons/md";
 
@@ -16,10 +14,10 @@ export default function CreateWord() {
   const { searchDictionary, loading: aiLoading } = useAi();
 
   const { searchWord, setSearchWord, useContextMode, setUseContextMode, searchResults, aiContext,
-    setAiContext, handleSubmit, handleSelectResult, handleSearch, setSelectedListId,
-    selectedListId, error, formData, setFormData, imageQuery, setImageQuery, imageResults,
-    isSearchingImages, imageError, imagePage, setImagePage, searchImages, handleImageSearchSubmit,
-    handleLoadMoreImages, toggleListSelection, toggleWordType, saving, setSaving, successMessage } = useCreateWord(lists, addWord, fetchLists, searchDictionary, aiLoading);
+    setAiContext, handleSubmit, handleSelectResult, handleSearch,
+    error, formData, setFormData, imageQuery, setImageQuery, imageResults,
+    isSearchingImages, imageError, imagePage, handleImageSearchSubmit,
+    handleLoadMoreImages, toggleListSelection, toggleWordType, saving, successMessage } = useCreateWord(lists, addWord, fetchLists, searchDictionary, aiLoading);
 
   return (
     <div className="min-h-screen bg-[#071320] text-white p-6 md:p-12 font-sans relative z-[1] overflow-hidden">

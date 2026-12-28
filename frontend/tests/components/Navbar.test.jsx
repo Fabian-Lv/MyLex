@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import Navbar from '../../src/components/Navbar';
+import Navbar from '../../src/components/submenu/Navbar';
 import * as useAuthHook from '../../src/hooks/auth/useAuth';
 
 vi.mock('../../src/hooks/auth/useAuth', () => ({
@@ -38,7 +37,7 @@ describe('Navbar Component', () => {
     expect(screen.getByText('MY')).toBeInTheDocument();
     expect(screen.getByText('LEX')).toBeInTheDocument();
     expect(screen.getAllByText('Dashboard').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('My Lists').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Vocabulary').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Statistics').length).toBeGreaterThan(0);
   });
 
@@ -65,7 +64,7 @@ describe('Navbar Component', () => {
     expect(friendsBtn).toBeInTheDocument();
 
     fireEvent.click(friendsBtn);
-    expect(mockNavigate).toHaveBeenCalledWith('/friends');
+    expect(mockNavigate).toHaveBeenCalledWith('/app/friends');
   });
 
   it('opens profile dropdown and calls logout', () => {
@@ -88,6 +87,6 @@ describe('Navbar Component', () => {
     fireEvent.click(logoutBtn);
 
     expect(mockLogout).toHaveBeenCalled();
-    expect(mockNavigate).toHaveBeenCalledWith('/login');
+    expect(mockNavigate).toHaveBeenCalledWith('/app/login');
   });
 });

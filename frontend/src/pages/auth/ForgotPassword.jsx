@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { useForgotPassword } from '../../hooks/auth/useForgotPassword';
 

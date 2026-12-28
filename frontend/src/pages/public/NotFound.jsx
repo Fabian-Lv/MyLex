@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaHome, FaArrowLeft } from 'react-icons/fa';
 import sleepingSvg from '../../assets/icons/sleeping.svg';

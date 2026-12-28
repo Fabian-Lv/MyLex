@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FaPlay, FaVolumeUp, FaLanguage } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';

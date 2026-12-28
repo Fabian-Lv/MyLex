@@ -1,4 +1,3 @@
-import React from "react";
 import { BsXLg } from "react-icons/bs";
 import { CiPlay1 } from "react-icons/ci";
 import { FaImage, FaSearch } from "react-icons/fa";

@@ -156,7 +156,7 @@ export const VocabularyProvider = ({ children }) => {
     }
   }, []);
 
-  const handleMoveWord = async (wordId, targetListId) => {
+  const handleMoveWord = async () => {
     // TODO: Implement move logic when available in backend/hook
     // console.log(`Moving word ${wordId} to list ${targetListId}`);
   };
