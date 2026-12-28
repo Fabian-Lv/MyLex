@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Settings from '../../src/pages/settings/Settings';
@@ -33,7 +32,7 @@ describe('Settings Page', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     useAuthHook.useAuth.mockReturnValue({
-      user: { full_name: 'Settings User', email: 'settings@example.com' },
+      user: { username: 'Settings User', email: 'settings@example.com' },
       logout: mockLogout
     });
     profileService.getMyProfile.mockResolvedValue({ ai_language: 'es' });
@@ -94,7 +93,7 @@ describe('Settings Page', () => {
     fireEvent.click(logoutBtn);
 
     expect(mockLogout).toHaveBeenCalled();
-    expect(mockNavigate).toHaveBeenCalledWith('/login');
+    expect(mockNavigate).toHaveBeenCalledWith('/app/login');
   });
 
   it('navigates to profile when View Profile is clicked', () => {
@@ -109,6 +108,6 @@ describe('Settings Page', () => {
     const profileBtn = screen.getByText('View Profile');
     fireEvent.click(profileBtn);
 
-    expect(mockNavigate).toHaveBeenCalledWith('/profile');
+    expect(mockNavigate).toHaveBeenCalledWith('/app/profile');
   });
 });

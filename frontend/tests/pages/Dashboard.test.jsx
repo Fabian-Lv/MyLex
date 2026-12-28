@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Dashboard from '../../src/pages/dashboard/Dashboard';
@@ -64,7 +63,7 @@ describe('Dashboard Page', () => {
 
     await waitFor(() => {
       expect(progressService.getOverallStats).toHaveBeenCalled();
-      expect(screen.getByText('5 Días')).toBeInTheDocument();
+      expect(screen.getByText('5 Days')).toBeInTheDocument();
     });
   });
 

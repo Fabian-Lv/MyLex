@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import WordDetailModal from '../../src/components/WordDetailModal';
+import WordDetailModal from '../../src/components/modals/WordDetailModal';
 
 describe('WordDetailModal Component', () => {
   const mockOnClose = vi.fn();

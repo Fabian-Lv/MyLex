@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import HangmanGame from '../../src/pages/games/HangmanGame';
@@ -41,7 +40,7 @@ describe('HangmanGame Page', () => {
     );
     expect(screen.getByText('Select a List to Play')).toBeInTheDocument();
     expect(screen.getByText('List 1')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Start Game/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Start Session/i })).toBeDisabled();
   });
 
   it('enables start button when list is selected', () => {
@@ -52,7 +51,7 @@ describe('HangmanGame Page', () => {
       </MemoryRouter>
     );
 
-    const startBtn = screen.getByRole('button', { name: /Start Game/i });
+    const startBtn = screen.getByRole('button', { name: /Start Session/i });
     expect(startBtn).not.toBeDisabled();
     fireEvent.click(startBtn);
     expect(mockGameState.startGame).toHaveBeenCalledWith(1);
@@ -94,7 +93,7 @@ describe('HangmanGame Page', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(' You Found It!')).toBeInTheDocument();
+    expect(screen.getByText('You Found It!')).toBeInTheDocument();
 
     const nextBtn = screen.getByRole('button', { name: /Next Word/i });
     fireEvent.click(nextBtn);
@@ -118,6 +117,6 @@ describe('HangmanGame Page', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(' You Lost')).toBeInTheDocument();
+    expect(screen.getByText('You Lost')).toBeInTheDocument();
   });
 });
