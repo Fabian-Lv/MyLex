@@ -44,9 +44,9 @@ Mylex/
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── components/       # Reusable UI components (dashboard/, dictionary/, exams/, grammar/, modals/, submenu/, functions/)
+│   │   ├── components/       # Reusable UI components (common/, dashboard/, dictionary/, exam/, functions/, games/, grammar/, modals/, settings/, submenu/, vocabulary/)
 │   │   ├── contexts/         # AuthContext, SettingsContext, VocabularyContext, AiContext
-│   │   ├── hooks/            # Custom React hooks
+│   │   ├── hooks/            # Custom React hooks (domain-grouped)
 │   │   ├── pages/            # Route views (auth/, dashboard/, exam/, games/, grammar/, public/, settings/, social/, vocabulary/, writing/)
 │   │   ├── services/         # Axios instance (api.js) and domain API clients (*Service.js)
 │   │   ├── styles/           # Custom CSS
