@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { examService } from '../../services/examService';
 import { adaptiveAiService } from '../../services/adaptiveAiService';
 
 export function useWritingFCE() {
   const [searchParams] = useSearchParams();
-  const initialPart = parseInt(searchParams.get('part') || '1');
+  const initialPart = parseInt(searchParams.get('part') || '1', 10);
 
   const [part, setPart] = useState(initialPart);
   const [formatType, setFormatType] = useState('essay');
@@ -18,7 +18,7 @@ export function useWritingFCE() {
   const [errorLogs, setErrorLogs] = useState([]);
   const [loadingErrors, setLoadingErrors] = useState(false);
 
-  const loadWritingErrors = async () => {
+  const loadWritingErrors = useCallback(async () => {
     try {
       setLoadingErrors(true);
       const logs = await adaptiveAiService.getErrorLogs('writing_fce', 50);
@@ -28,9 +28,9 @@ export function useWritingFCE() {
     } finally {
       setLoadingErrors(false);
     }
-  };
+  }, []);
 
-  const loadPrompt = async (p, f) => {
+  const loadPrompt = useCallback(async (p, f) => {
     try {
       setLoadingPrompt(true);
       setEvaluation(null);
@@ -42,17 +42,29 @@ export function useWritingFCE() {
     } finally {
       setLoadingPrompt(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     loadPrompt(part, formatType);
-  }, [part, formatType]);
+  }, [part, formatType, loadPrompt]);
 
   const words = text.trim() ? text.trim().split(/\s+/) : [];
   const wordCount = words.length;
   const isWordCountValid = wordCount >= 140 && wordCount <= 190;
 
-  const handleEvaluate = async () => {
+  const selectPart = useCallback((nextPart) => {
+    setPart(nextPart);
+    setFormatType(nextPart === 1 ? 'essay' : 'article');
+    setText('');
+    setEvaluation(null);
+  }, []);
+
+  const switchToErrorsMode = useCallback(() => {
+    setViewMode('errors');
+    loadWritingErrors();
+  }, [loadWritingErrors]);
+
+  const handleEvaluate = useCallback(async () => {
     if (!text.trim() || !promptData) return;
     try {
       setEvaluating(true);
@@ -70,11 +82,10 @@ export function useWritingFCE() {
     } finally {
       setEvaluating(false);
     }
-  };
+  }, [text, promptData, part, formatType]);
 
   return {
     part,
-    setPart,
     formatType,
     setFormatType,
     loadingPrompt,
@@ -83,14 +94,14 @@ export function useWritingFCE() {
     setText,
     evaluating,
     evaluation,
-    setEvaluation,
     viewMode,
     setViewMode,
     errorLogs,
     loadingErrors,
     wordCount,
     isWordCountValid,
-    loadWritingErrors,
+    selectPart,
+    switchToErrorsMode,
     loadPrompt,
     handleEvaluate
   };

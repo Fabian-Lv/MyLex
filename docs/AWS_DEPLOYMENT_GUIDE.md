@@ -294,7 +294,7 @@ Then create a `/*` invalidation on the **Frontend CloudFront**.
 1. **Enable real Redis:** connect `REDIS_URL` to **Upstash** (free tier) or **Amazon ElastiCache** (`cache.t4g.micro`) for token blacklist and distributed cache.
 2. **Scale up vertically:** move EC2 from `t3.micro` to `t3.small` (2 GB RAM) and RDS from `db.t4g.micro` to `db.t4g.small` based on **CloudWatch** metrics.
 3. **Custom domain + SSL:** configure **Route 53 + ACM** (`app.yourdomain.com` for frontend and `api.yourdomain.com` for backend).
-4. **Automatic CI/CD:** extend `.github/workflows/ci.yml` using **OIDC** to build/upload the frontend to S3 + invalidate CloudFront and deploy the backend automatically on merge to `main`.
+4. **Automatic CI/CD:** configured via [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) using **OIDC** + **SSM** to build/upload the frontend to S3 + invalidate CloudFront and deploy the backend automatically on merge to `main`. See [GITHUB_ACTIONS_CD_GUIDE.md](./GITHUB_ACTIONS_CD_GUIDE.md).
 5. **Budget and alerts:** maintain an **AWS Budget** with an early warning to control spending outside the Free Tier.
 
 ### Phase 2: Managed production and horizontal scaling (zero server maintenance)

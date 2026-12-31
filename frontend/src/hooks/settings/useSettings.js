@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/useAuth';
 import { useSettingsContext } from './useSettingsContext';
@@ -25,6 +25,9 @@ export function useSettings() {
   const [previewingVoiceId, setPreviewingVoiceId] = useState(null);
   const [exportingData, setExportingData] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
+  const [voiceFilter, setVoiceFilter] = useState('en');
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
@@ -42,8 +45,15 @@ export function useSettings() {
     };
   }, []);
 
-  const handleLanguageChange = (val) => setLanguage(val);
+  const filteredVoices = useMemo(() => {
+    if (!availableVoices || availableVoices.length === 0) return [];
+    if (voiceFilter === 'all') return availableVoices;
+    return availableVoices.filter((v) =>
+      (v.lang || '').toLowerCase().replace('_', '-').startsWith(voiceFilter)
+    );
+  }, [availableVoices, voiceFilter]);
 
+  const handleLanguageChange = (val) => setLanguage(val);
   const handleTtsVoiceChange = (voiceId) => setTtsVoiceId(voiceId);
 
   const handleTtsModeChange = (mode) => {
@@ -67,7 +77,7 @@ export function useSettings() {
         voiceOverride: voiceId,
         onStart: () => setPreviewingVoiceId(key),
         onEnd: () => setPreviewingVoiceId(null),
-        onError: () => setPreviewingVoiceId(null),
+        onError: () => setPreviewingVoiceId(null)
       }
     );
   };
@@ -126,14 +136,27 @@ export function useSettings() {
     }
   };
 
+  const openDeleteModal = () => {
+    setDeleteConfirmText('');
+    setShowDeleteModal(true);
+  };
+
   return {
     user,
     navigate,
     settings,
     availableVoices,
+    filteredVoices,
+    voiceFilter,
+    setVoiceFilter,
     previewingVoiceId,
     exportingData,
     deletingAccount,
+    showDeleteModal,
+    setShowDeleteModal,
+    deleteConfirmText,
+    setDeleteConfirmText,
+    openDeleteModal,
     handleLanguageChange,
     handleTtsVoiceChange,
     handleTtsModeChange,

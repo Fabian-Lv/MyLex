@@ -23,12 +23,14 @@ MyLex/
 │   └── tests/            # Unit and integration tests (pytest)
 ├── frontend/             # React SPA built with Vite and Tailwind CSS
 │   └── src/
-│       ├── components/   # UI components (dashboard, dictionary, exam, grammar, modals)
+│       ├── components/   # Domain UI components (common, dashboard, dictionary, exam, functions, games, grammar, modals, settings, submenu, vocabulary)
 │       ├── contexts/     # Auth, AI, Settings and Vocabulary contexts
-│       ├── hooks/        # Domain-specific custom hooks
-│       ├── pages/        # Main views (auth, dashboard, exam, games, grammar, social, vocabulary, writing)
+│       ├── hooks/        # Domain-specific custom hooks (auth, common, dashboard, exam, games, grammar, settings, social, vocabulary, writing)
+│       ├── pages/        # Main views (auth, dashboard, exam, games, grammar, public, settings, social, vocabulary, writing)
 │       └── services/     # HTTP clients (Axios) for API communication
 ├── storage/              # Local storage mounted in Docker
+├── docs/                 # Deployment, staging, and CI/CD guides
+├── .github/workflows/    # CI (ci.yml) and AWS CD (deploy.yml) workflows
 └── docker-compose.yml    # Orchestration of PostgreSQL, Redis, Backend and Frontend
 ```
 
@@ -181,6 +183,9 @@ npm run dev
 
 ## Additional Documentation
 
+- [AWS Deployment Guide](docs/AWS_DEPLOYMENT_GUIDE.md)
+- [GitHub Actions CD Guide](docs/GITHUB_ACTIONS_CD_GUIDE.md)
+- [Local Staging with Floci Guide](docs/STAGING_FLOCI_GUIDE.md)
 - [LangGraph Workflow](backend/app/graph/LANGGRAPH_FLOW.md)
 - [Exam Evaluation](backend/app/graph/EXAM_EVALUATION_FLOW.md)
 - [Exercise Generation](backend/app/graph/EXERCISE_GENERATION_FLOW.md)

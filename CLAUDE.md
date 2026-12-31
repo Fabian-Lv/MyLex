@@ -14,7 +14,7 @@ Project-specific instructions for **MyLex**, an English learning and **Cambridge
 | **Database & Cache** | PostgreSQL 15 (Docker / production), Redis (token blacklist & caching), SQLite in-memory (backend tests) |
 | **Frontend** | React 19, Vite 8, Tailwind CSS 4 (`@tailwindcss/postcss`), React Router 7, Framer Motion, Recharts, Axios, `@react-oauth/google`, `react-markdown`, `react-icons` |
 | **Testing & Linting** | Backend: `pytest`, `pytest-asyncio`, `pytest-mock` · Frontend: `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`, ESLint 10 |
-| **Infrastructure** | Docker Compose (`db`, `api`, `frontend`, `redis`), GitHub Actions (`.github/workflows/ci.yml`) |
+| **Infrastructure** | Docker Compose (`db`, `api`, `frontend`, `redis`), GitHub Actions (`.github/workflows/ci.yml`, `.github/workflows/deploy.yml`) |
 
 ---
 
@@ -44,9 +44,9 @@ Mylex/
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── components/       # Reusable UI components (dashboard/, dictionary/, exams/, grammar/, modals/, submenu/, functions/)
+│   │   ├── components/       # Reusable UI components (common/, dashboard/, dictionary/, exam/, functions/, games/, grammar/, modals/, settings/, submenu/, vocabulary/)
 │   │   ├── contexts/         # AuthContext, SettingsContext, VocabularyContext, AiContext
-│   │   ├── hooks/            # Custom React hooks
+│   │   ├── hooks/            # Custom React hooks (domain-grouped)
 │   │   ├── pages/            # Route views (auth/, dashboard/, exam/, games/, grammar/, public/, settings/, social/, vocabulary/, writing/)
 │   │   ├── services/         # Axios instance (api.js) and domain API clients (*Service.js)
 │   │   ├── styles/           # Custom CSS
@@ -57,7 +57,8 @@ Mylex/
 │   ├── package.json
 │   └── vite.config.js
 ├── storage/                  # Local storage volume mounted at /storage in Docker
-├── .github/                  # CI workflow (ci.yml), PR & issue templates
+├── docs/                     # Deployment, staging, and GitHub Actions CD guides
+├── .github/                  # CI/CD workflows (ci.yml, deploy.yml), PR & issue templates
 └── docker-compose.yml
 ```
 
@@ -152,7 +153,7 @@ npm test -- --run
 npm run build
 ```
 
-All CI checks in `.github/workflows/ci.yml` (`pytest`, `npm run lint`, `npm test -- --run`, `npm run build`) must pass before merging to `main` or `develop`.
+All CI checks in `.github/workflows/ci.yml` (`pytest`, `npm run lint`, `npm test -- --run`, `npm run build`) must pass before merging to `main` or `develop`. Merges/pushes to `main` trigger `.github/workflows/deploy.yml` (documented in [docs/GITHUB_ACTIONS_CD_GUIDE.md](docs/GITHUB_ACTIONS_CD_GUIDE.md)).
 
 ---
 
